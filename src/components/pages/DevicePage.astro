@@ -7,6 +7,7 @@ import { type DeviceData, devices } from '../../data/devices';
 import { getLocalizedDevice } from '../../i18n/deviceTranslations';
 import { isIndexableDevice } from '../../data/indexable-devices';
 import { getDeviceSpecifics, deviceSpecificLabels } from '../../data/deviceSpecifics';
+import { isDevicePageBuilt } from '../../data/deviceRetention';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { guides } from '../../data/guides';
 
@@ -133,6 +134,7 @@ const jsonLd = {
 const relatedDevices = localizedDevice.relatedSlugs
   .map((slug) => devices[slug])
   .filter(Boolean)
+  .filter((dev) => isDevicePageBuilt(dev.slug, lang))
   .map((dev) => getLocalizedDevice(dev, lang));
 
 const RELATED_GUIDE_SLUGS: Record<string, string[]> = {

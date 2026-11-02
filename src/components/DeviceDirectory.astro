@@ -3,6 +3,7 @@ import { type SupportedLang, defaultLang, useTranslations } from '../i18n/ui';
 import { deviceList } from '../data/devices';
 import { getLocalizedDevice } from '../i18n/deviceTranslations';
 import { isIndexableDevice } from '../data/indexable-devices';
+import { isDevicePageBuilt } from '../data/deviceRetention';
 
 export interface Props {
   lang?: SupportedLang;
@@ -21,7 +22,8 @@ const displayTitle = title || t.searchDirectoryTitle;
 const displaySubtitle = subtitle || t.searchDirectorySubtitle;
 
 const brandOrder = ['Apple', 'Samsung', 'Google', 'Xiaomi', 'OnePlus', 'Vivo', 'Oppo', 'Realme', 'Motorola', 'Universal'];
-const localizedDevices = deviceList
+const availableDeviceList = deviceList.filter((device) => isDevicePageBuilt(device.slug, lang));
+const localizedDevices = availableDeviceList
   .map((device) => getLocalizedDevice(device, lang))
   .sort((a, b) => {
     const brandA = brandOrder.indexOf(a.brand);
@@ -183,7 +185,9 @@ const clientDevicesPayload = localizedDevices.map((device) => ({
           { slug: 'clean-airpods-speaker', label: 'AirPods & Earbuds' },
           { slug: 'fix-apple-watch-speaker', label: 'Apple Watch' },
           { slug: 'fix-android-speaker', label: 'Android & Universal' },
-        ].map((hub) => (
+        ]
+          .filter((hub) => isDevicePageBuilt(hub.slug, lang))
+          .map((hub) => (
           <a
             href={getDeviceUrl(hub.slug)}
             class="flex items-center justify-between rounded-xl border border-hairline bg-elevated/80 px-3 py-2.5 text-xs font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary"

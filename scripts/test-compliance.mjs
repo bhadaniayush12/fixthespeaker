@@ -69,7 +69,7 @@ for (const file of ['fix-pixel-7-speaker.html', 'es/fix-motorola-edge-50-ultra-s
   const html = read(file);
   assert(!html.includes(NOINDEX) && html.includes('data-device-specific'), `Allowlisted ${file} is indexable with a device-specific section`);
 }
-for (const file of ['fix-iphone-17-pro-max-speaker.html', 'de/fix-pixel-7-speaker.html', 'fix-iphone-15-pro-max-speaker.html']) {
+for (const file of ['fix-iphone-17-pro-max-speaker.html', 'es/fix-iphone-16-plus-speaker.html', 'fix-iphone-15-pro-max-speaker.html']) {
   const html = read(file);
   assert(html.includes(NOINDEX) && !html.includes('pagead2.googlesyndication.com'), `Non-allowlisted ${file} stays noindexed and ad-free`);
 }

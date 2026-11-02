@@ -6,6 +6,8 @@ import Hreflang from '../components/Hreflang.astro';
 import { languages, type SupportedLang, defaultLang, useTranslations } from '../i18n/ui';
 import { isTranslatedSubpageIndexed } from '../data/indexing';
 import { isIndexableDevicePath } from '../data/indexable-devices';
+import { devices } from '../data/devices';
+import { isDevicePageBuilt } from '../data/deviceRetention';
 
 // Resolve the hashed URL for the critical latin font so we can preload it.
 // Vite's ?url suffix returns the build-output path (e.g. /_astro/geist-latin-wght-normal.<hash>.woff2).
@@ -70,6 +72,15 @@ const isThinTranslation =
   !isIndexableDevicePath(cleanPath);
 const noindex = noindexProp || isThinTranslation;
 const showAds = (showAdsProp ?? true) && !noindex;
+
+const isDeviceSlug = subpageSegments.length === 1 && Boolean(devices[subpageSegments[0]]);
+const getLanguageSwitcherUrl = (targetLang: string) => {
+  if (!subpagePath) return getRelativeLocaleUrl(targetLang);
+  if (isDeviceSlug && !isDevicePageBuilt(subpageSegments[0], targetLang as SupportedLang)) {
+    return getRelativeLocaleUrl(targetLang);
+  }
+  return getRelativeLocaleUrl(targetLang, subpagePath);
+};
 
 const logo = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
 ---
@@ -332,7 +343,7 @@ const logo = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
             >
               {Object.entries(languages).map(([k, v]) => (
                 <a
-                  href={getRelativeLocaleUrl(k, subpagePath || undefined)}
+                  href={getLanguageSwitcherUrl(k)}
                   data-lang-code={k}
                   class={`flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2.5 text-xs transition-colors hover:bg-canvas hover:text-ink touch-manipulation cursor-pointer ${
                     k === lang ? 'bg-primary/10 font-semibold text-primary' : 'text-body'
@@ -411,7 +422,7 @@ const logo = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
                 {Object.entries(languages).map(([k, v]) => (
                   <li>
                     <a
-                      href={getRelativeLocaleUrl(k, subpagePath || undefined)}
+                      href={getLanguageSwitcherUrl(k)}
                       data-lang-code={k}
                       class={`inline-flex min-h-[36px] items-center gap-1.5 py-1 transition-colors ${
                         k === lang ? 'font-semibold text-primary' : 'text-body hover:text-ink'
