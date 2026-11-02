@@ -36,9 +36,9 @@ assert(!err404.includes('pagead2.googlesyndication.com'), '404 error page suppre
 const err500 = fs.readFileSync(path.join(distDir, '500.html'), 'utf8');
 assert(!err500.includes('pagead2.googlesyndication.com'), '500 error page suppresses AdSense script');
 
-// 3. Unindexed programmatic device pages must NOT have AdSense script
-const thinDevice = fs.readFileSync(path.join(distDir, 'fix-iphone-16-pro-max-speaker.html'), 'utf8');
-assert(!thinDevice.includes('pagead2.googlesyndication.com'), 'Unindexed model page suppresses AdSense script');
+// 3. Unindexed translated pages must NOT have AdSense script
+const thinPage = fs.readFileSync(path.join(distDir, 'fr/terms.html'), 'utf8');
+assert(!thinPage.includes('pagead2.googlesyndication.com'), 'Unindexed translated page suppresses AdSense script');
 
 // 4. Privacy policy must include partner sites link
 const privacyHtml = fs.readFileSync(path.join(distDir, 'privacy.html'), 'utf8');
@@ -47,13 +47,21 @@ assert(privacyHtml.includes('<a href="https://policies.google.com/technologies/p
 // 5. Tool container must have google-auto-ads-ignore
 assert(indexHtml.includes('google-auto-ads-ignore'), 'Speaker tool container includes google-auto-ads-ignore');
 
-// 6. Device directory must have nofollow on unindexed models
-assert(indexHtml.includes('rel="nofollow"'), 'Device directory uses rel="nofollow" for unindexed models');
+// 6. Zero device pages built that are not in the sitemap
+const builtHtmlPaths = fs
+  .readdirSync(distDir, { recursive: true })
+  .filter((f) => f.endsWith('.html'))
+  .map((f) => `/${f.replace(/\.html$/, '').replace(/^index$/, '')}`);
+const sitemapPaths = [...fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/fixthespeaker\.com([^<]*)<\/loc>/g)].map((m) => m[1] || '/');
+const sitemapPathSet = new Set(sitemapPaths);
+const devicePages = builtHtmlPaths.filter((p) => /^\/(?:(?:es|ja|fr|de|pt|ko|it)\/)?(?:fix|clean|eject)-/.test(p));
+const nonSitemapDevicePages = devicePages.filter((p) => !sitemapPathSet.has(p));
+assert(nonSitemapDevicePages.length === 0, `Zero device pages built that are not in the sitemap (found: ${nonSitemapDevicePages.length})`);
 
-// 7. Thin translations (hubs, about, terms, contact) are noindexed and ad-free; translated home/privacy are not
+// 7. Thin translations (about, terms, contact) are noindexed and ad-free; translated home/privacy are not
 const read = (file) => fs.readFileSync(path.join(distDir, file), 'utf8');
 const NOINDEX = 'name="robots" content="noindex';
-for (const file of ['de/fix-iphone-speaker.html', 'ja/clean-airpods-speaker.html', 'fr/terms.html', 'ko/about.html', 'it/contact.html']) {
+for (const file of ['fr/terms.html', 'ko/about.html', 'it/contact.html']) {
   const html = read(file);
   assert(html.includes(NOINDEX) && !html.includes('pagead2.googlesyndication.com'), `Thin translation ${file} is noindexed and ad-free`);
 }
@@ -64,18 +72,20 @@ for (const file of ['de.html', 'es/privacy.html']) {
 assert(!hubHtml.includes('hreflang="de"'), 'English hub does not advertise noindexed translations via hreflang');
 
 // 7b. Allowlisted device pages (src/data/indexable-devices.ts) are indexable and carry the sourced section;
-// the same models in other locales, and non-allowlisted models, stay noindexed and ad-free
-for (const file of ['fix-pixel-7-speaker.html', 'es/fix-motorola-edge-50-ultra-speaker.html', 'it/fix-iphone-17-speaker.html']) {
+for (const file of [
+  'fix-pixel-7-speaker.html',
+  'es/fix-motorola-edge-50-ultra-speaker.html',
+  'it/fix-iphone-17-speaker.html',
+  'fix-iphone-16-pro-max-speaker.html',
+  'fix-iphone-15-speaker.html',
+  'fix-pixel-7a-speaker.html',
+]) {
   const html = read(file);
   assert(!html.includes(NOINDEX) && html.includes('data-device-specific'), `Allowlisted ${file} is indexable with a device-specific section`);
 }
-for (const file of ['fix-iphone-16-pro-max-speaker.html', 'es/fix-iphone-16-plus-speaker.html']) {
-  const html = read(file);
-  assert(html.includes(NOINDEX) && !html.includes('pagead2.googlesyndication.com'), `Non-allowlisted ${file} stays noindexed and ad-free`);
-}
 
 // 8. Template text must not leak internal catalogue names
-for (const file of ['fix-apple-watch-speaker.html', 'de/clean-airpods-speaker.html', 'de/fix-iphone-speaker.html']) {
+for (const file of ['fix-apple-watch-speaker.html', 'fix-iphone-speaker.html', 'clean-airpods-speaker.html']) {
   assert(!/(AirPods|Apple Watch|Android) Hub|\(All Models\)-/.test(read(file)), `${file} has no leaked template names`);
 }
 

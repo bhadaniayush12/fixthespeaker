@@ -19,6 +19,9 @@ export const INDEXABLE_DEVICE_PATHS: readonly string[] = [
   '/es/fix-motorola-edge-50-ultra-speaker',
   '/fix-moto-g84-speaker',
   '/fix-samsung-galaxy-z-fold-6-speaker',
+  '/fix-iphone-16-pro-max-speaker',
+  '/fix-iphone-15-speaker',
+  '/fix-pixel-7a-speaker',
 ];
 
 const LOCALE_PREFIX = /^\/(es|ja|fr|de|pt|ko|it)(?=\/)/;

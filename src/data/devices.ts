@@ -2001,7 +2001,7 @@ const coreHubs: Record<string, DeviceData> = {
         a: 'For light water splashes or rain, one 60-second cycle is usually sufficient. For deeper exposure or muffled sound, run 2 to 3 consecutive cycles while wiping away expelled droplets.',
       },
     ],
-    relatedSlugs: ['fix-iphone-16-pro-speaker', 'fix-iphone-15-pro-speaker', 'clean-airpods-speaker', 'fix-apple-watch-speaker'],
+    relatedSlugs: ['fix-iphone-17-pro-max-speaker'],
   },
 
   'eject-water-samsung-galaxy': {
@@ -2077,7 +2077,7 @@ const coreHubs: Record<string, DeviceData> = {
         a: 'Yes, unfold the device fully and run the 165 Hz tone while orienting the primary speaker edge downward.',
       },
     ],
-    relatedSlugs: ['eject-water-samsung-galaxy-s24-ultra', 'fix-samsung-galaxy-z-fold-6-speaker', 'fix-android-speaker', 'fix-iphone-speaker'],
+    relatedSlugs: ['eject-water-samsung-galaxy-s25', 'eject-water-samsung-galaxy-s24-ultra', 'eject-water-samsung-galaxy-s22-ultra', 'fix-samsung-galaxy-z-fold-6-speaker'],
   },
 
   'clean-airpods-speaker': {
@@ -2153,7 +2153,7 @@ const coreHubs: Record<string, DeviceData> = {
         a: 'It can help a little. The Dust Cleaner tone vibrates the mesh, which may loosen light debris, but dried wax mainly comes off with a dry soft brush. Never use liquids or sharp objects on the mesh.',
       },
     ],
-    relatedSlugs: ['clean-airpods-pro-2-speaker', 'clean-airpods-4-speaker', 'fix-iphone-speaker', 'fix-apple-watch-speaker'],
+    relatedSlugs: ['fix-iphone-speaker', 'fix-iphone-16-pro-max-speaker', 'fix-apple-watch-speaker'],
   },
 
   'fix-apple-watch-speaker': {
@@ -2229,7 +2229,7 @@ const coreHubs: Record<string, DeviceData> = {
         a: 'It plays a low tone through the speaker of the phone, tablet or computer you open it on. That helps when the iPhone or Android phone you were carrying also got wet.',
       },
     ],
-    relatedSlugs: ['eject-water-apple-watch-ultra-2', 'eject-water-apple-watch-series-10', 'fix-iphone-speaker', 'clean-airpods-speaker'],
+    relatedSlugs: ['fix-iphone-speaker', 'clean-airpods-speaker'],
   },
 
   'fix-android-speaker': {
@@ -2308,7 +2308,7 @@ const coreHubs: Record<string, DeviceData> = {
         a: 'No. The tool expels water and cleans dust. If the speaker cone itself is physically torn from dropping the device or extreme electrical overload, it must be replaced by a repair technician.',
       },
     ],
-    relatedSlugs: ['eject-water-samsung-galaxy', 'fix-pixel-9-pro-speaker', 'fix-xiaomi-14-speaker', 'fix-oneplus-12-speaker'],
+    relatedSlugs: ['fix-pixel-8-pro-speaker', 'eject-water-samsung-galaxy', 'fix-motorola-edge-50-ultra-speaker', 'fix-redmi-13c-speaker'],
   },
 };
 

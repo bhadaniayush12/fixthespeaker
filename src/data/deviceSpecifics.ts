@@ -187,6 +187,21 @@ const SRC = {
 export const deviceSpecifics: Record<string, Partial<Record<SupportedLang, DeviceSpecificContent>>> = {
   'fix-iphone-speaker': {
     en: {
+      pickYourModelTitle: 'Supported iPhone models',
+      pickYourModel: [
+        {
+          name: 'iPhone 16 Pro Max',
+          url: '/fix-iphone-16-pro-max-speaker',
+          ipRating: 'IP68 (6m up to 30 mins)',
+          speakerLayout: 'Stereo (bottom speaker + dynamic island receiver)',
+        },
+        {
+          name: 'iPhone 15',
+          url: '/fix-iphone-15-speaker',
+          ipRating: 'IP68 (6m up to 30 mins)',
+          speakerLayout: 'Stereo (bottom speaker + bezel earpiece receiver)',
+        },
+      ],
       speakersTitle: 'Where the speakers are on iPhone',
       speakers:
         'Apple’s official iPhone technical specifications confirm that iPhones feature built-in stereo speakers (<a href="https://support.apple.com/en-us/108039" target="_blank" rel="noopener">Apple iPhone Water Resistance Guide</a>). Audio output is delivered through a primary bottom-firing acoustic speaker grille located along the lower edge to the right of the Lightning or USB-C connector (microphone openings are positioned to the left). The secondary stereo speaker functions as the earpiece receiver, located in the micro-slit along the upper display bezel or Dynamic Island. Trapped water droplets across these openings can muffle audio output after exposure to liquids.',
@@ -325,6 +340,12 @@ export const deviceSpecifics: Record<string, Partial<Record<SupportedLang, Devic
           name: 'Google Pixel 8 Pro',
           url: '/fix-pixel-8-pro-speaker',
           description: 'Dual stereo speakers, IP68 factory compliance rating, and top bezel seam drying steps.',
+        },
+                {
+          name: 'Google Pixel 7a',
+          url: '/fix-pixel-7a-speaker',
+          ipRating: 'IP67',
+          speakerLayout: 'Stereo (bottom speaker + display bezel earpiece)',
         },
         {
           name: 'Google Pixel 7',

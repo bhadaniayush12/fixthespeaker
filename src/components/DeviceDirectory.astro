@@ -34,15 +34,24 @@ const localizedDevices = availableDeviceList
     return orderA === orderB ? a.name.localeCompare(b.name) : orderA - orderB;
   });
 
+const availableBrands = new Set(localizedDevices.map((d) => d.brand));
 const brandOptions = [
-  { value: 'apple', label: 'Apple' },
-  { value: 'samsung', label: 'Samsung' },
-  { value: 'google', label: 'Google Pixel' },
-  { value: 'xiaomi', label: 'Xiaomi / Poco' },
-  { value: 'oneplus', label: 'OnePlus' },
-  { value: 'wearables-audio', label: 'Wearables & Audio' },
-  { value: 'others', label: t.dirOthers },
-];
+  { value: 'apple', label: 'Apple', visible: availableBrands.has('Apple') },
+  { value: 'samsung', label: 'Samsung', visible: availableBrands.has('Samsung') },
+  { value: 'google', label: 'Google Pixel', visible: availableBrands.has('Google') },
+  { value: 'xiaomi', label: 'Xiaomi / Poco', visible: availableBrands.has('Xiaomi') },
+  { value: 'oneplus', label: 'OnePlus', visible: availableBrands.has('OnePlus') },
+  { value: 'wearables-audio', label: 'Wearables & Audio', visible: localizedDevices.some((d) => d.category === 'earbuds' || d.category === 'smartwatch') },
+  { value: 'others', label: t.dirOthers, visible: localizedDevices.some((d) => !['Apple', 'Samsung', 'Google', 'Xiaomi', 'OnePlus'].includes(d.brand)) },
+].filter((b) => b.visible);
+
+const featuredHubs = [
+  { slug: 'fix-iphone-speaker', label: 'Apple iPhone' },
+  { slug: 'eject-water-samsung-galaxy', label: 'Samsung Galaxy' },
+  { slug: 'clean-airpods-speaker', label: 'AirPods & Earbuds' },
+  { slug: 'fix-apple-watch-speaker', label: 'Apple Watch' },
+  { slug: 'fix-android-speaker', label: 'Android & Universal' },
+].filter((hub) => isDevicePageBuilt(hub.slug, lang));
 
 function getDeviceUrl(slug: string): string {
   return lang === defaultLang ? `/${slug}` : `/${lang}/${slug}`;
@@ -176,45 +185,41 @@ const clientDevicesPayload = localizedDevices.map((device) => ({
     </div>
 
     <!-- Featured Hub Guides -->
-    <div class="mt-6 border-t border-hairline/80 pt-5">
-      <p class="font-mono text-xs uppercase tracking-[0.14em] text-primary mb-3">{t.dirPopularGuides}</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-        {[
-          { slug: 'fix-iphone-speaker', label: 'Apple iPhone' },
-          { slug: 'eject-water-samsung-galaxy', label: 'Samsung Galaxy' },
-          { slug: 'clean-airpods-speaker', label: 'AirPods & Earbuds' },
-          { slug: 'fix-apple-watch-speaker', label: 'Apple Watch' },
-          { slug: 'fix-android-speaker', label: 'Android & Universal' },
-        ]
-          .filter((hub) => isDevicePageBuilt(hub.slug, lang))
-          .map((hub) => (
-          <a
-            href={getDeviceUrl(hub.slug)}
-            class="flex items-center justify-between rounded-xl border border-hairline bg-elevated/80 px-3 py-2.5 text-xs font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary"
-          >
-            <span>{hub.label}</span>
-            <svg viewBox="0 0 16 16" class="size-3 text-mute" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12l4-4-4-4"/></svg>
-          </a>
-        ))}
+    {featuredHubs.length > 0 && (
+      <div class="mt-6 border-t border-hairline/80 pt-5">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-primary mb-3">{t.dirPopularGuides}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          {featuredHubs.map((hub) => (
+            <a
+              href={getDeviceUrl(hub.slug)}
+              class="flex items-center justify-between rounded-xl border border-hairline bg-elevated/80 px-3 py-2.5 text-xs font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary"
+            >
+              <span>{hub.label}</span>
+              <svg viewBox="0 0 16 16" class="size-3 text-mute" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12l4-4-4-4"/></svg>
+            </a>
+          ))}
+        </div>
       </div>
-    </div>
+    )}
 
-    <details class="mt-4 border border-hairline rounded-2xl p-4 bg-canvas/70">
-      <summary class="cursor-pointer text-sm font-medium text-primary hover:text-primary-bright">
-        {t.browseAllGuidesSummary.replace('{count}', String(localizedDevices.length))}
-      </summary>
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pt-3 text-xs text-body">
-        {localizedDevices.map((device) => (
-          <a
-            href={getDeviceUrl(device.slug)}
-            rel={device.category === 'hub' || isIndexableDevice(device.slug, lang) ? undefined : 'nofollow'}
-            class="rounded px-1.5 py-1 transition-colors hover:text-primary hover:bg-elevated"
-          >
-            {device.name}
-          </a>
-        ))}
-      </div>
-    </details>
+    {localizedDevices.length > 0 && (
+      <details class="mt-4 border border-hairline rounded-2xl p-4 bg-canvas/70">
+        <summary class="cursor-pointer text-sm font-medium text-primary hover:text-primary-bright">
+          {t.browseAllGuidesSummary.replace('{count}', String(localizedDevices.length))}
+        </summary>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pt-3 text-xs text-body">
+          {localizedDevices.map((device) => (
+            <a
+              href={getDeviceUrl(device.slug)}
+              rel={device.category === 'hub' || isIndexableDevice(device.slug, lang) ? undefined : 'nofollow'}
+              class="rounded px-1.5 py-1 transition-colors hover:text-primary hover:bg-elevated"
+            >
+              {device.name}
+            </a>
+          ))}
+        </div>
+      </details>
+    )}
 
     <script is:inline id="devices-catalog-data" type="application/json" set:html={JSON.stringify(clientDevicesPayload)} />
   </div>

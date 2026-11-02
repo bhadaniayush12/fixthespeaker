@@ -474,47 +474,49 @@ const deviceRelatedGuides = (lang === defaultLang && RELATED_GUIDE_SLUGS[device.
     )}
 
     <!-- Cross-Device Linking Section -->
-    <section class="container-site border-t border-hairline py-14 sm:py-20" aria-labelledby="crosslinks-heading">
-      <div class="mx-auto max-w-4xl text-center">
-        <p class="font-mono text-xs uppercase tracking-[0.14em] text-primary">{t.otherDevicesEyebrow}</p>
-        <h2 id="crosslinks-heading" class="mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-          {t.otherDevicesHeading}
-        </h2>
-        <p class="mt-2 text-sm text-mute">
-          {t.otherDevicesSubtitle}
-        </p>
+    {relatedDevices.length > 0 && (
+      <section class="container-site border-t border-hairline py-14 sm:py-20" aria-labelledby="crosslinks-heading">
+        <div class="mx-auto max-w-4xl text-center">
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-primary">{t.otherDevicesEyebrow}</p>
+          <h2 id="crosslinks-heading" class="mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+            {t.otherDevicesHeading}
+          </h2>
+          <p class="mt-2 text-sm text-mute">
+            {t.otherDevicesSubtitle}
+          </p>
 
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-left">
-          {relatedDevices.map((rel) => (
-            <a
-              href={lang === defaultLang ? `/${rel.slug}` : `/${lang}/${rel.slug}`}
-              rel={HUB_SLUGS.has(rel.slug) || isIndexableDevice(rel.slug, lang) ? undefined : 'nofollow'}
-              data-hub-link={rel.slug}
-              class="group rounded-2xl border border-hairline bg-elevated/60 p-4 transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:bg-elevated cursor-pointer touch-manipulation"
-            >
-              <span class="inline-flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M11 5 6 9H3v6h3l5 4V5z" />
-                  <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                </svg>
-              </span>
-              <p class="mt-3 text-sm font-semibold text-ink group-hover:text-primary transition-colors">
-                {rel.shortName}
-              </p>
-              <p class="mt-1 text-xs text-mute line-clamp-2">
-                {rel.metaDescription}
-              </p>
-              <span class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">
-                {t.ejectWaterCta}
-                <svg viewBox="0 0 16 16" class="size-3 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M3 8h10M9 4l4 4-4 4" />
-                </svg>
-              </span>
-            </a>
-          ))}
+          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-left">
+            {relatedDevices.map((rel) => (
+              <a
+                href={lang === defaultLang ? `/${rel.slug}` : `/${lang}/${rel.slug}`}
+                rel={HUB_SLUGS.has(rel.slug) || isIndexableDevice(rel.slug, lang) ? undefined : 'nofollow'}
+                data-hub-link={rel.slug}
+                class="group rounded-2xl border border-hairline bg-elevated/60 p-4 transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:bg-elevated cursor-pointer touch-manipulation"
+              >
+                <span class="inline-flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 5 6 9H3v6h3l5 4V5z" />
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                  </svg>
+                </span>
+                <p class="mt-3 text-sm font-semibold text-ink group-hover:text-primary transition-colors">
+                  {rel.shortName}
+                </p>
+                <p class="mt-1 text-xs text-mute line-clamp-2">
+                  {rel.metaDescription}
+                </p>
+                <span class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">
+                  {t.ejectWaterCta}
+                  <svg viewBox="0 0 16 16" class="size-3 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 8h10M9 4l4 4-4 4" />
+                  </svg>
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    )}
 
     <!-- All Devices Searchable Directory: hubs link to the homepage copy so the indexed hub pages are not dominated by the shared device list -->
     {isHub ? (

@@ -190,3 +190,105 @@ https://fixthespeaker.com/guides/how-to-clean-airpods-speaker-mesh
 https://fixthespeaker.com/guides/does-rice-fix-a-wet-phone
 https://fixthespeaker.com/guides/muffled-phone-speaker-water-dust-or-damage
 ```
+
+---
+
+## 5. Correction to Keep Rule (Sitemap-Only Device Model Retention)
+
+### Background & Policy Rationale
+A device page that is `noindex` (not listed in `public/sitemap.xml`) receives zero ongoing organic search traffic, regardless of legacy historical impressions appearing in historical `gsc-pages.csv` export logs. Retaining unindexed programmatic template device pages presents low-value and thin-content risks under Google AdSense publisher policies.
+
+To establish strict AdSense compliance, optimal crawl budget, and zero thin programmatic URLs:
+1. All enriched, high-value pages with verified manufacturer-sourced content were promoted to fully indexable status and added to the sitemap.
+2. Every remaining device page (English and translated: `/fix-*`, `/eject-*`, `/clean-*`, `/<locale>/fix-*`, `/<locale>/eject-*`, `/<locale>/clean-*`) not present in the updated sitemap was permanently stopped at build time and redirected via 301 to the closest English device hub.
+3. Zero device pages are built that are not in the sitemap.
+
+### Pages Newly Made Indexable
+The following 3 enriched device pages (which already possess unique, manufacturer-sourced content and passed all claim checks with 0 physics explanations) were added to `src/data/indexable-devices.ts` and `public/sitemap.xml`:
+1. **`/fix-iphone-16-pro-max-speaker`**: Dual stereo grilles + Dynamic Island earpiece receiver, IP68 (6m up to 30 mins, Grade 5 Titanium), official downward palm tap, 5-hour cable charging wait.
+2. **`/fix-iphone-15-speaker`**: Dual stereo speakers, IP68 (6m up to 30 mins, Ceramic Shield), official tap against hand, cool airflow fan recommendation.
+3. **`/fix-pixel-7a-speaker`**: Stereo speaker layout (bottom-firing grille + display bezel earpiece receiver), IP67 under IEC 60529, microphone hole distinction, room-temperature drying.
+
+### Number of Device Pages Removed
+- **English template device pages removed**: **138 pages** (158 total device models - 20 sitemap models).
+- **Translated template device pages removed**: **1,101 pages** (158 models × 7 locales - 5 sitemap models).
+- **Total device pages removed**: **1,239 pages**.
+- **301 Redirects**: All 1,239 removed device URLs return permanent 301 redirects in `public/_redirects` to the closest English device hub (`/fix-iphone-speaker`, `/eject-water-samsung-galaxy`, `/clean-airpods-speaker`, `/fix-apple-watch-speaker`, `/clean-pixel-buds-pro-2-speaker`, or `/fix-android-speaker`). Zero redirect to a homepage.
+
+### Internal Link Cleanup
+- **Zero internal links into removed URLs**: All device directories, dropdown selectors, featured hub links, related device cards, and language switchers exclusively link to pages that exist in the sitemap.
+- **Dynamic directory count updated**: Real remaining device count updated across templates and directories to **20 models** in English (3 models in Spanish, 2 in Italian, 0 in other locales).
+
+### Final Statistics
+- **Total HTML pages built**: **96 pages**
+  - Core English pages (Home, About, Contact, Privacy, Terms, How It Works, Guides index, 404, 500): 9 pages
+  - Individual Guides: 13 pages
+  - English device pages in sitemap: 20 pages
+  - Translated core pages (7 locales × Home, About, Contact, Privacy, Terms, 404, 500): 49 pages
+  - Translated device pages in sitemap (3 in `es`, 2 in `it`): 5 pages
+  - **Total pages built**: 9 + 13 + 20 + 49 + 5 = **96 pages**
+- **Zero device pages built that are not in sitemap**: Verified (0 non-sitemap device pages built).
+- **Final Sitemap URL Count**: **59 URLs** (all 200 OK, zero noindexed URLs).
+
+### Final Complete List of 59 Indexable URLs
+```
+https://fixthespeaker.com/
+https://fixthespeaker.com/es
+https://fixthespeaker.com/ja
+https://fixthespeaker.com/fr
+https://fixthespeaker.com/de
+https://fixthespeaker.com/pt
+https://fixthespeaker.com/ko
+https://fixthespeaker.com/it
+https://fixthespeaker.com/how-it-works
+https://fixthespeaker.com/about
+https://fixthespeaker.com/privacy
+https://fixthespeaker.com/es/privacy
+https://fixthespeaker.com/ja/privacy
+https://fixthespeaker.com/fr/privacy
+https://fixthespeaker.com/de/privacy
+https://fixthespeaker.com/pt/privacy
+https://fixthespeaker.com/ko/privacy
+https://fixthespeaker.com/it/privacy
+https://fixthespeaker.com/terms
+https://fixthespeaker.com/contact
+https://fixthespeaker.com/fix-iphone-speaker
+https://fixthespeaker.com/eject-water-samsung-galaxy
+https://fixthespeaker.com/clean-airpods-speaker
+https://fixthespeaker.com/fix-apple-watch-speaker
+https://fixthespeaker.com/fix-android-speaker
+https://fixthespeaker.com/fix-motorola-edge-50-ultra-speaker
+https://fixthespeaker.com/es/fix-motorola-edge-50-ultra-speaker
+https://fixthespeaker.com/eject-water-samsung-galaxy-s25
+https://fixthespeaker.com/clean-pixel-buds-pro-2-speaker
+https://fixthespeaker.com/fix-redmi-13c-speaker
+https://fixthespeaker.com/eject-water-samsung-galaxy-s24-ultra
+https://fixthespeaker.com/fix-pixel-8-pro-speaker
+https://fixthespeaker.com/es/fix-iphone-17-pro-max-speaker
+https://fixthespeaker.com/it/fix-iphone-17-pro-max-speaker
+https://fixthespeaker.com/es/eject-water-samsung-galaxy-s24
+https://fixthespeaker.com/fix-pixel-7-speaker
+https://fixthespeaker.com/fix-redmi-note-13-speaker
+https://fixthespeaker.com/it/fix-iphone-17-speaker
+https://fixthespeaker.com/eject-water-samsung-galaxy-s22-ultra
+https://fixthespeaker.com/fix-realme-12-pro-plus-speaker
+https://fixthespeaker.com/fix-moto-g84-speaker
+https://fixthespeaker.com/fix-samsung-galaxy-z-fold-6-speaker
+https://fixthespeaker.com/fix-iphone-16-pro-max-speaker
+https://fixthespeaker.com/fix-iphone-15-speaker
+https://fixthespeaker.com/fix-pixel-7a-speaker
+https://fixthespeaker.com/guides
+https://fixthespeaker.com/guides/why-is-my-phone-speaker-crackling
+https://fixthespeaker.com/guides/iphone-call-volume-low-earpiece
+https://fixthespeaker.com/guides/android-speaker-not-working-after-update
+https://fixthespeaker.com/guides/iphone-speaker-muffled-after-water
+https://fixthespeaker.com/guides/airpods-water-damage-what-to-do
+https://fixthespeaker.com/guides/phone-fell-in-water-first-10-minutes
+https://fixthespeaker.com/guides/apple-watch-water-lock-explained
+https://fixthespeaker.com/guides/does-water-eject-sound-really-work
+https://fixthespeaker.com/guides/samsung-moisture-detected-warning
+https://fixthespeaker.com/guides/how-to-clean-phone-speaker-dust
+https://fixthespeaker.com/guides/how-to-clean-airpods-speaker-mesh
+https://fixthespeaker.com/guides/does-rice-fix-a-wet-phone
+https://fixthespeaker.com/guides/muffled-phone-speaker-water-dust-or-damage
+```
