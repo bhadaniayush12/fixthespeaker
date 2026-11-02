@@ -37,7 +37,7 @@ const err500 = fs.readFileSync(path.join(distDir, '500.html'), 'utf8');
 assert(!err500.includes('pagead2.googlesyndication.com'), '500 error page suppresses AdSense script');
 
 // 3. Unindexed programmatic device pages must NOT have AdSense script
-const thinDevice = fs.readFileSync(path.join(distDir, 'fix-iphone-15-pro-max-speaker.html'), 'utf8');
+const thinDevice = fs.readFileSync(path.join(distDir, 'fix-iphone-16-pro-max-speaker.html'), 'utf8');
 assert(!thinDevice.includes('pagead2.googlesyndication.com'), 'Unindexed model page suppresses AdSense script');
 
 // 4. Privacy policy must include partner sites link
@@ -69,7 +69,7 @@ for (const file of ['fix-pixel-7-speaker.html', 'es/fix-motorola-edge-50-ultra-s
   const html = read(file);
   assert(!html.includes(NOINDEX) && html.includes('data-device-specific'), `Allowlisted ${file} is indexable with a device-specific section`);
 }
-for (const file of ['fix-iphone-17-pro-max-speaker.html', 'es/fix-iphone-16-plus-speaker.html', 'fix-iphone-15-pro-max-speaker.html']) {
+for (const file of ['fix-iphone-16-pro-max-speaker.html', 'es/fix-iphone-16-plus-speaker.html']) {
   const html = read(file);
   assert(html.includes(NOINDEX) && !html.includes('pagead2.googlesyndication.com'), `Non-allowlisted ${file} stays noindexed and ad-free`);
 }

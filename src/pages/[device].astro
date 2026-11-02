@@ -1,12 +1,15 @@
 ---
 import DevicePage from '../components/pages/DevicePage.astro';
 import { devices, type DeviceData } from '../data/devices';
+import { isDevicePageBuilt } from '../data/deviceRetention';
 
 export async function getStaticPaths() {
-  return Object.values(devices).map((device) => ({
-    params: { device: device.slug },
-    props: { device },
-  }));
+  return Object.values(devices)
+    .filter((device) => isDevicePageBuilt(device.slug, 'en'))
+    .map((device) => ({
+      params: { device: device.slug },
+      props: { device },
+    }));
 }
 
 export interface Props {
