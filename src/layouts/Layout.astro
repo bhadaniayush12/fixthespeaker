@@ -8,6 +8,7 @@ import { isTranslatedSubpageIndexed } from '../data/indexing';
 import { isIndexableDevicePath } from '../data/indexable-devices';
 import { devices } from '../data/devices';
 import { isDevicePageBuilt } from '../data/deviceRetention';
+import { guides } from '../data/guides';
 
 // Resolve the hashed URL for the critical latin font so we can preload it.
 // Vite's ?url suffix returns the build-output path (e.g. /_astro/geist-latin-wght-normal.<hash>.woff2).
@@ -76,6 +77,10 @@ const showAds = (showAdsProp ?? true) && !noindex;
 const isDeviceSlug = subpageSegments.length === 1 && Boolean(devices[subpageSegments[0]]);
 const getLanguageSwitcherUrl = (targetLang: string) => {
   if (!subpagePath) return getRelativeLocaleUrl(targetLang);
+  if (subpagePath.startsWith('guides/')) {
+    // Guides are English-only; never generate a localized guide URL.
+    return guides.some(({ slug }) => subpagePath === `guides/${slug}`) ? `/${subpagePath}` : '/guides';
+  }
   if (isDeviceSlug && !isDevicePageBuilt(subpageSegments[0], targetLang as SupportedLang)) {
     return getRelativeLocaleUrl(targetLang);
   }
