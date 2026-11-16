@@ -7,9 +7,9 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && npm test",
     "preview": "astro preview",
-    "test": "node scripts/test-compliance.mjs",
+    "test": "node --test scripts/check-built-site.test.mjs && node scripts/check-built-site.mjs && node scripts/test-compliance.mjs",
     "astro": "astro",
     "generate:og": "node scripts/generate-og-image.mjs",
     "generate:favicons": "node scripts/generate-favicons.mjs",
@@ -28,6 +28,7 @@
     "esbuild": true
   },
   "devDependencies": {
+    "parse5": "^8.1.1",
     "wrangler": "^4.129.0"
   }
 }
