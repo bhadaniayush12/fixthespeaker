@@ -68,14 +68,14 @@ export const subpagesContent: Record<
         {
           title: 'Why Fix The Speaker Was Created',
           paragraphs: [
-            'Smartphone speakers frequently become muffled after exposure to water from rain, workouts, showers, or accidental spills. Surface tension often traps microscopic droplets inside the dense mesh speaker grille, muting sound output and distorting audio clarity.',
-            'While popular advice often suggests burying electronics in rice (which can introduce starch dust into charging ports and microphone membranes) or waiting days for natural evaporation, playing a low tone through the speaker is a simple step you can take right away. Fix The Speaker was built to make that step free and easy in any browser, without apps or downloads.',
+            'Smartphone speakers frequently become muffled after exposure to water from rain, workouts, showers, or accidental spills. Water sitting in the speaker grille can keep the sound quiet or muffled until it dries.',
+            'While popular advice often suggests burying a wet phone in rice (which Apple advises against for iPhone) or waiting days for natural evaporation, playing a low tone through the speaker is a simple step you can take right away. Fix The Speaker was built to make that step free and easy in any browser, without apps or downloads.',
           ],
         },
         {
-          title: 'How It Works: The Acoustic Physics',
+          title: 'How the Tool Works',
           paragraphs: [
-            'All audio tones are synthesized dynamically within your web browser using standard Web Audio oscillators. The tool operates across three dedicated acoustic modes:',
+            'All audio tones are synthesized dynamically within your web browser using standard Web Audio oscillators. The tool has three modes:',
           ],
           list: [
             'Water Eject: Plays a low-frequency tone (165 Hz) through the speaker. Many people use it after water exposure, with the speaker facing down. Results vary, and it cannot repair hardware damage.',
@@ -220,7 +220,7 @@ export const subpagesContent: Record<
         'Terms of Use for Fix The Speaker. Read our terms regarding fair use of audio frequencies, hearing safety, and electronic device disclaimers.',
       heading: 'Terms of Use',
       eyebrow: 'Legal Agreement',
-      updated: '2026-09-06',
+      updated: '2026-12-27',
       intro:
         'These Terms of Use ("Terms") constitute a legally binding agreement between you and Fix The Speaker (fixthespeaker.com). By accessing or using our website and acoustic tools, you acknowledge that you have read, understood, and agree to be bound by these Terms.',
       sections: [
@@ -233,7 +233,7 @@ export const subpagesContent: Record<
         {
           title: '2. Hearing & Acoustic Safety Precautions',
           paragraphs: [
-            'Fix The Speaker generates high-volume tones, square waves, and frequency sweeps between 165 Hz and 14.5 kHz. You acknowledge and agree to the following safety requirements:',
+            'Fix The Speaker plays tones and frequency sweeps between 165 Hz and 14.5 kHz, which can be loud. You acknowledge and agree to the following safety requirements:',
           ],
           list: [
             'Remove all wired or wireless headphones, earbuds, and in-ear monitors before triggering any audio generator tone.',
@@ -284,11 +284,11 @@ export const subpagesContent: Record<
     contact: {
       title: 'Contact Us | Fix The Speaker',
       description:
-        'Contact the Fix The Speaker team for technical support, bug reports, feature requests, or partnership inquiries.',
+        'Contact Fix The Speaker for technical support, bug reports, feature requests, or partnership inquiries. Fix The Speaker is run by one person, Dev.',
       heading: 'Contact Us',
       eyebrow: 'Support & Inquiries',
       intro:
-        'Have a question, feedback, or need to report a technical bug with our speaker cleaning tool? We value your input and are here to help. Reach out to our team using the contact details below.',
+        'Have a question, feedback, or need to report a technical bug with our speaker cleaning tool? We value your input and are here to help. Fix The Speaker is a one-person project, so your email goes straight to Dev, who runs the site.',
       buttonText: 'Email support@fixthespeaker.com',
       detailsTitle: 'Helpful Details to Include in Bug Reports',
       detailsList: [
