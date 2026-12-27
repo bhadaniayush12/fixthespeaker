@@ -63,6 +63,54 @@ interface RawDeviceDef {
 }
 
 // -------------------------------------------------------------
+// Short English intros for the device pages that are built in English.
+// Each one uses only facts already sourced in src/data/deviceSpecifics.ts for that device
+// (speaker layout, water rating, the manufacturer's own advice). Shown as the hero text.
+// -------------------------------------------------------------
+const ENGLISH_INTROS: Record<string, string> = {
+  'fix-iphone-speaker':
+    'iPhones play sound through a grille on the bottom edge and through the earpiece at the top, which works as the second stereo speaker. Apple rates iPhone 12 to iPhone 16 models for 6 metres of fresh water for up to 30 minutes, and older models for less. Unlike Apple Watch, iPhone has no built-in water eject feature, so this page plays a low tone through the speaker instead.',
+  'fix-iphone-15-speaker':
+    'The iPhone 15 has stereo speakers: one behind the grille on the bottom edge, to the right of the USB-C port, and one in the earpiece at the top of the display. Apple rates it IP68, tested to 6 metres in fresh water for up to 30 minutes, and says that resistance wears down with normal use. After it gets wet, Apple advises waiting at least 5 hours before charging it with a cable.',
+  'fix-iphone-16-pro-max-speaker':
+    'On the iPhone 16 Pro Max, sound comes from a grille on the bottom edge, to the right of the USB-C connector, and from the earpiece slit above the Dynamic Island. It is rated IP68 to 6 metres for up to 30 minutes, yet Apple still advises against swimming or showering with it. To get water out of the speaker and port, Apple suggests tapping the phone gently against your hand with the connector facing down.',
+  'clean-airpods-speaker':
+    'Each AirPod has a main speaker mesh (under the ear tip on AirPods Pro), plus side vents and microphone grilles where sweat and water can sit. AirPods Pro, AirPods 3 and AirPods 4 are sweat and water resistant; AirPods (1st and 2nd generation) and AirPods Max are not. Apple says never to run AirPods under water and to let them dry completely before they go back in the case.',
+  'fix-apple-watch-speaker':
+    'Apple Watch Series 2 and later are water resistant to 50 metres (Ultra models to 100 metres), and the watch clears its own speaker with Water Lock. This page explains how to use it and what to try when sound stays muffled. The tool here plays on the phone or computer you open it on, not on the watch.',
+  'eject-water-samsung-galaxy':
+    'Galaxy phones use a bottom speaker port and an upper earpiece slit, and the water rating depends on the model: IP68 on the Galaxy S25, S24 Ultra and S22 Ultra, IP48 on the Galaxy Z Fold 6. When moisture reaches the charging port, One UI shows a water drop icon and stops cable charging. Samsung’s advice is to unplug the cable, shake the phone gently with the port facing down, and let it dry.',
+  'eject-water-samsung-galaxy-s25':
+    'The Galaxy S25 has two speakers: a port on the bottom edge next to the USB-C connector and an earpiece slit above the front camera. Samsung rates it IP68 (1.5 metres of fresh water for up to 30 minutes) and says it is not meant for the beach or pool. If moisture reaches the charging port, One UI shows a water drop icon and pauses cable charging until the port is dry.',
+  'eject-water-samsung-galaxy-s24-ultra':
+    'The Galaxy S24 Ultra’s main speaker sits on the bottom frame between the USB-C port and the S Pen slot, with a second speaker in the earpiece slit at the top. Samsung rates both the phone and its S Pen IP68, for 1.5 metres of fresh water for up to 30 minutes. After pool water, sea water or a drink, Samsung recommends a gentle rinse in fresh water before drying.',
+  'eject-water-samsung-galaxy-s22-ultra':
+    'On the Galaxy S22 Ultra, the bottom speaker grille sits between the USB-C port and the built-in S Pen, and the earpiece doubles as the second stereo speaker. Samsung rates the phone and S Pen IP68 for 1.5 metres of fresh water for up to 30 minutes, and notes that this protection weakens over time. To get water out of the openings, Samsung suggests holding the phone upright and shaking it gently 5 to 10 times, bottom edge down.',
+  'fix-samsung-galaxy-z-fold-6-speaker':
+    'The Galaxy Z Fold 6 has dual stereo speakers, with grilles on its top and bottom frame rails. Its IP48 rating covers fresh water to 1.5 metres for up to 30 minutes, but unlike the IP68 Galaxy S phones it is not dust-tight. Samsung advises against taking it to the beach or pool.',
+  'fix-android-speaker':
+    'Most Android phones have a bottom speaker grille and a top earpiece, but water ratings vary widely: IP68 on the Pixel 8 Pro, splash-only IP54 on the Redmi Note 13, and no rating listed for the Redmi 13C. Pixel and Galaxy phones warn you and block cable charging when they sense liquid in the USB port. Google’s advice for a wet phone is to turn it off, wipe it dry and leave it flat to dry at room temperature.',
+  'fix-pixel-8-pro-speaker':
+    'Google’s hardware diagram for the Pixel 8 Pro shows two speakers: one in the seam above the front camera and one on the bottom edge, to the right of the USB-C port. It is designed to meet IP68 when new, but Google says it is not waterproof and that the protection fades with wear, repairs and drops. If it gets wet, Google says to turn it off, wipe it dry and leave it on a flat surface at room temperature.',
+  'fix-pixel-7-speaker':
+    'The Pixel 7 has a top speaker in the earpiece slit and a bottom-firing speaker on the lower edge, separate from its three microphones. It is designed to IP68, though Google says it is not waterproof. Google’s advice for a wet Pixel 7 is not to charge it, by cable or wirelessly, until it has dried thoroughly.',
+  'fix-pixel-7a-speaker':
+    'The Pixel 7a plays sound through a grille on the bottom edge beside the USB-C port and an earpiece speaker in the slot above the display. It is rated IP67 rather than the IP68 of the Pixel 7, and Google says it is not waterproof. Google warns against drying it with a hair dryer, compressed air or cotton swabs.',
+  'clean-pixel-buds-pro-2-speaker':
+    'Each Pixel Buds Pro 2 earbud has an 11 mm driver, with mesh under the silicone tip, a rear vent and microphone grilles where sweat and wax can build up. The earbuds are rated IP54 and the case IPX4, so they handle sweat and light rain but should never be submerged or held under a tap. Google says to let the earbuds air dry before putting them back in the case.',
+  'fix-redmi-13c-speaker':
+    'Unlike the Redmi Note series, the Redmi 13C has a single loudspeaker, on the bottom frame next to the USB-C port, with a 3.5 mm headphone jack on top. Xiaomi lists no IP rating for it, so it has no certified water resistance. Xiaomi’s instructions are to unplug cables and headphones, wipe it dry, and let it dry fully before charging.',
+  'fix-redmi-note-13-speaker':
+    'The Redmi Note 13 (4G) has two speakers: one on the bottom edge beside the USB-C port and one on the top frame next to the headphone jack and IR blaster. Xiaomi’s spec sheet for the Redmi Note 13 5G does not list dual speakers. Both models are rated IP54, which covers splashes and dust, not submersion.',
+  'fix-realme-12-pro-plus-speaker':
+    'The realme 12 Pro+ 5G has dual stereo speakers, one on the bottom frame next to the USB-C port and one in the earpiece at the top. Its IP65 rating means splash and dust resistance only: realme says it is not built for submersion and should not be held under running water. realme also says not to charge it while it is damp.',
+  'fix-motorola-edge-50-ultra-speaker':
+    'The motorola edge 50 ultra has dual stereo speakers, one on the bottom edge next to the USB-C port and one in the earpiece, and no 3.5 mm jack. Motorola rates it IP68 for 1.5 metres of fresh water for up to 30 minutes, but says it is not waterproof or made to work underwater. Motorola also says not to charge it while wet, by cable or on a wireless stand.',
+  'fix-moto-g84-speaker':
+    'The moto g84 5G has stereo speakers, one on the bottom frame beside the USB-C port and one in the top screen border, plus a 3.5 mm jack. Motorola describes it as water-repellent, protecting against spills, splashes and light rain, and says it is not made to be submerged. So the advice for this model is to wipe it dry and let it air dry, not to rinse it.',
+};
+
+// -------------------------------------------------------------
 // Metadata & Content Generator Helper
 // -------------------------------------------------------------
 function buildDeviceData(raw: RawDeviceDef): DeviceData {
@@ -87,8 +135,8 @@ function buildDeviceData(raw: RawDeviceDef): DeviceData {
   const defaultFreq = isEarbuds
     ? '165 Hz low tone + 2.5 kHz–14.5 kHz sound sweep'
     : isWatch
-    ? '165 Hz low tone played at high volume'
-    : '165 Hz low tone played at high volume + sound sweep';
+    ? '165 Hz low tone'
+    : '165 Hz low tone + sound sweep';
 
   const defaultDuration = isEarbuds ? '60 seconds per mode' : '60–120 seconds';
 
@@ -155,7 +203,7 @@ function buildDeviceData(raw: RawDeviceDef): DeviceData {
         },
         {
           name: 'Run 165 Hz Water Ejection Cycle',
-          text: 'Start the water eject tool and let the 165 Hz low tone played at high volume help clear trapped moisture from the speaker grilles.',
+          text: 'Start the water eject tool and let the low 165 Hz tone play for the full cycle while the grilles face down. It can help shake loose droplets sitting in the openings.',
         },
         {
           name: 'Dry Perimeter & Run Stereo Test',
@@ -217,12 +265,12 @@ function buildDeviceData(raw: RawDeviceDef): DeviceData {
   // Tailored FAQs
   const faqs: DeviceFAQ[] = raw.customFaqs || [
     {
-      q: `How does 165 Hz sound eject water from ${raw.shortName}?`,
-      a: `Playing a 165 Hz low tone played at high volume creates vibrations that help dislodge water droplets trapped in the ${raw.shortName} speaker openings.`,
+      q: `What does the 165 Hz tone do for ${raw.shortName} speakers?`,
+      a: `It plays a low tone through the ${raw.shortName} speaker for 60 seconds. The speaker moves as it plays, and with the openings facing down that movement can help shake loose droplets in the grille. It does not dry the inside of the device or repair a damaged speaker.`,
     },
     {
-      q: `Is running this water eject sound safe for ${raw.shortName} speakers?`,
-      a: `Yes. The tone plays within standard audio playback limits for ${raw.name} speakers.`,
+      q: `Is it OK to play this tone on ${raw.shortName}?`,
+      a: `It is an ordinary audio tone played at the volume you set, like music. Keep it away from your ears, stop if you hear rattling or distortion, and do not run it on a speaker that was already damaged.`,
     },
     {
       q: `Why does my ${raw.shortName} speaker sound muffled after getting wet?`,
@@ -238,14 +286,14 @@ function buildDeviceData(raw: RawDeviceDef): DeviceData {
   const metaDescription = `Help eject water from ${raw.name} speakers. A 165 Hz water eject tone can help clear muffled sound from speaker ports and grilles in about 60 seconds.`;
   const eyebrow = `${raw.name} Water Eject & Diagnostics`;
   const heroHeading = `Fix ${raw.name} Speaker & Eject Water`;
-  const heroSubtitle = `Play a 165 Hz low tone played at high volume to help clear muffled audio and trapped water from ${raw.name} speaker openings without installing apps.`;
+  const heroSubtitle = ENGLISH_INTROS[raw.slug] ?? `Play a low 165 Hz tone through the ${raw.name} speaker to help shake loose water sitting in the openings. It runs in your browser, with no app to install.`;
   const badge = `165 Hz ${raw.shortName} Water Eject`;
 
   const overview = [
     raw.ipRating === 'Not listed by manufacturer'
       ? `The ${raw.name} has no official ingress protection rating listed by the manufacturer. Water can collect inside speaker ports and grilles after exposure to rain, sweat, or liquid splashes, causing muffled sound.`
       : `The ${raw.name} features ${raw.ipRating} water protection, but water can collect inside speaker ports and grilles after exposure to rain, sweat, or liquid splashes, causing muffled sound.`,
-    `Fix The Speaker plays a 165 Hz low tone played at high volume directly in your web browser to help clear trapped water from speaker openings.`,
+    `Fix The Speaker plays a low 165 Hz tone in your web browser. With the speaker facing down, it can help shake loose droplets in the openings; it cannot repair a damaged speaker.`,
   ];
 
   return {
@@ -909,7 +957,7 @@ const rawCatalog: RawDeviceDef[] = [
       },
       {
         q: 'How does 165 Hz sound clear the Galaxy S24 speaker slot?',
-        a: 'Water entering the Galaxy S24 bottom speaker slot can collect across the protective mesh, muffling sound output. Playing a 165 Hz low tone played at high volume creates vibrations that help dislodge trapped droplets outward through the speaker slot.',
+        a: 'Water entering the Galaxy S24 bottom speaker slot can collect across the protective mesh, muffling sound output. The tool plays a low 165 Hz tone; with the slot facing down, the speaker\'s movement can help shake loose droplets. Results vary, and it does not dry the inside of the phone.',
       },
       {
         q: 'What should I do if the Galaxy S24 shows a "Moisture detected in USB port" alert?',
@@ -1320,12 +1368,12 @@ const rawCatalog: RawDeviceDef[] = [
         a: 'Immediately power off the device. Salt brine and pool chlorine leave corrosive chemical residues that damage the acoustic mesh and matte glass finish. Gently rinse the speaker ports and USB-C socket under a slow, low-pressure trickle of fresh tap water for 10 seconds. Pat dry with a clean cloth, run the 165 Hz water eject tone for 2 to 3 cycles with speakers pointed downward, and let dry thoroughly before charging.',
       },
       {
-        q: 'How does 165 Hz sound safely clear water from the Pixel 8 Pro speaker cavity?',
-        a: 'Playing a 165 Hz low tone played at high volume creates vibrations that help dislodge water droplets trapped across the exterior grille without exceeding safe audio playback limits.',
+        q: 'What does the 165 Hz tone do for the Pixel 8 Pro speakers?',
+        a: 'It plays a low tone through the speakers at the volume you set. With the bottom grille facing down, the speaker\'s movement can help shake loose droplets sitting in the opening. It will not dry the phone inside or fix a speaker that is damaged.',
       },
       {
         q: 'What does the "Liquid or debris in USB port" notification mean on Pixel 8 Pro?',
-        a: 'Pixel 8 Pro uses analog moisture detection across the USB-C connector pins. When liquid is present, Android disables power delivery and data transfer to protect against corrosion and short circuits. While 165 Hz ejects water from the separate speaker chamber, the USB-C port requires ambient air-drying. Stand the phone upright; you can continue using Qi or Pixel Stand wireless charging safely.',
+        a: 'Pixel 8 Pro uses analog moisture detection across the USB-C connector pins. When liquid is present, Android disables power delivery and data transfer to protect against corrosion and short circuits. The tone only reaches the speaker openings, so the USB-C port still needs to air-dry. Stand the phone upright; you can continue using Qi or Pixel Stand wireless charging safely.',
       },
     ],
   },
@@ -1916,7 +1964,7 @@ const rawCatalog: RawDeviceDef[] = [
       },
       {
         q: 'How does 165 Hz sound clear muffled audio on the Moto G84?',
-        a: 'When water enters the Moto G84 speaker openings, moisture can collect across the mesh, muffling sound. Playing a 165 Hz low tone played at high volume creates vibrations that help dislodge trapped water droplets through the grille openings.',
+        a: 'When water enters the Moto G84 speaker openings, moisture can collect across the mesh, muffling sound. Playing the low 165 Hz tone with the grille facing down can help shake some of those droplets loose. If the sound stays muffled after the phone is fully dry, the speaker may need a repair.',
       },
     ],
   },
@@ -1937,12 +1985,11 @@ const coreHubs: Record<string, DeviceData> = {
       'Help eject water from iPhone 17, 16, 15, 14, 13 & 12 speakers. A 165 Hz water eject tone clears muffled audio, bottom speaker ports, and earpiece grilles in 60s.',
     eyebrow: 'Apple iPhone Water Eject & Diagnostics',
     heroHeading: 'Fix iPhone Speaker & Eject Trapped Water',
-    heroSubtitle:
-      'Play a 165 Hz low tone played at high volume to clear muffled iPhone audio, expel water from bottom speaker grilles, and test stereo balance without installing apps.',
+    heroSubtitle: ENGLISH_INTROS['fix-iphone-speaker'],
     badge: '165 Hz iPhone Water Eject',
     ipRating: 'IP68 / IP67 (Varies by model; 6m on iPhone 12–16 per IEC 60529)',
     grilleSpecs: 'Bottom-firing speaker grille and top earpiece receiver micro-mesh',
-    acousticFreq: '165 Hz low tone played at high volume + sound sweep',
+    acousticFreq: '165 Hz low tone + sound sweep',
     recommendedDuration: '60–120 seconds (1–2 cycles)',
     compatibilityList: [
       'iPhone 16 Pro Max',
@@ -1954,7 +2001,7 @@ const coreHubs: Record<string, DeviceData> = {
     ],
     overview: [
       'Modern iPhones feature water resistance, but water can collect inside the bottom speaker grilles and top earpiece receiver mesh. This creates a muffled or quiet audio output until the grilles dry.',
-      'Unlike the Apple Watch, iOS does not provide a native built-in water eject button in the Control Center. Fix The Speaker plays a 165 Hz low tone played at high volume directly in Safari or Chrome so speaker vibrations help push trapped droplets out of the grille.',
+      'Unlike the Apple Watch, iOS does not provide a native built-in water eject button in the Control Center. Fix The Speaker plays a low 165 Hz tone in Safari or Chrome; with the bottom grille facing down, the speaker\'s movement can help shake loose droplets.',
     ],
     steps: [
       {
@@ -2015,12 +2062,11 @@ const coreHubs: Record<string, DeviceData> = {
       'Free water eject sound for every Samsung Galaxy phone: S, Z Fold, Z Flip, A series. Starts instantly in your browser, no app. Helps clear muffled audio.',
     eyebrow: 'Samsung Galaxy Acoustic Water Eject',
     heroHeading: 'Eject Water from Samsung Galaxy Speakers',
-    heroSubtitle:
-      'Clear muffled stereo sound on Samsung Galaxy S, Z, and A-series devices. The 165 Hz tone can help push trapped moisture out of the speaker ports.',
+    heroSubtitle: ENGLISH_INTROS['eject-water-samsung-galaxy'],
     badge: 'Samsung Galaxy Water Eject',
     ipRating: 'IP68 / IP67 (Varies by model; see model guide)',
     grilleSpecs: 'Bottom speaker port and upper earpiece receiver slit',
-    acousticFreq: '165 Hz low tone played at high volume + sound sweep',
+    acousticFreq: '165 Hz low tone + sound sweep',
     recommendedDuration: '60–120 seconds',
     compatibilityList: [
       'Galaxy S25',
@@ -2030,7 +2076,7 @@ const coreHubs: Record<string, DeviceData> = {
     ],
     overview: [
       'Samsung Galaxy devices feature stereo speaker systems. When exposed to water during workouts, rain, or splashes, moisture can collect across the bottom speaker port and upper earpiece slit, muffling sound output.',
-      'Fix The Speaker plays a 165 Hz low tone played at high volume to help clear trapped moisture from the bottom speaker port and earpiece.',
+      'Fix The Speaker plays a low 165 Hz tone that can help shake loose droplets from the bottom speaker port and earpiece when they face down.',
     ],
     steps: [
       {
@@ -2091,8 +2137,7 @@ const coreHubs: Record<string, DeviceData> = {
       'Eject water and clear earwax from AirPods Pro and AirPods 2, 3 & 4 speaker mesh. 165 Hz tone and high-frequency sweep restore muffled earbud sound in 60s.',
     eyebrow: 'AirPods Speaker Cleaning & Water Eject',
     heroHeading: 'Clean AirPods Speaker Mesh & Eject Water',
-    heroSubtitle:
-      'Restore clear sound to muffled AirPods and AirPods Pro. Eject sweat, water, and dislodge earwax from acoustic mesh grilles using sound frequencies.',
+    heroSubtitle: ENGLISH_INTROS['clean-airpods-speaker'],
     badge: 'AirPods Mesh Cleaner & Water Eject',
     ipRating: 'IP54 / IPX4 (Varies by model; AirPods 1/2 and Max not water resistant)',
     grilleSpecs: 'Acoustic speaker mesh and side air vents on each earbud',
@@ -2167,8 +2212,7 @@ const coreHubs: Record<string, DeviceData> = {
       'How to clear water from an Apple Watch speaker with the built-in Water Lock, what to do when it still sounds muffled, and how to clear your iPhone speaker too.',
     eyebrow: 'Apple Watch Water Lock Guide',
     heroHeading: 'Fix Apple Watch Speaker & Clear Trapped Water',
-    heroSubtitle:
-      'Your Apple Watch clears its own speaker with Water Lock. This page explains how to use it, what to try when sound stays muffled, and lets you clear water from the iPhone or other phone you are browsing on.',
+    heroSubtitle: ENGLISH_INTROS['fix-apple-watch-speaker'],
     badge: 'Apple Watch Water Lock',
     ipRating: 'WR50 (50m water resistance) / Ultra: WR100 (100m, EN13319)',
     grilleSpecs: 'Side speaker slots + microphone ports',
@@ -2243,12 +2287,11 @@ const coreHubs: Record<string, DeviceData> = {
       'Free water eject sound for any Android phone: Pixel, Samsung, Xiaomi, OnePlus, Motorola. Instant, in your browser, no app. Helps clear muffled audio.',
     eyebrow: 'Universal Android Speaker Cleaner & Water Eject',
     heroHeading: 'Fix Android Phone Speaker & Eject Water',
-    heroSubtitle:
-      'Clear muffled audio, eject trapped water, and clean dust from Google Pixel, Xiaomi, OnePlus, Moto, and all Android smartphone speakers using 165 Hz sound.',
+    heroSubtitle: ENGLISH_INTROS['fix-android-speaker'],
     badge: 'Universal Android Water Eject',
     ipRating: 'Varies by model (see manufacturer specifications)',
     grilleSpecs: 'Bottom-firing speaker port and top earpiece receiver (stereo on most models)',
-    acousticFreq: '165 Hz low tone played at high volume + 2.5 kHz–14.5 kHz sound sweep',
+    acousticFreq: '165 Hz low tone + 2.5 kHz–14.5 kHz sound sweep',
     recommendedDuration: '60–120 seconds',
     compatibilityList: [
       'Galaxy S25',
@@ -2261,7 +2304,7 @@ const coreHubs: Record<string, DeviceData> = {
     ],
     overview: [
       'When water enters smartphone speaker ports, it can cause muffled, low, or crackly sound.',
-      'Fix The Speaker plays a 165 Hz low tone played at high volume in your Android browser to help clear trapped moisture from the speaker channels.',
+      'Fix The Speaker plays a low 165 Hz tone in your Android browser that can help shake loose droplets from the speaker openings.',
     ],
     steps: [
       {

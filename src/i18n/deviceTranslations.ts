@@ -56,7 +56,7 @@ const spanishCustomContent: Record<string, { tips: string[]; faqs: DeviceFAQ[] }
       },
       {
         q: '¿Cómo expulsa el agua el sonido de 165 Hz en el Pixel 8 Pro?',
-        a: 'El tono acústico de 165 Hz genera ondas periódicas de presión que hacen vibrar el diafragma del altavoz a su frecuencia de resonancia mecánica. Este desplazamiento vence la tensión superficial del agua atrapada en la malla, pulverizando las microgotas y expulsándolas hacia el exterior sin forzar el amplificador.',
+        a: 'El tono de 165 Hz es un sonido grave que se reproduce por el altavoz. Con la rejilla hacia abajo, la vibración puede ayudar a soltar gotas que quedan en la abertura. Los resultados varían y no repara un altavoz dañado.',
       },
       {
         q: '¿Qué significa la notificación "Líquido o suciedad en el puerto USB" en el Pixel 8 Pro?',
@@ -97,7 +97,7 @@ const spanishCustomContent: Record<string, { tips: string[]; faqs: DeviceFAQ[] }
     faqs: [
       {
         q: '¿Es seguro expulsar agua a 165 Hz en los altavoces Dolby Atmos de Motorola?',
-        a: 'Sí. La frecuencia de 165 Hz produce ondas de presión que coinciden con la resonancia mecánica de las cavidades acústicas sin sobrepasar los límites de los transductores de Motorola, eliminando el agua sin descalibrar el perfil Dolby Atmos.',
+        a: 'Es un tono grave normal, como los que suenan en la música. Mantén el teléfono lejos de los oídos mientras suena y detenlo si oyes distorsión. No repara un altavoz que ya esté dañado.',
       },
     ],
   },
@@ -128,7 +128,7 @@ const spanishCustomContent: Record<string, { tips: string[]; faqs: DeviceFAQ[] }
       },
       {
         q: '¿Cómo ayuda el sonido de 165 Hz a solucionar el audio apagado en el Moto G84?',
-        a: 'El agua depositada en la fina malla acústica crea una película líquida por tensión superficial que bloquea las frecuencias medias y agudas. La oscilación a 165 Hz hace vibrar la membrana con pulsos de aire que rompen esa película y proyectan las gotas al exterior.',
+        a: 'El agua que queda en la malla del altavoz puede apagar el sonido hasta que se seca. El tono de 165 Hz puede ayudar a soltar gotas de la abertura con la rejilla hacia abajo. Los resultados varían.',
       },
     ],
   },
@@ -206,7 +206,7 @@ function buildSpanish(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Sube el volumen al 100%',
-          text: 'Ajusta el volumen multimedia al máximo para lograr la mayor excursión del diafragma acústico.',
+          text: 'Sube el volumen multimedia y mantén el teléfono lejos de los oídos mientras suena el tono.',
         },
         {
           name: 'Inicia el tono de expulsión de 165 Hz',
@@ -290,11 +290,11 @@ function buildSpanish(device: DeviceData): LocalizedDeviceContent {
     : [
     {
       q: `¿Cómo expulsa el sonido de 165 Hz el agua de ${device.shortName}?`,
-      a: `La frecuencia de 165 Hz coincide con la resonancia mecánica de las microcámaras de altavoz. Al vibrar intensamente, desplaza ráfagas de aire que rompen la tensión superficial del agua atrapada en la malla acústica de ${device.shortName}, expulsándola hacia el exterior.`,
+      a: `El tono de 165 Hz es un sonido grave que se reproduce por el altavoz de ${device.shortName}. Con la rejilla hacia abajo, la vibración puede ayudar a soltar gotas de la abertura. Los resultados varían y no seca el interior del teléfono.`,
     },
     {
       q: `¿Por qué el altavoz de mi ${device.shortName} suena apagado tras mojarse?`,
-      a: `Al entrar agua en la rejilla, la tensión superficial forma una película líquida que bloquea la vibración de las ondas sonoras. Al expulsar el agua, el sonido recupera su volumen y nitidez originales.`,
+      a: `El agua que queda en la rejilla puede hacer que el sonido salga bajo o apagado hasta que se seca. Si sigue así cuando el teléfono está completamente seco, contacta con el fabricante o un servicio técnico.`,
     },
     {
       q: `¿Cuántos ciclos de limpieza debo ejecutar?`,
@@ -316,11 +316,11 @@ function buildSpanish(device: DeviceData): LocalizedDeviceContent {
       : isTablet || isLaptop
       ? 'Rejillas de altavoces estéreo multicanal con microperforaciones'
       : 'Ranuras inferiores de precisión y microrejilla de auricular superior',
-    acousticFreq: 'Onda cuadrada resonante a 165 Hz + barrido armónico',
+    acousticFreq: 'Tono de 165 Hz + barrido de alta frecuencia',
     recommendedDuration: '60 a 120 segundos (1 a 2 ciclos)',
     overview: [
-      `El ${device.name} cuenta con protección ${device.ipRating}, pero la tensión superficial del agua suele atrapar gotas microscópicas dentro de la rejilla acústica tras exponerse a lluvia, sudor o agua. Esto causa un audio sordo y distorsionado.`,
-      `Fix The Speaker genera ondas sonoras de resonancia a 165 Hz directamente en tu navegador para desalojar las gotas de agua atrapadas y limpiar los altavoces de forma rápida y segura.`,
+      `El ${device.name} tiene protección ${device.ipRating}, pero tras la lluvia, el sudor o una salpicadura puede quedar agua en la rejilla del altavoz y hacer que el sonido salga apagado hasta que se seca.`,
+      `Fix The Speaker reproduce un tono grave de 165 Hz en tu navegador, que mucha gente usa después de que entre agua en el altavoz. Los resultados varían y no repara un altavoz dañado.`,
     ],
     steps,
     technicalTips,
@@ -447,7 +447,7 @@ function buildJapanese(device: DeviceData): LocalizedDeviceContent {
   const faqs: DeviceFAQ[] = [
     {
       q: `165Hzの音波でなぜ${device.shortName}から水が抜けるのですか？`,
-      a: `165Hzの周波数はスマホ・イヤホンの小型スピーカーチャンバーの共振周波数に最適化されています。振動板が激しく往復運動することで強い空気圧が発生し、メッシュに張り付いた水の表面張力を破壊して水滴を押し出します。`,
+      a: `165Hzは低い音で、スピーカーから再生されます。スピーカーを下に向けて使うと、振動でグリルの水滴が落ちやすくなることがあります。効果には個人差があり、故障したスピーカーは直せません。`,
     },
     {
       q: `水に濡れた後、音がこもる原因は何ですか？`,
@@ -473,11 +473,11 @@ function buildJapanese(device: DeviceData): LocalizedDeviceContent {
       : isTablet || isLaptop
       ? '精密加工マルチスピーカーグリル'
       : '高精度切削ボトム音響ポート＆上部レシーバーマイクロメッシュ',
-    acousticFreq: '165 Hz 低周波共振矩形波 ＋ 高調波スイープ',
+    acousticFreq: '165 Hz の低音 ＋ 高周波スイープ',
     recommendedDuration: '60〜120秒（1〜2サイクル）',
     overview: [
       `${device.name}は${device.ipRating}の防水仕様を備えていますが、雨や汗、水没後にスピーカーの微細メッシュ内に水滴が表面張力で閉じ込められ、音がこもったり小さくなったりします。`,
-      `Fix The Speakerはブラウザ上で高振幅の165Hz共振音波を直接生成し、スピーカー内の水滴を安全かつ迅速に排出します。`,
+      `Fix The Speakerはブラウザ上で165Hzの低い音を再生します。水に濡れたあとに使う人が多いですが、効果には個人差があり、故障したスピーカーは修理できません。`,
     ],
     steps,
     technicalTips,
@@ -526,7 +526,7 @@ function buildFrench(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Réglez le volume à 100%',
-          text: 'Montez le volume au maximum pour obtenir une excursion maximale de la membrane.',
+          text: 'Montez le volume et gardez le téléphone loin de vos oreilles pendant le son.',
         },
         {
           name: 'Lancez l’éjection d’eau à 165 Hz',
@@ -604,11 +604,11 @@ function buildFrench(device: DeviceData): LocalizedDeviceContent {
   const faqs: DeviceFAQ[] = [
     {
       q: `Comment le son 165 Hz éjecte-t-il l’eau de ${device.shortName} ?`,
-      a: `La fréquence de 165 Hz correspond à la résonance acoustique des micro-haut-parleurs. La membrane vibre à grande amplitude pour chasser l’eau piégée par la pression de l’air.`,
+      a: `Le son de 165 Hz est un son grave joué dans le haut-parleur. Grille vers le bas, la vibration peut aider à faire sortir les gouttes de l’ouverture. Les résultats varient et il ne répare pas un haut-parleur endommagé.`,
     },
     {
       q: `Pourquoi le son est-il étouffé après être tombé dans l’eau ?`,
-      a: `L’eau forme un film sur la grille par tension superficielle, bloquant la diffusion du son. L’éjection rétablit la clarté instantanément.`,
+      a: `L’eau restée dans la grille peut étouffer le son jusqu’à ce qu’elle sèche. Si le son reste étouffé une fois le téléphone sec, contactez le fabricant ou un réparateur.`,
     },
     {
       q: `Combien de cycles faut-il lancer ?`,
@@ -630,7 +630,7 @@ function buildFrench(device: DeviceData): LocalizedDeviceContent {
       : isTablet || isLaptop
       ? 'Grilles de haut-parleurs stéréo multi-canaux'
       : 'Ports acoustiques inférieurs usinés de précision et micro-grille supérieure',
-    acousticFreq: 'Onde carrée résonante basse fréquence 165 Hz + balayage harmonique',
+    acousticFreq: 'Son de 165 Hz + balayage haute fréquence',
     recommendedDuration: '60 à 120 secondes (1 à 2 cycles)',
     overview: [
       `Le ${device.name} bénéficie d’un indice ${device.ipRating}, mais des gouttes d’eau restent souvent piégées dans la grille acoustique après une exposition à la pluie ou à l’eau.`,
@@ -710,7 +710,7 @@ function buildGerman(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: '165-Hz-Wasser-Auswurf starten',
-          text: 'Starten Sie den Ton, um die Feuchtigkeit durch Resonanzschwingungen aus den Kammern zu drücken.',
+          text: 'Starten Sie den Ton und halten Sie das Gerät mit dem Lautsprecher nach unten.',
         },
         {
           name: 'Gitter abtrocknen & Stereo testen',
@@ -1075,7 +1075,7 @@ function buildKorean(device: DeviceData): LocalizedDeviceContent {
   const faqs: DeviceFAQ[] = [
     {
       q: `165Hz 소리가 어떻게 ${device.shortName}에서 물을 빼내나요?`,
-      a: `165Hz 주파수는 소형 스피커 공진점에 맞춰져 있습니다. 진동판이 강하게 공기를 밀어내며 스피커 망에 맺힌 물방울을 밖으로 배출합니다.`,
+      a: `165Hz는 낮은 소리로, 스피커로 재생됩니다. 그릴을 아래로 향하게 하면 진동이 물방울을 떨어뜨리는 데 도움이 될 수 있습니다. 결과는 사람마다 다르며 고장 난 스피커는 고칠 수 없습니다.`,
     },
     {
       q: `물에 젖은 후 소리가 먹먹한 이유는?`,
@@ -1092,7 +1092,7 @@ function buildKorean(device: DeviceData): LocalizedDeviceContent {
     metaDescription: `${device.name} 스피커에 들어간 물방울을 165Hz 음파 진동으로 배출하세요. 60초 만에 먹먹해진 소리와 하단 스피커 망을 청소합니다.`,
     eyebrow: `${device.shortName} 스피커 물빼기 및 자가진단`,
     heroHeading: `${device.shortName} 스피커 물빼기 & 먹먹한 소리 해결`,
-    heroSubtitle: `앱 설치 없이 브라우저에서 165Hz 중저음 공진 펄스를 재생하여 ${device.name} 스피커 그릴에 갇힌 물방울을 강력하게 밀어냅니다.`,
+    heroSubtitle: `앱 설치 없이 브라우저에서 165Hz 낮은 소리를 재생합니다. ${device.name} 스피커가 물에 젖은 뒤 사용하는 분들이 많지만, 결과는 사람마다 다릅니다.`,
     badge: `165 Hz ${device.shortName} 물빼기 사운드`,
     grilleSpecs: isEarbuds
       ? '초미세 음향 메쉬 및 압력 완화 통기구'
@@ -1101,7 +1101,7 @@ function buildKorean(device: DeviceData): LocalizedDeviceContent {
       : isTablet || isLaptop
       ? '다채널 스테레오 정밀 스피커 그릴'
       : '정밀 가공 하단 스피커 포트 및 상단 수화부 마이크로 메쉬',
-    acousticFreq: '165 Hz 저주파 공진 구형파 + 고주파 하모닉 스윕',
+    acousticFreq: '165 Hz 낮은 소리 + 고주파 스윕',
     recommendedDuration: '60~120초 (1~2회 반복)',
     overview: [
       `${device.name}은(는) ${device.ipRating} 방수를 지원하지만, 비나 땀, 침수 후 스피커 망에 미세한 물방울이 갇혀 소리가 먹먹해지기 쉽습니다.`,
@@ -1232,7 +1232,7 @@ function buildItalian(device: DeviceData): LocalizedDeviceContent {
   const faqs: DeviceFAQ[] = [
     {
       q: `In che modo il suono a 165 Hz espelle l’acqua da ${device.shortName}?`,
-      a: `La frequenza a 165 Hz sfrutta la risonanza dei microaltoparlanti, generando getti d’aria che rompono la tensione superficiale ed espellono l’acqua dalla griglia di ${device.shortName}.`,
+      a: `Il tono a 165 Hz è un suono basso riprodotto dall’altoparlante di ${device.shortName}. Con la griglia verso il basso, la vibrazione può aiutare a far uscire le gocce dall’apertura. I risultati variano e non ripara un altoparlante danneggiato.`,
     },
     {
       q: `Perché il suono è ovattato dopo il contatto con l’acqua?`,
@@ -1258,7 +1258,7 @@ function buildItalian(device: DeviceData): LocalizedDeviceContent {
       : isTablet || isLaptop
       ? 'Griglie per altoparlanti stereo multicanale'
       : 'Porte acustiche inferiori lavorate di precisione e microretina superiore',
-    acousticFreq: 'Onda quadra risonante a bassa frequenza da 165 Hz + sweep armonico',
+    acousticFreq: 'Tono a 165 Hz + sweep ad alta frequenza',
     recommendedDuration: '60–120 secondi (1–2 cicli)',
     overview: [
       `Il ${device.name} è dotato di protezione ${device.ipRating}, ma l’acqua può rimanere intrappolata nella griglia acustica dopo l’esposizione a pioggia o liquidi.`,

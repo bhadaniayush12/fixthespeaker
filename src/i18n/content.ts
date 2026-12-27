@@ -25,7 +25,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
   en: {
     title: 'Fix The Speaker: Water Eject Sound & Phone Speaker Cleaner',
     description:
-      'Free online tool to fix the speaker on my iPhone, Android, or laptop. Play a 165 Hz water eject sound or high-frequency sweep to clean speaker dust in 60s.',
+      'Free browser tool for a muffled phone speaker: play a low-frequency water eject tone or a dust cleaner sweep through your speaker. No app to install.',
     keywords: [
       'fix the speaker',
       'how to fix the speaker on my iphone',
@@ -44,26 +44,23 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     canonicalPath: '/',
     articleHeading: 'How to Fix the Speaker on Your iPhone & Android with Water Eject Sound Waves',
     articleIntro:
-      'Accidentally dropped your smartphone in a swimming pool, sink, bath, or caught in heavy rain? When liquid penetrates the acoustic mesh, surface tension traps droplets inside the speaker chamber. This causes muffled sound, distorted bass, low playback volume, or crackling audio. Fix The Speaker is a free, web-based water eject shortcut alternative designed to unclog speaker grilles in 60 seconds without installing apps.',
+      'Dropped your phone in a pool, sink or bath, or got caught in heavy rain? Water sitting in the speaker grille can make the sound muffled, quiet or crackly until it dries. Fix The Speaker is a free tool that runs in your browser: it plays a low-frequency tone through your speaker, which many people use after water exposure while the phone dries. Results vary, and it cannot repair a speaker that is damaged.',
     sections: [
       {
-        heading: 'The Physics of Water Ejection: How 165 Hz Acoustic Sound Waves Work',
+        heading: 'What the Water Eject Tone Does',
         paragraphs: [
-          'A phone speaker consists of an ultra-thin diaphragm (cone) driven by an electromagnetic voice coil inside a micro-acoustic cavity. When liquid enters the speaker grille, the droplets form a liquid barrier over the fine mesh perforations due to capillary action and liquid surface tension.',
-          'Fix The Speaker generates a calibrated 165 Hz square wave tone. At 165 Hz, the speaker diaphragm operates at its mechanical resonant frequency, producing maximum physical cone excursion (displacement). Unlike smooth sine waves, square waves deliver steep rise times and sharp pressure differentials.',
-          'These rapid pressure bursts push against the trapped liquid from behind the grille. Each pulse physically forces droplets outward through the tiny mesh perforations, allowing gravity to carry the water away when the speaker faces downward.',
+          'The Water Eject mode plays a low-frequency tone (165 Hz) through your speaker for 60 seconds. The speaker moves as it plays any sound, and with the grille facing down that movement can help shake loose droplets sitting in the opening.',
+          'It is not a repair. It does not dry the inside of the phone, and it cannot fix a speaker that was damaged by water, a drop or wear. If the sound is still muffled once the phone is completely dry, contact the manufacturer or a repair shop. Our guide on whether water eject sounds work goes into what is and is not known.',
         ],
       },
       {
-        heading: 'Water Eject vs. Dust Cleaner: Choosing the Right Frequency Mode',
-        paragraphs: [
-          'Different acoustic obstructions require distinct vibrational frequencies. Using the wrong tone will not effectively dislodge particles or water:',
-        ],
+        heading: 'The Three Modes',
+        paragraphs: ['The tool has three modes. Each plays a different sound through the speaker of the device you open it on:'],
         listType: 'ul',
         listItems: [
-          'Water Eject Mode (165 Hz Bass Wave + Sub-Harmonics): Optimized specifically for liquid extraction after rain, pool splashes, or gym sweat. Low frequencies generate maximum volume of air displacement with high bass resonance.',
-          'Dust Cleaner Mode (2.5 kHz to 14.5 kHz Turbo Sawtooth Sweep): Over months of daily use, dry pocket lint, sand, and fine dust accumulate inside the exterior mesh. Our high-frequency sweep produces intense micro-vibrations that crack loose dried debris and lint without physical prodding.',
-          'Speaker Test Mode (Dual-Layer Stereo Diagnostics): Plays calibrated isolated left, right, and combined stereo tones. This enables you to pinpoint whether muffled sound is resolved or if hardware damage exists on a specific channel.',
+          'Water Eject: a low-frequency tone, for use after rain, a splash or a spill.',
+          'Dust Cleaner: a high-frequency sweep. Lint and dust in the grille mostly come off with a soft, dry brush; the sweep is an optional extra before brushing.',
+          'Speaker Test: plays a tone on the left, the right and both channels, so you can hear whether one side is quieter than the other.',
         ],
       },
       {
@@ -75,19 +72,19 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         listItems: [
           'Remove Protective Cases: Thick silicone or leather cases trap expelled water against the exterior speaker port. Always take off the case first.',
           'Face Speaker Grille Downward: Hold your iPhone or Android phone vertically over a soft microfiber cloth or paper towel with the bottom speaker pointing down.',
-          'Turn Device Volume to 100%: Sound wave ejection requires maximum diaphragm amplitude. Ensure your media volume slider is at absolute maximum.',
-          'Start Water Eject and Complete the 60-Second Cycle: Tap Start Ejection and let the full cycle run. Wipe away expelled droplets and repeat 2 to 3 times for stubborn moisture.',
-          'Run Speaker Test Verification: After wiping dry, switch to Speaker Test to confirm balanced stereo volume across all channels.',
+          'Turn the Volume Up: Raise the media volume, and keep the phone away from your ears while the tone plays.',
+          'Start Water Eject and Let the 60-Second Cycle Finish: Tap Start Ejection and let it run. Wipe away any water, and run another cycle if the sound is still muffled.',
+          'Check with Speaker Test: Once the phone is wiped dry, switch to Speaker Test and listen to each side.',
         ],
       },
       {
-        heading: 'Why You Should Never Use Rice, Hairdryers, or Needles',
+        heading: 'Skip the Rice, Heat and Pins',
         paragraphs: [
-          'Common internet myths often cause permanent hardware damage to delicate smartphone acoustic components:',
-          'Uncooked rice contains starch powder and small grains that enter charging ports and speaker grilles, swelling with moisture and permanently cementing the mesh.',
-          'Hairdryers blow pressurized heat that melts water-resistant rubber gaskets, compromises internal adhesive seals, and pushes moisture deeper into the motherboard.',
-          'Needles, pins, or cotton swabs can easily puncture the acoustic waterproof membrane (IP68 acoustic mesh), destroying water resistance and damaging the driver cone.',
-          'In contrast, acoustic sound wave water ejection is non-invasive and relies on pure mechanical air displacement.',
+          'Some popular fixes do more harm than good. Apple, for example, advises against them for a wet iPhone:',
+          'Do not put the phone in a bag of rice. Apple warns that small particles of rice can get into the phone and damage it.',
+          'Do not dry it with a hair dryer, another heat source or compressed air.',
+          'Do not push cotton swabs, paper towels, pins or needles into the speaker grille or the charging port.',
+          'Instead, wipe the phone, let it dry somewhere with some airflow, and wait until it is completely dry before charging it with a cable.',
         ],
       },
       {
@@ -101,7 +98,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     faqs: [
       {
         q: 'How does the water eject sound fix the speaker on my iPhone?',
-        a: 'The water eject sound plays a 165 Hz pulsing square wave that vibrates the speaker diaphragm at its maximum physical limit. This creates rapid air pressure behind the grille that forces trapped water droplets out through the mesh holes.',
+        a: 'It plays a low-frequency tone through the iPhone speaker. Many people use it after water exposure, holding the phone with the speaker facing down so the vibration can help shake out droplets in the grille. Results vary: it does not dry the inside of the phone and cannot repair a damaged speaker.',
       },
       {
         q: 'Is this water eject sound safe for my phone speakers?',
@@ -109,23 +106,23 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
       },
       {
         q: 'How long should I run the speaker water eject sound?',
-        a: 'One 60-second cycle clears most everyday water exposure. If your audio still sounds muffled or quiet, wipe the grille with a lint-free cloth and run a second or third cycle.',
+        a: 'Start with one 60-second cycle. If the sound is still muffled or quiet, wipe the grille with a lint-free cloth and run another, then let the phone dry. If it stays muffled once the phone is completely dry, the problem may not be water.',
       },
       {
         q: 'How is this different from the Apple Watch water eject or Siri water eject shortcut?',
-        a: 'Apple Watch has its own Water Lock feature, which plays a sound from the watch speaker; this website cannot play sound through the watch. Our tool uses a similar idea, a low tone at full volume, for phones, tablets and laptops in any web browser, with no shortcut or app to install.',
+        a: 'Apple Watch has its own Water Lock feature, which plays a sound from the watch speaker; this website cannot play sound through the watch. Our tool uses a similar idea, a low tone played through the speaker, for phones, tablets and laptops in any web browser, with no shortcut or app to install.',
       },
       {
         q: 'How do I clean my speaker dust with sound?',
-        a: 'Switch to the Dust Cleaner mode. It plays an aggressive 2.5 kHz to 14.5 kHz harmonic sweep that creates fast micro-vibrations. This loosens dried lint and dirt so you can easily brush it off with a soft dry toothbrush.',
+        a: 'Dust and lint mostly come off with a soft, dry toothbrush brushed gently over the grille. The Dust Cleaner mode plays a high-frequency sweep you can run first, but brushing does most of the work.',
       },
       {
         q: 'Why does my speaker still sound muffled after water ejection?',
-        a: 'If sound remains muffled after 3 cycles, surface minerals or lint may be blocking the grille, or moisture may have travelled beyond the mesh. Run Dust Cleaner, allow the device to air dry in a well-ventilated area, and verify with Speaker Test.',
+        a: 'Water may still be drying, or lint or dirt may be blocking the grille. Let the device air dry in a well-ventilated area, brush the grille gently, and check with Speaker Test. If it is still muffled once fully dry, the speaker may be damaged and need a repair.',
       },
       {
         q: 'Does this tool require microphone access or record anything?',
-        a: 'No. All sound waves are synthesized client-side directly on your device using the Web Audio API. We never request microphone permissions and zero audio data is recorded or uploaded.',
+        a: 'No. The sounds are generated on your device with the Web Audio API. The site never asks for microphone access, and nothing is recorded or uploaded.',
       },
       {
         q: 'Can I use this water eject tool on AirPods, earbuds, or Bluetooth speakers?',
@@ -152,14 +149,13 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     canonicalPath: '/es',
     articleHeading: 'Cómo arreglar el altavoz de tu móvil y expulsar agua con ondas de sonido',
     articleIntro:
-      '¿Se te ha caído el móvil al agua, a la piscina o te ha pillado la lluvia? Cuando el agua entra en el altavoz del teléfono, la tensión superficial retiene las gotas en la malla acústica, haciendo que el audio suene apagado, distorsionado o muy bajo. Fix The Speaker es una solución online gratuita para expulsar agua y desatascar el altavoz en 60 segundos sin necesidad de instalar apps.',
+      '¿Se te ha caído el móvil al agua o te ha pillado la lluvia? El agua que queda en la rejilla del altavoz puede hacer que el sonido salga apagado, bajo o con chasquidos hasta que se seca. Fix The Speaker es una herramienta gratuita que funciona en el navegador: reproduce un tono de baja frecuencia por el altavoz, algo que mucha gente usa mientras el móvil se seca. Los resultados varían y no repara un altavoz dañado.',
     sections: [
       {
-        heading: 'Cómo funciona el sonido para expulsar agua a 165 Hz',
+        heading: 'Qué hace el tono para expulsar agua',
         paragraphs: [
-          'El altavoz del móvil funciona mediante una membrana que vibra rápidamente accionada por una bobina electromagnética. Cuando entra agua, las microgotas forman una película líquida sobre los orificios de la rejilla exterior debido a la tensión superficial.',
-          'Nuestra herramienta genera un tono pulsante de 165 Hz con onda cuadrada. A esta frecuencia exacta, el diafragma del altavoz realiza su máximo desplazamiento mecánico, generando ráfagas de presión de aire continuas.',
-          'Esta presión empuja las gotas de agua desde el interior hacia el exterior de la rejilla. Al colocar el móvil boca abajo, la gravedad ayuda a que el agua caiga sobre un paño seco.',
+          'El modo Expulsar Agua reproduce un tono de baja frecuencia (165 Hz) por el altavoz durante 60 segundos. El altavoz se mueve al reproducir cualquier sonido y, con la rejilla hacia abajo, ese movimiento puede ayudar a soltar gotas que quedan en la abertura.',
+          'No es una reparación. No seca el interior del teléfono y no arregla un altavoz dañado por el agua, una caída o el desgaste. Si el sonido sigue apagado cuando el móvil está completamente seco, contacta con el fabricante o con un servicio técnico.',
         ],
       },
       {
@@ -169,7 +165,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         ],
         listType: 'ul',
         listItems: [
-          'Modo Expulsar Agua (165 Hz Graves): Diseñado para expulsar líquidos tras contacto con agua, lluvia o sudor. Crea una fuerte presión de aire.',
+          'Modo Expulsar Agua (165 Hz, tono grave): para usar después de lluvia, salpicaduras o un derrame.',
           'Modo Limpiar Polvo (2,5 kHz a 14,5 kHz Barrido Turbo): Emite microvibraciones agudas que despegan pelusas, polvo y arena incrustada en la malla protectora.',
           'Modo Prueba de Altavoz (Estéreo): Comprueba de forma independiente los canales izquierdo y derecho para verificar si el sonido se ha recuperado al 100%.',
         ],
@@ -183,7 +179,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         listItems: [
           'Quita la funda: Las fundas retienen el agua expulsada contra el borde del altavoz.',
           'Coloca el altavoz hacia abajo: Sujeta el teléfono en posición vertical sobre un paño seco o toalla de papel.',
-          'Sube el volumen al 100%: La potencia sonora máxima es clave para que el diafragma empuje el agua con fuerza.',
+          'Sube el volumen: sube el volumen multimedia y mantén el móvil lejos de los oídos mientras suena el tono.',
           'Pulsa Iniciar Expulsión y espera 60 segundos: Deja que el sonido actúe. Seca las gotas y repite 2 o 3 veces si es necesario.',
           'Comprueba con la Prueba de Altavoz: Verifica que ambos canales emitan un sonido nítido y potente.',
         ],
@@ -207,7 +203,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     faqs: [
       {
         q: '¿Cómo funciona el sonido para expulsar agua del altavoz?',
-        a: 'Genera una onda de 165 Hz que hace vibrar la membrana del altavoz al máximo, empujando las gotas de agua fuera de la rejilla mediante presión de aire.',
+        a: 'Reproduce un tono de baja frecuencia por el altavoz. Mucha gente lo usa después de que entre agua, con el altavoz hacia abajo para que la vibración ayude a soltar gotas de la rejilla. Los resultados varían: no seca el interior del teléfono ni repara un altavoz dañado.',
       },
       {
         q: '¿Es seguro usar este tono en mi iPhone o Android?',
@@ -249,14 +245,13 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     canonicalPath: '/ja',
     articleHeading: 'スマホのスピーカーに入った水を音波（165Hz水抜き音）で排出・修理する方法',
     articleIntro:
-      'スマホをお風呂、プール、雨、トイレなどで水没させてしまい、スピーカーの音が小さくなったり、こもったりしていませんか？スピーカーグリルに入り込んだ水分は、表面張力によって微細なメッシュ穴に留まります。Fix The Speakerは、アプリのインストール不要で、ブラウザから165Hzの強力な水抜き音を再生し、水滴を外へ押し出す無料のWebツールです。',
+      'スマホをお風呂、プール、雨などで濡らしてしまい、スピーカーの音が小さくなったり、こもったりしていませんか？スピーカーグリルに残った水は、乾くまで音をこもらせることがあります。Fix The Speakerはアプリ不要でブラウザから低い周波数の音を再生する無料ツールで、スマホが乾くまでの間に使う人が多くいます。効果には個人差があり、故障したスピーカーは修理できません。',
     sections: [
       {
-        heading: '水抜き音の仕組み：なぜ165Hzの音波で水が抜けるのか？',
+        heading: '水抜き音がすること',
         paragraphs: [
-          'スマホのスピーカーは、電気信号を受けて振動板が前後に動くことで音を出します。水滴がメッシュを塞ぐと、音がこもって聞こえなくなります。',
-          '本ツールが再生する165Hzの矩形波（パルス音）は、スマホの小型スピーカーが最も大きく振動する周波数帯に調整されています。',
-          'この強力な空気圧の押し出しにより、メッシュに詰まった水滴が物理的に外へと押し出されます。スピーカーを下に向けることで、重力とともに水滴が排出されます。',
+          '水抜きモードは、低い周波数の音（165Hz）を60秒間スピーカーから再生します。スピーカーは音を出すときに振動するため、グリルを下に向けておくと、その振動で開口部の水滴が落ちやすくなることがあります。',
+          '修理ではありません。本体内部を乾かすことはできず、水濡れ・落下・劣化で故障したスピーカーも直せません。完全に乾いても音がこもる場合は、メーカーや修理店に相談してください。',
         ],
       },
       {
@@ -266,7 +261,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         ],
         listType: 'ul',
         listItems: [
-          '水抜きモード（165Hz 重低音パルス）：水没、お風呂での水滴侵入、雨濡れに最適。強力な空気圧で水を押し出します。',
+          '水抜きモード（165Hzの低い音）：雨や水しぶき、こぼした水で濡れたあとに使います。',
           'ホコリ掃除モード（2.5kHz〜14.5kHz ターボスイープ）：ポケットの糸くずや砂埃の除去に最適。高周波微振動でこびりついた汚れを浮かせます。',
           'スピーカーテスト（左右ステレオ診断）：左・右・両方から音を鳴らし、音質や音量が正常に戻ったかを確認できます。',
         ],
@@ -280,7 +275,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         listItems: [
           'スマホケースを外す：ケースがスピーカー穴を塞ぎ、排出された水を溜め込んでしまうのを防ぎます。',
           'スピーカーを下に向ける：スマホを縦に持ち、ティッシュやタオルの上でスピーカー穴を下向きに保ちます。',
-          '音量を最大（100%）に設定する：振動板の振幅を最大にするため、メディア音量を最大にします。',
+          '音量を上げる：メディア音量を上げ、音が鳴っている間は耳から離してください。',
           '水抜き音を再生して60秒待つ：水滴が押し出されてきたら優しく拭き取り、必要に応じて2〜3回繰り返します。',
           'スピーカーテストで確認：音が左右均等にクリアに聞こえるか診断します。',
         ],
@@ -303,7 +298,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     faqs: [
       {
         q: 'スピーカーの水抜き音は本当に効果がありますか？',
-        a: 'はい。165Hzのパルス音波によってスピーカー振動板を最大ストロークで動かし、空気圧でメッシュに詰まった水滴を物理的に押し出します。',
+        a: '効果には個人差があります。低い周波数の音をスピーカーから再生し、スピーカーを下に向けて使うと、振動でグリルの水滴が落ちやすくなることがあります。本体内部を乾かしたり、故障したスピーカーを直したりはできません。',
       },
       {
         q: 'スマホのスピーカーが壊れる心配はありませんか？',
@@ -344,14 +339,13 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     canonicalPath: '/fr',
     articleHeading: "Comment réparer le haut-parleur de son smartphone et éjecter l'eau avec le son",
     articleIntro:
-      "Votre téléphone est tombé dans l'eau, les toilettes ou a pris la pluie ? Les gouttelettes bloquées par tension superficielle étouffent le son et provoquent des grésillements. Fix The Speaker est une alternative gratuite au raccourci Siri Water Eject, générant une onde acoustique de 165 Hz qui chasse l'eau et décolle les poussières de votre haut-parleur en 60 secondes sans installer d'application.",
+      "Votre téléphone est tombé dans l'eau ou a pris la pluie ? L'eau restée dans la grille du haut-parleur peut rendre le son étouffé, faible ou grésillant jusqu'à ce qu'elle sèche. Fix The Speaker est un outil gratuit qui fonctionne dans le navigateur : il joue un son basse fréquence dans le haut-parleur, que beaucoup de gens utilisent pendant que le téléphone sèche. Les résultats varient, et il ne répare pas un haut-parleur endommagé.",
     sections: [
       {
-        heading: "Le principe de l'éjection d'eau par fréquence 165 Hz",
+        heading: "Ce que fait le son d'éjection d'eau",
         paragraphs: [
-          "Un haut-parleur de smartphone fonctionne grâce à une fine membrane mise en mouvement par une bobine électromagnétique. Lorsque de l'eau s'infiltre, la tension superficielle retient les gouttelettes contre la grille acoustique.",
-          "Fix The Speaker émet une onde carrée pulsée à 165 Hz. À cette fréquence de résonance, la membrane effectue son excursion physique maximale, produisant des impulsions d'air sous pression.",
-          "Ce souffle pousse l'eau hors des micro-perforations de la grille. En maintenant le téléphone vers le bas, la gravité évacue le liquide sur un tissu sec.",
+          "Le mode Éjecter l'Eau joue un son basse fréquence (165 Hz) dans le haut-parleur pendant 60 secondes. Le haut-parleur bouge pour produire n'importe quel son ; grille tournée vers le bas, ce mouvement peut aider à faire sortir les gouttes restées dans l'ouverture.",
+          "Ce n'est pas une réparation. Il ne sèche pas l'intérieur du téléphone et ne répare pas un haut-parleur abîmé par l'eau, une chute ou l'usure. Si le son reste étouffé une fois le téléphone complètement sec, contactez le fabricant ou un réparateur.",
         ],
       },
       {
@@ -361,7 +355,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         ],
         listType: 'ul',
         listItems: [
-          "Mode Éjecter l'Eau (165 Hz Basses Puissantes) : Spécialement calibré pour l'évacuation des liquides après une chute dans l'eau ou la transpiration.",
+          "Mode Éjecter l'Eau (165 Hz, son grave) : à utiliser après la pluie, une éclaboussure ou un liquide renversé.",
           'Mode Nettoyer Poussière (Balayage turbo 2,5 kHz à 14,5 kHz) : Émet des micro-vibrations aiguës pour détacher la poussière et les peluches de poche incrustées.',
           'Mode Test Haut-Parleur (Stéréo) : Vérifie indépendamment les canaux gauche et droit pour s’assurer que le son a retrouvé sa puissance d’origine.',
         ],
@@ -375,7 +369,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         listItems: [
           'Retirez la coque de protection pour ne pas bloquer les sorties audio.',
           'Orientez le haut-parleur vers le bas au-dessus d’un essuie-tout ou chiffon sec.',
-          'Réglez le volume multimédia à 100%.',
+          'Montez le volume multimédia et gardez le téléphone loin de vos oreilles pendant le son.',
           "Lancez l'éjection et laissez tourner le cycle de 60 secondes.",
           'Séchez les gouttes et effectuez le test audio stéréo.',
         ],
@@ -398,7 +392,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     faqs: [
       {
         q: "Comment fonctionne le son d'éjection d'eau ?",
-        a: "Il émet une impulsion à 165 Hz qui fait vibrer la membrane à son amplitude maximale, poussant l'eau hors de la grille acoustique par pression d'air.",
+        a: "Il joue un son basse fréquence dans le haut-parleur. Beaucoup de gens l'utilisent après un contact avec l'eau, haut-parleur vers le bas, pour que la vibration aide à faire sortir les gouttes de la grille. Les résultats varient : il ne sèche pas l'intérieur du téléphone et ne répare pas un haut-parleur endommagé.",
       },
       {
         q: 'Est-ce sans danger pour mon smartphone ?',
@@ -434,13 +428,13 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     canonicalPath: '/de',
     articleHeading: 'Handy-Lautsprecher reparieren und Wasser mit 165-Hz-Schallwellen entfernen',
     articleIntro:
-      'Smartphone ins Wasser gefallen oder im Regen nass geworden? Wenn Flüssigkeit in das Lautsprechergitter gelangt, hält die Oberflächenspannung Wassertropfen fest. Das führt zu gedämpftem Klang und Verzerrungen. Fix The Speaker ist ein kostenloses Online-Tool, das mit 165-Hz-Schallwellen Wasser und Schmutz in 60 Sekunden aus dem Lautsprecher drückt.',
+      'Smartphone ins Wasser gefallen oder im Regen nass geworden? Wasser im Lautsprechergitter kann den Klang dumpf, leise oder kratzig machen, bis es getrocknet ist. Fix The Speaker ist ein kostenloses Tool im Browser: Es spielt einen tiefen Ton über den Lautsprecher, den viele Menschen nutzen, während das Handy trocknet. Die Ergebnisse sind unterschiedlich, und einen beschädigten Lautsprecher kann es nicht reparieren.',
     sections: [
       {
-        heading: 'Die Physik des Wasser-Auswurfs: Wie 165-Hz-Schallwellen wirken',
+        heading: 'Was der Wasser-Auswurf-Ton macht',
         paragraphs: [
-          'Smartphone-Lautsprecher nutzen eine ultradünne Membran. Bei 165 Hz arbeitet diese Membran in ihrer mechanischen Resonanz mit maximalem Hub.',
-          'Die erzeugten Rechteckwellen erzeugen starke Luftdruckstöße hinter dem Gitter, die gefangene Wassertropfen durch die mikroskopischen Öffnungen herausdrücken.',
+          'Der Wasser-Auswurf-Modus spielt 60 Sekunden lang einen tiefen Ton (165 Hz) über den Lautsprecher. Der Lautsprecher bewegt sich bei jedem Ton; zeigt das Gitter nach unten, kann diese Bewegung helfen, Tropfen in der Öffnung zu lösen.',
+          'Es ist keine Reparatur. Das Tool trocknet nicht das Innere des Handys und repariert keinen Lautsprecher, der durch Wasser, einen Sturz oder Verschleiß beschädigt ist. Klingt er nach dem vollständigen Trocknen noch dumpf, wenden Sie sich an den Hersteller oder eine Werkstatt.',
         ],
       },
       {
@@ -450,7 +444,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         ],
         listType: 'ul',
         listItems: [
-          'Wasser-Auswurf-Modus (165 Hz Bass-Impuls): Ideal nach Wasserkontakt für maximale Luftverdrängung.',
+          'Wasser-Auswurf-Modus (165 Hz, tiefer Ton): für die Zeit nach Regen, Spritzwasser oder verschütteten Getränken.',
           'Staub-Reinigungs-Modus (2,5 kHz bis 14,5 kHz Turbo-Sweep): Löst tiefsitzenden Hosentaschenstaub und Sand mit hochfrequenten Mikrovibrationen.',
           'Lautsprecher-Test (Stereo-Diagnose): Testet den linken und rechten Kanal separat zur Überprüfung der Klangqualität.',
         ],
@@ -464,7 +458,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         listItems: [
           'Schutzhülle abnehmen, um den Lautsprecher nicht zu blockieren.',
           'Smartphone mit dem Lautsprecher nach unten über ein Tuch halten.',
-          'Lautstärke auf 100% stellen.',
+          'Lautstärke erhöhen und das Gerät während des Tons vom Ohr fernhalten.',
           'Auswurf starten und 60 Sekunden laufen lassen.',
           'Ausgetretene Tropfen abwischen und mit dem Lautsprecher-Test prüfen.',
         ],
@@ -487,7 +481,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     faqs: [
       {
         q: 'Wie funktioniert der Wasser-Auswurf-Ton?',
-        a: 'Er bringt die Lautsprechermembran bei 165 Hz in maximale Schwingung, sodass gezielte Luftdruckwellen das Wasser aus dem Gitter pressen.',
+        a: 'Es spielt einen tiefen Ton über den Lautsprecher. Viele nutzen ihn nach Wasserkontakt, mit dem Lautsprecher nach unten, damit die Vibration Tropfen aus dem Gitter lösen kann. Die Ergebnisse sind unterschiedlich: Es trocknet nicht das Innere und repariert keinen beschädigten Lautsprecher.',
       },
       {
         q: 'Ist die Anwendung sicher für mein Smartphone?',
@@ -519,13 +513,13 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     canonicalPath: '/pt',
     articleHeading: 'Como consertar o alto-falante do celular e ejetar água com frequências sonoras',
     articleIntro:
-      'Seu celular caiu na água, na piscina ou pegou chuva e o som ficou abafado ou chiando? As gotas presas na grade impedem a passagem do ar. Fix The Speaker é uma ferramenta online gratuita que reproduz um som de 165 Hz para expulsar a água e limpar a poeira em 60 segundos sem instalar nada.',
+      'Seu celular caiu na água, na piscina ou pegou chuva e o som ficou abafado ou chiando? A água que fica na grade do alto-falante pode deixar o som abafado até secar. Fix The Speaker é uma ferramenta gratuita no navegador que toca um som de baixa frequência pelo alto-falante, algo que muita gente usa enquanto o celular seca. Os resultados variam, e ela não conserta um alto-falante danificado.',
     sections: [
       {
-        heading: 'Como o som de 165 Hz ejeta a água do alto-falante',
+        heading: 'O que o som para ejetar água faz',
         paragraphs: [
-          'O alto-falante do smartphone move o ar por meio de uma membrana vibratória. Gotas de líquido ficam retidas nos orifícios pela tensão superficial.',
-          'Ao emitir uma onda quadrada de 165 Hz, a membrana atinge seu deslocamento mecânico máximo, empurrando as gotas para fora por meio de pulsos de pressão de ar.',
+          'O modo Ejetar Água toca um som de baixa frequência (165 Hz) pelo alto-falante durante 60 segundos. O alto-falante se move ao tocar qualquer som e, com a grade virada para baixo, esse movimento pode ajudar a soltar gotas presas na abertura.',
+          'Não é um conserto. A ferramenta não seca o interior do celular e não conserta um alto-falante danificado por água, queda ou desgaste. Se o som continuar abafado com o aparelho totalmente seco, procure o fabricante ou uma assistência técnica.',
         ],
       },
       {
@@ -535,7 +529,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         ],
         listType: 'ul',
         listItems: [
-          'Modo Ejetar Água (165 Hz Graves Potentes): Desenvolvido para expulsar líquidos após chuva, piscina ou suor.',
+          'Modo Ejetar Água (165 Hz, som grave): para usar depois de chuva, respingos ou líquido derramado.',
           'Modo Limpar Poeira (2,5 kHz a 14,5 kHz Varredura Turbo): Vibrações agudas que soltam fiapos de bolso e areia.',
           'Modo Testar Alto-Falante (Estéreo): Verifica os canais esquerdo e direito para garantir que o som voltou ao normal.',
         ],
@@ -549,7 +543,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         listItems: [
           'Tire a capa de proteção do celular.',
           'Segure o aparelho com o alto-falante virado para baixo sobre um pano seco.',
-          'Coloque o volume de mídia em 100%.',
+          'Aumente o volume de mídia e mantenha o celular longe dos ouvidos enquanto o som toca.',
           'Inicie a ejeção e aguarde os 60 segundos.',
           'Seque as gotas expelidas e faça o teste de som.',
         ],
@@ -572,7 +566,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     faqs: [
       {
         q: 'Como o som para tirar água do celular funciona?',
-        a: 'Ele reproduz um tom de 165 Hz que empurra a água presa na grade acústica por meio de pressão de ar gerada pela vibração da membrana.',
+        a: 'Ele toca um som de baixa frequência pelo alto-falante. Muitas pessoas usam depois de contato com água, com o alto-falante para baixo, para que a vibração ajude a soltar gotas da grade. Os resultados variam: não seca o interior do celular nem conserta um alto-falante danificado.',
       },
       {
         q: 'É seguro para o meu celular?',
@@ -605,13 +599,13 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     canonicalPath: '/ko',
     articleHeading: '165Hz 음파 사운드로 스마트폰 스피커 물빼기 및 먹먹한 소리 해결 방법',
     articleIntro:
-      '스마트폰이 물에 빠졌거나 비에 맞아 스피커 소리가 작아지고 먹먹해지셨나요? Fix The Speaker는 별도의 어플 설치 없이 브라우저에서 165Hz 펄스 음파를 재생하여 스피커 망에 맺힌 물방울을 60초 만에 밀어내는 무료 웹 유틸리티입니다.',
+      '스마트폰이 물에 빠졌거나 비에 맞아 스피커 소리가 작아지고 먹먹해지셨나요? 스피커 망에 남은 물은 마를 때까지 소리를 먹먹하게 만들 수 있습니다. Fix The Speaker는 어플 설치 없이 브라우저에서 낮은 주파수의 소리를 재생하는 무료 도구로, 휴대폰이 마르는 동안 사용하는 분들이 많습니다. 결과는 사람마다 다르며, 고장 난 스피커는 고칠 수 없습니다.',
     sections: [
       {
-        heading: '스피커 물빼기 소리의 원리 (165Hz 사각파 진동)',
+        heading: '스피커 물빼기 소리가 하는 일',
         paragraphs: [
-          '스피커 그릴에 들어간 물방울은 표면장력으로 인해 촘촘한 구멍 사이에 머물러 소리의 전달을 차단합니다.',
-          '165Hz 주파수의 강력한 진동은 스피커 진동판을 최대로 움직여 강한 공기압을 발생시킵니다. 이 압력이 물방울을 스피커 외부로 밀어냅니다.',
+          '물빼기 모드는 낮은 주파수의 소리(165Hz)를 60초 동안 스피커로 재생합니다. 스피커는 소리를 낼 때 움직이며, 그릴을 아래로 향하게 하면 그 움직임이 입구에 맺힌 물방울을 떨어뜨리는 데 도움이 될 수 있습니다.',
+          '수리가 아닙니다. 기기 내부를 말리지 못하며, 물·낙하·노후로 고장 난 스피커도 고칠 수 없습니다. 완전히 마른 뒤에도 소리가 먹먹하면 제조사나 수리점에 문의하세요.',
         ],
       },
       {
@@ -621,7 +615,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         ],
         listType: 'ul',
         listItems: [
-          '물빼기 모드 (165Hz 중저음 펄스): 물에 빠졌을 때 수분을 밖으로 밀어내는 최적의 주파수입니다.',
+          '물빼기 모드 (165Hz 낮은 소리): 비, 물튀김, 쏟은 음료에 젖은 뒤 사용합니다.',
           '먼지 청소 모드 (2.5kHz ~ 14.5kHz 고주파 스윕): 주머니 보풀과 미세먼지를 털어내는 고주파 진동을 발생시킵니다.',
           '스피커 테스트 모드 (좌우 진단): 소리가 정상적으로 맑게 나오는지 좌우 밸런스를 점검합니다.',
         ],
@@ -635,7 +629,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         listItems: [
           '스마트폰 케이스를 분리합니다.',
           '스피커 구멍이 아래를 향하도록 휴지나 수건 위에 수직으로 세웁니다.',
-          '미디어 음량을 100% 최대로 올립니다.',
+          '미디어 음량을 올리고, 소리가 나는 동안 귀에서 떨어뜨리세요.',
           '물빼기 버튼을 누르고 60초 동안 소리가 끝나기를 기다립니다.',
           '흘러나온 물기를 닦아내고 스피커 테스트로 확인합니다.',
         ],
@@ -658,7 +652,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     faqs: [
       {
         q: '스피커 물 빼는 소리는 정말 효과가 있나요?',
-        a: '네. 165Hz 음파가 스피커 진동판을 강하게 털어내어 그릴에 낀 물방울을 공기압으로 밀어냅니다.',
+        a: '결과는 사람마다 다릅니다. 낮은 주파수의 소리를 스피커로 재생하며, 스피커를 아래로 향하게 하면 진동이 그릴의 물방울을 떨어뜨리는 데 도움이 될 수 있습니다. 기기 내부를 말리거나 고장 난 스피커를 고치지는 못합니다.',
       },
       {
         q: '스마트폰 스피커에 무리가 가지 않나요?',
@@ -690,13 +684,13 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     canonicalPath: '/it',
     articleHeading: "Come riparare l'altoparlante del telefono ed espellere l'acqua con il suono",
     articleIntro:
-      "Telefono caduto in acqua o bagnato dalla pioggia? Le gocce d'acqua intrappolate nella retina soffocano il volume e fanno gracchiare l'audio. Fix The Speaker è uno strumento online gratuito che genera un'onda sonora a 165 Hz per espellere l'acqua e pulire la polvere in 60 secondi senza installare app.",
+      "Telefono caduto in acqua o bagnato dalla pioggia? L'acqua rimasta nella griglia dell'altoparlante può rendere il suono ovattato, basso o gracchiante finché non si asciuga. Fix The Speaker è uno strumento gratuito che funziona nel browser: riproduce un tono a bassa frequenza nell'altoparlante, che molte persone usano mentre il telefono si asciuga. I risultati variano e non ripara un altoparlante danneggiato.",
     sections: [
       {
-        heading: "Come funziona il suono per espellere l'acqua a 165 Hz",
+        heading: "Cosa fa il suono per espellere l'acqua",
         paragraphs: [
-          "L'altoparlante del telefono sposta l'aria mediante una membrana. L'acqua crea una barriera liquida sui fori della griglia.",
-          "Fix The Speaker emette un'onda quadra a 165 Hz. A questa frequenza la membrana raggiunge la massima escursione, spingendo le gocce fuori dalla griglia con getti d'aria continui.",
+          "La modalità Espelli Acqua riproduce un tono a bassa frequenza (165 Hz) nell'altoparlante per 60 secondi. L'altoparlante si muove con qualsiasi suono e, con la griglia rivolta verso il basso, questo movimento può aiutare a far uscire le gocce rimaste nell'apertura.",
+          "Non è una riparazione. Non asciuga l'interno del telefono e non ripara un altoparlante danneggiato da acqua, cadute o usura. Se il suono resta ovattato quando il telefono è completamente asciutto, contatta il produttore o un centro assistenza.",
         ],
       },
       {
@@ -706,7 +700,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         ],
         listType: 'ul',
         listItems: [
-          'Modalità Espelli Acqua (165 Hz Bassi Potenti): Progettata per espellere liquidi dopo pioggia o cadute in acqua.',
+          'Modalità Espelli Acqua (165 Hz, tono basso): da usare dopo pioggia, schizzi o liquidi versati.',
           'Modalità Pulisci Polvere (Sweep 2,5 kHz - 14,5 kHz): Micro-vibrazioni ad alta frequenza per staccare polvere e lanugine.',
           'Modalità Test Altoparlante (Stereo): Verifica i canali sinistro e destro per assicurarsi che il volume sia tornato al 100%.',
         ],
@@ -720,7 +714,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
         listItems: [
           'Rimuovi la cover di protezione.',
           "Tieni il telefono con l'altoparlante rivolto verso il basso sopra un panno asciutto.",
-          'Imposta il volume al 100%.',
+          'Alza il volume e tieni il telefono lontano dalle orecchie mentre suona il tono.',
           "Avvia l'espulsione e attendi 60 secondi.",
           'Asciuga le gocce e verifica con il test altoparlante.',
         ],
@@ -743,7 +737,7 @@ export const seoContent: Record<SupportedLang, SEOContent> = {
     faqs: [
       {
         q: "Come funziona il suono per espellere l'acqua?",
-        a: "Fa vibrare la membrana dell'altoparlante a 165 Hz per spingere l'acqua fuori dai fori della griglia con potenti getti d'aria.",
+        a: "Riproduce un tono a bassa frequenza nell'altoparlante. Molte persone lo usano dopo un contatto con l'acqua, con l'altoparlante rivolto verso il basso, perché la vibrazione aiuti a far uscire le gocce dalla griglia. I risultati variano: non asciuga l'interno del telefono e non ripara un altoparlante danneggiato.",
       },
       {
         q: 'È sicuro per il telefono?',
