@@ -10,6 +10,7 @@ import { getDeviceSpecifics, deviceSpecificLabels } from '../../data/deviceSpeci
 import { isDevicePageBuilt } from '../../data/deviceRetention';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { guides } from '../../data/guides';
+import { getEnglishModelFaqs } from '../../data/deviceFaqs';
 
 const HUB_SLUGS = new Set([
   'fix-iphone-speaker',
@@ -44,7 +45,22 @@ const isHub = HUB_SLUGS.has(device.slug) || device.category === 'hub';
 // Sourced, model-specific section (only on the pages listed in src/data/deviceSpecifics.ts).
 const specifics = getDeviceSpecifics(device.slug, lang);
 const specificLabels = deviceSpecificLabels[lang] ?? deviceSpecificLabels.en!;
-const faqs = specifics?.faq ? [specifics.faq, ...localizedDevice.faqs] : localizedDevice.faqs;
+
+// English model pages (not hubs, not translations) show only model-specific blocks: their own FAQs
+// instead of the generic set, the sourced model steps instead of the generic how-to, and a short
+// same-brand link list instead of the full device directory. Translated pages keep their structure.
+const isEnglishModel = lang === defaultLang && !isHub;
+const modelFaqs = isEnglishModel ? getEnglishModelFaqs(device.slug) : undefined;
+const baseFaqs = modelFaqs ? [...modelFaqs] : localizedDevice.faqs;
+const faqs = specifics?.faq ? [specifics.faq, ...baseFaqs] : baseFaqs;
+const useModelSteps = isEnglishModel && !!specifics?.steps?.length;
+const stripTags = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const howToSteps = useModelSteps
+  ? specifics!.steps!.map((html) => {
+      const text = stripTags(html);
+      return { name: text.split(/[;.](?:\s|$)/)[0], text };
+    })
+  : localizedDevice.steps;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -110,7 +126,7 @@ const jsonLd = {
       name: `${t.howToCleanPrefix} ${localizedDevice.shortName}`,
       description: localizedDevice.metaDescription,
       totalTime: 'PT2M',
-      step: localizedDevice.steps.map((step, i) => ({
+      step: howToSteps.map((step, i) => ({
         '@type': 'HowToStep',
         position: i + 1,
         name: step.name,
@@ -136,6 +152,22 @@ const relatedDevices = localizedDevice.relatedSlugs
   .filter(Boolean)
   .filter((dev) => isDevicePageBuilt(dev.slug, lang))
   .map((dev) => getLocalizedDevice(dev, lang));
+
+// English model pages: a short list of other built English pages from the same brand, the existing
+// related pages, and the closest hub, in place of the full device directory.
+const BRAND_LABELS: Partial<Record<string, string>> = { Xiaomi: 'Xiaomi Redmi', Realme: 'realme' };
+const brandHubSlug = device.brand === 'Apple' ? 'fix-iphone-speaker' : device.brand === 'Samsung' ? 'eject-water-samsung-galaxy' : 'fix-android-speaker';
+const moreModelLinks = isEnglishModel
+  ? [
+      ...Object.values(devices).filter((dev) => dev.brand === device.brand && !HUB_SLUGS.has(dev.slug) && dev.category !== 'hub'),
+      ...relatedDevices,
+      devices[brandHubSlug],
+    ]
+      .filter((dev, i, all) => dev && dev.slug !== device.slug && isDevicePageBuilt(dev.slug, lang) && all.findIndex((d) => d?.slug === dev.slug) === i)
+      .slice(0, 6)
+  : [];
+const hasBrandPeers = moreModelLinks.some((dev) => dev.brand === device.brand && !HUB_SLUGS.has(dev.slug));
+const moreModelsHeading = hasBrandPeers ? `Other ${BRAND_LABELS[device.brand] ?? device.brand} models` : 'Related device guides';
 
 const RELATED_GUIDE_SLUGS: Record<string, string[]> = {
   'fix-iphone-speaker': ['iphone-speaker-muffled-after-water', 'iphone-call-volume-low-earpiece'],
@@ -334,7 +366,7 @@ const deviceRelatedGuides = (lang === defaultLang && RELATED_GUIDE_SLUGS[device.
                 {specifics.stepsTitle ?? (lang === 'en' ? `Steps for ${localizedDevice.shortName}` : specificLabels.steps)}
               </h3>
               <ol class="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-body [&_a]:underline [&_a]:decoration-hairline [&_a]:underline-offset-2 hover:[&_a]:text-ink">
-                {specifics.steps.map((step) => <li set:html={step} />)}
+                {specifics.steps.map((step, idx) => <li id={useModelSteps ? `step-${idx + 1}` : undefined} set:html={step} />)}
               </ol>
             </div>
           )}
@@ -362,7 +394,8 @@ const deviceRelatedGuides = (lang === defaultLang && RELATED_GUIDE_SLUGS[device.
       </section>
     )}
 
-    <!-- Step-by-Step How-To Guide -->
+    <!-- Step-by-Step How-To Guide (English model pages use the sourced model steps above instead) -->
+    {!useModelSteps && (
     <section class="container-site pb-14 sm:pb-20" aria-labelledby="howto-heading">
       <div class="mx-auto max-w-3xl">
         <p class="font-mono text-xs uppercase tracking-[0.14em] text-primary">{t.cleaningProtocolEyebrow}</p>
@@ -387,6 +420,7 @@ const deviceRelatedGuides = (lang === defaultLang && RELATED_GUIDE_SLUGS[device.
         </div>
       </div>
     </section>
+    )}
 
     <!-- Technical Tips & Warnings -->
     <section class="container-site pb-14 sm:pb-20" aria-labelledby="tips-heading">
@@ -473,8 +507,39 @@ const deviceRelatedGuides = (lang === defaultLang && RELATED_GUIDE_SLUGS[device.
       </section>
     )}
 
+    <!-- English model pages: short same-brand list plus one link to the full directory -->
+    {isEnglishModel && (
+      <section class="container-site border-t border-hairline py-12 sm:py-16" aria-labelledby="more-models-heading">
+        <div class="mx-auto max-w-3xl">
+          <h2 id="more-models-heading" class="text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+            {moreModelsHeading}
+          </h2>
+          {moreModelLinks.length > 0 && (
+            <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">
+              {moreModelLinks.map((rel) => (
+                <li>
+                  <a
+                    href={`/${rel.slug}`}
+                    rel={HUB_SLUGS.has(rel.slug) || isIndexableDevice(rel.slug, lang) ? undefined : 'nofollow'}
+                    data-hub-link={rel.slug}
+                    class="flex min-h-[44px] items-center justify-between gap-3 rounded-2xl border border-hairline bg-elevated/60 px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-primary/50 hover:text-primary touch-manipulation"
+                  >
+                    <span>{HUB_SLUGS.has(rel.slug) ? `All ${rel.shortName} models` : rel.shortName}</span>
+                    <svg viewBox="0 0 16 16" class="size-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <a href={`${homeUrl}#device-directory`} class="mt-5 inline-flex min-h-[44px] items-center text-sm font-medium text-primary hover:underline">
+            {t.searchDirectoryTitle} →
+          </a>
+        </div>
+      </section>
+    )}
+
     <!-- Cross-Device Linking Section -->
-    {relatedDevices.length > 0 && (
+    {!isEnglishModel && relatedDevices.length > 0 && (
       <section class="container-site border-t border-hairline py-14 sm:py-20" aria-labelledby="crosslinks-heading">
         <div class="mx-auto max-w-4xl text-center">
           <p class="font-mono text-xs uppercase tracking-[0.14em] text-primary">{t.otherDevicesEyebrow}</p>
@@ -519,7 +584,7 @@ const deviceRelatedGuides = (lang === defaultLang && RELATED_GUIDE_SLUGS[device.
     )}
 
     <!-- All Devices Searchable Directory: hubs link to the homepage copy so the indexed hub pages are not dominated by the shared device list -->
-    {isHub ? (
+    {isEnglishModel ? null : isHub ? (
       <div class="container-site border-t border-hairline py-10 text-center">
         <a href={`${homeUrl}#device-directory`} class="btn btn-ghost min-h-[44px] px-5 text-sm">
           {t.searchDirectoryTitle} →
