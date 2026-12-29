@@ -8,19 +8,19 @@ const url = `https://fixthespeaker.com/guides/${guide.slug}`;
 const faqs = [
   {
     q: 'Can I turn my phone on immediately to see if it works?',
-    a: 'No. If water reached internal circuits, powering up the system sends current through wet traces, triggering shorts that destroy components that were otherwise salvageable. Wait until the phone has thoroughly dried.',
+    a: 'It is safer to wait. Let the phone dry first, and do not charge it with a cable while it is wet or showing a liquid-detection alert, as Apple and Samsung advise.',
   },
   {
     q: 'Does wireless charging work if the USB port is wet?',
-    a: 'While wireless charging bypasses the physical port, make sure the back glass and charging coils are completely dry before placing the phone on a pad. Charging creates warmth, which can cause internal moisture to vaporize and condense on camera sensors.',
+    a: 'Wireless charging does not use the port, but dry the back of the phone and the charging pad first. If your phone maker gives different instructions for a wet phone, follow them.',
   },
   {
     q: 'How long should I let a wet phone dry before turning it on?',
-    a: 'Manufacturers recommend allowing at least 5 to 24 hours of drying in an area with good air circulation before powering on or connecting a charging cable.',
+    a: 'Apple suggests waiting at least 5 hours before charging an iPhone with a cable after it gets wet, and says full drying can take up to 24 hours. On a Samsung phone, wait until the moisture warning clears before charging with a cable.',
   },
   {
     q: 'Is salt water more dangerous than fresh water?',
-    a: 'Yes, significantly. Salt water is highly conductive and corrosive. If dropped in salt water, rinse the phone gently with fresh tap water immediately to wash away salt before drying, as dried salt crystals permanently corrode metal connections.',
+    a: 'It needs an extra step. Samsung says a Galaxy phone exposed to salt water should be washed with fresh water and dried thoroughly with a clean, soft cloth, because salt left behind can build up and block the microphone, earpiece or speaker. Apple advises cleaning an iPhone right away if it touches substances other than water.',
   },
 ];
 
@@ -88,27 +88,24 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <p>
-    The first 10 minutes after your phone falls in water determine whether it survives intact or suffers permanent
-    electrical short-circuits. Retrieve the device immediately, power it off if submerged, disconnect all cables,
-    and wipe the exterior dry with a clean cloth. Do not plug it into a charger or bury it in rice, as both actions
-    accelerate short-circuits and port contamination.
+    The first few minutes after your phone falls in water are mostly about not making things worse. Take the phone
+    out of the water, turn it off if it was submerged, unplug any cables, and wipe the outside dry with a clean
+    cloth. Do not charge it with a cable and do not put it in rice: Apple advises against both for a wet iPhone.
   </p>
   <p>
-    Water damage happens because dissolved minerals in water conduct electricity, bridging pins on circuit boards
-    and causing instant short circuits or rapid electrochemical corrosion.
+    Even a water-resistant phone is not waterproof, and Apple notes that water resistance is not permanent and can
+    decrease over time with normal wear.
   </p>
 
   <h2>Quick fix steps</h2>
-  <p>Act quickly and execute these seven steps within the first ten minutes:</p>
+  <p>Do these steps as soon as you can:</p>
   <ol>
     <li>
-      <strong>Pull the phone out of the liquid immediately.</strong> Every second submerged increases the static
-      water pressure against internal rubber gaskets and acoustic mesh seals.
+      <strong>Pull the phone out of the liquid immediately.</strong>
     </li>
     <li>
-      <strong>Power down the phone immediately.</strong> If the phone was submerged, shut it off completely.
-      Turning the phone off stops active electrical current from circulating through wet circuits, preventing
-      electrolysis and solder shorts.
+      <strong>Power down the phone.</strong> If the phone was submerged, shut it off and leave it off while it
+      dries.
     </li>
     <li>
       <strong>Strip off the case, accessories, and SIM tray.</strong> Remove external cases and bumpers immediately.
@@ -127,15 +124,16 @@ const jsonLd = {
       gently tap the phone against the heel of your hand to shake loose trapped water droplets.
     </li>
     <li>
-      <strong>Rinse with fresh tap water if dropped in salt or pool water.</strong> Both
-      <a href="https://support.apple.com/en-us/108039" rel="noopener" target="_blank">Apple</a> and
+      <strong>Deal with salt water or other liquids.</strong>
       <a href="https://www.samsung.com/us/support/answer/ANS00077611/" rel="noopener" target="_blank">Samsung</a>
-      state that if your phone contacts non-fresh liquids (sea water, pool water, soda), gently rinse the affected
-      area with fresh tap water, then wipe it dry. Salt and chemicals form corrosive crystals as they dry.
+      says a phone exposed to salt water should be washed with fresh water and dried with a clean, soft cloth.
+      <a href="https://support.apple.com/en-us/108039" rel="noopener" target="_blank">Apple</a> advises cleaning an
+      iPhone right away if it touches substances other than water. Follow your own maker's advice.
     </li>
     <li>
       <strong>Position the device under cool, moving air.</strong> Prop your phone upright with the ports facing
-      down in front of a household desk fan blowing cool air across the openings.
+      down in front of a household desk fan blowing cool air across the openings. Apple says a fan blowing cool air
+      into the connector might help an iPhone dry.
     </li>
   </ol>
 
@@ -157,29 +155,28 @@ const jsonLd = {
   <p>
     Modern flagship smartphones carry water resistance ratings certified under
     <a href="https://support.apple.com/en-us/108039" rel="noopener" target="_blank">IEC standard 60529 (IP67 or IP68)</a>.
-    These ratings mean the phone is engineered to resist freshwater immersion at specified depths (usually 1.5 to 6
-    meters) for up to 30 minutes in static lab conditions. However:
+    Apple, for example, rates recent iPhones for depths of up to 6 meters for up to 30 minutes, tested under
+    controlled laboratory conditions. However:
   </p>
   <ul>
     <li>
-      <strong>Water resistance is not waterproof:</strong> Resistance relies on precision rubber O-rings,
-      pressure-sensitive adhesive gaskets around the display, and hydrophobic mesh over microphones and speakers.
+      <strong>Water resistant is not waterproof:</strong> the ratings come from lab tests with fresh water, not
+      from every spill, swim or drop.
     </li>
     <li>
-      <strong>Seals degrade over time:</strong> Normal wear, pocket friction, drops, and temperature fluctuations
-      degrade waterproof adhesives. A phone dropped six months after purchase has significantly weaker resistance
-      than a brand-new unit.
+      <strong>Resistance can decrease over time:</strong> Apple notes that splash, water and dust resistance are
+      not permanent conditions and may decrease as a result of normal wear.
     </li>
     <li>
-      <strong>Electrochemical corrosion occurs rapidly:</strong> Pure water conducts electricity poorly, but tap,
-      pool, and ocean water are full of dissolved ions. When voltage passes through ion-rich water, metal traces on
-      circuit boards dissolve within minutes through electrolysis.
+      <strong>Liquid damage may not be covered:</strong> Apple's standard one-year warranty does not cover liquid
+      damage.
     </li>
   </ul>
   <p>
     If your speaker sounds muffled once the phone is dry, review our dedicated guide on
     <a href="/guides/iphone-speaker-muffled-after-water">how to fix an iPhone speaker muffled after water</a> or use
-    our <a href="/fix-iphone-speaker">Fix iPhone Speaker tool</a> to help clear water from the speaker openings.
+    our <a href="/fix-iphone-speaker">Fix iPhone Speaker tool</a>, which plays a low tone that may help shake loose
+    droplets in the speaker openings.
   </p>
 
   <figure class="my-8">
@@ -200,44 +197,44 @@ const jsonLd = {
   <p>What you avoid doing is just as important as what you do:</p>
   <ul>
     <li>
-      <strong>Do not put your phone in rice.</strong> Apple, Samsung, and Google all advise against rice. Rice
-      absorbs water far slower than open air, blocks ventilation, and sheds starch powder into damp ports, creating
-      a gummy paste.
+      <strong>Do not put your phone in rice.</strong> Apple advises against rice for a wet iPhone because small
+      particles of rice can damage it. See our guide on
+      <a href="/guides/does-rice-fix-a-wet-phone">whether rice fixes a wet phone</a>.
     </li>
     <li>
-      <strong>Do not use a hairdryer, heat gun, or oven.</strong> Heat warps internal water-resistant adhesives and
-      causes lithium-ion batteries to overheat or swell.
+      <strong>Do not use a hairdryer, heat gun, or oven.</strong> Apple advises against drying an iPhone with an
+      external heat source or compressed air.
     </li>
     <li>
-      <strong>Do not plug in the charging cable.</strong> Connecting a charger sends voltage through damp connector
-      pins, causing instant corrosion and burning out charging circuits.
+      <strong>Do not plug in the charging cable.</strong> Apple says not to charge an iPhone with a cable while it
+      is wet, and Samsung phones block wired charging while moisture is detected in the port.
     </li>
     <li>
-      <strong>Do not shake the phone violently.</strong> Vigorous shaking forces pooled water deeper into internal
-      cavities past speaker membranes.
+      <strong>Do not shake the phone violently.</strong> Tap it gently against your hand instead, as Apple
+      suggests.
     </li>
     <li>
-      <strong>Do not poke swabs or toothpicks into ports.</strong> Cotton swabs shed damp fibers inside ports, and
-      sharp items can bend charging pins.
+      <strong>Do not poke swabs or toothpicks into ports.</strong> Apple advises against inserting a foreign object,
+      such as a cotton swab or a paper towel, into the connector.
     </li>
   </ul>
 
   <h2>When it's real damage (and when to get repairs)</h2>
   <p>
-    Even with prompt action, liquid may breach internal seals. Seek authorized professional service if you observe:
+    Even with prompt action, a phone can still have problems once it is dry. Contact the manufacturer or an
+    authorized repair shop if you notice:
   </p>
   <ul>
     <li>
-      <strong>The phone refuses to power on or boot-loops.</strong> A device that cannot boot or restarts
-      spontaneously indicates a shorted power management chip or damaged battery connection.
+      <strong>The phone refuses to power on or boot-loops</strong> once it has dried.
     </li>
     <li>
       <strong>Display abnormalities.</strong> Green lines, flickering, dark patches, or condensation behind the
-      glass mean water breached the display panel assembly.
+      glass.
     </li>
     <li>
-      <strong>Persistent liquid detection alerts.</strong> If the charging alert remains on after 24 to 48 hours of
-      fan drying, internal charging contacts have corroded.
+      <strong>Persistent liquid detection alerts.</strong> The charging alert keeps coming back long after the
+      phone should have dried.
     </li>
     <li>
       <strong>Unusual heat generation.</strong> If the phone feels warm while powered off, disconnect it from
@@ -245,11 +242,11 @@ const jsonLd = {
     </li>
   </ul>
   <p>
-    Manufacturer warranties explicitly exclude liquid damage. If repairs are necessary, technicians inspect internal
-    Liquid Contact Indicators (LCIs) to determine out-of-warranty replacement options.
+    Apple's standard one-year warranty does not cover liquid damage, so check your warranty or insurance terms
+    before you pay for a repair.
   </p>
   <p>
-    To learn more about how sound helps clear water from speakers, see our guide
+    To learn what sound can and cannot do for a wet speaker, see our guide
     on <a href="/guides/does-water-eject-sound-really-work">does water eject sound really work</a>.
   </p>
 

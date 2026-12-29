@@ -51,7 +51,7 @@ export const guides: Guide[] = [
     slug: 'phone-fell-in-water-first-10-minutes',
     title: 'Phone Fell in Water: What to Do in the First 10 Mins',
     description:
-      'Crucial first 10 minutes when your phone falls in water: immediate actions, drying methods that work, and common mistakes that cause damage.',
+      'What to do in the first minutes after your phone falls in water: immediate steps, safe drying, and common mistakes to avoid.',
     published: '2026-10-23',
     updated: '2026-10-23',
   },
@@ -67,7 +67,7 @@ export const guides: Guide[] = [
     slug: 'does-water-eject-sound-really-work',
     title: 'Does Water Eject Sound Work? How It Clears Speakers',
     description:
-      'Explore how low-frequency acoustic vibrations push water out of phone speakers, what science says, and where audio clearing reaches its limits.',
+      'What a water eject tone can and cannot do for a wet phone speaker, what Apple says about Water Lock, and when the problem is not water.',
     published: '2026-10-23',
     updated: '2026-10-23',
   },

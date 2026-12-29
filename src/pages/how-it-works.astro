@@ -3,7 +3,7 @@ import ContentLayout from '../layouts/ContentLayout.astro';
 
 const title = 'How Fix The Speaker Works: Acoustic Ejection & Safety';
 const description =
-  'Learn how low-frequency sound waves help push water and dust out of phone speakers, how official features compare, and safe drying practices.';
+  'The exact tones the tool plays, what sound can and cannot do for a wet or dusty phone speaker, how official features compare, and safe drying practices.';
 const url = 'https://fixthespeaker.com/how-it-works';
 
 const jsonLd = {
@@ -29,7 +29,7 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <p>
-    <strong>Short answer:</strong> The tool plays a low tone at high volume, which makes the speaker move air through the grille to help dislodge trapped water droplets or dust.
+    <strong>Short answer:</strong> The tool plays a low tone through the speaker. The speaker moves as it plays, and with the grille facing down that movement may help shake loose droplets or light dust in the opening. It does not dry the inside of the phone or repair a damaged speaker.
   </p>
 
   <h2>What the tool does: exact frequencies</h2>
@@ -43,18 +43,19 @@ const jsonLd = {
       <strong>Water Eject mode:</strong> Plays a low-frequency tone centered on a <strong>165&nbsp;Hz</strong> square-wave
       core, reinforced with an <strong>82.5&nbsp;Hz</strong> sub-bass layer (one octave lower) and a
       <strong>330&nbsp;Hz</strong> harmonic tone (one octave higher). A low-frequency oscillator (LFO) pulses this sound at
-      <strong>3.2&nbsp;Hz</strong> through a <strong>200&nbsp;Hz</strong> low-shelf filter (+8&nbsp;dB bass boost) to
-      create repeated bursts of air displacement.
+      <strong>3.2&nbsp;Hz</strong> through a <strong>200&nbsp;Hz</strong> low-shelf filter (+8&nbsp;dB bass boost), so the
+      tone pulses about three times a second. It plays for 60 seconds.
     </li>
     <li>
-      <strong>Dust Cleaner mode:</strong> Plays dual-band high-frequency sawtooth sweeps spanning <strong>2.5&nbsp;kHz to
-      6&nbsp;kHz</strong> (mid-band) and <strong>8&nbsp;kHz to 14.5&nbsp;kHz</strong> (high-band), combined with a
-      <strong>3.5&nbsp;kHz</strong> presence boost filter to vibrate the speaker grille mesh and help loosen light dust and
-      lint.
+      <strong>Dust Cleaner mode:</strong> Plays two sawtooth tones that sweep at the same time, one between about
+      <strong>2.4&nbsp;kHz and 6&nbsp;kHz</strong> and one between about <strong>7.5&nbsp;kHz and 14.5&nbsp;kHz</strong>,
+      through a <strong>3.5&nbsp;kHz</strong> peaking filter (+6&nbsp;dB). It plays for 60 seconds. It may loosen light dust
+      and lint, but a soft, dry brush does most of the work.
     </li>
     <li>
-      <strong>Stereo Diagnostic mode:</strong> Plays calibrated left-channel, right-channel, and stereo-centered tones
-      to help you verify whether sound output and channel balance have returned to normal after cleaning.
+      <strong>Speaker Test mode:</strong> Plays a <strong>440&nbsp;Hz</strong> tone (with 220&nbsp;Hz and 880&nbsp;Hz layers)
+      on the left channel, then the right channel, then both, 3 seconds each, so you can hear whether one side is
+      quieter than the other.
     </li>
   </ul>
 
@@ -82,7 +83,7 @@ const jsonLd = {
     <li>You notice battery swelling, a bulging back panel, or foggy condensation under the camera lens or display glass.</li>
     <li>A "Liquid Detected" warning persists in the charging port after a full 24 hours of drying.</li>
     <li>The speaker produces no sound at all, or remains severely crackled after multiple cleaning cycles and drying.</li>
-    <li>The device was dropped in salt water, chlorinated pool water, or drinks with sugar or acid, which cause corrosion unless professionally cleaned.</li>
+    <li>The device got salt water, pool water, or a sugary drink in it and the sound stays muffled once it is dry.</li>
   </ul>
 
   <h2>How official manufacturer features compare</h2>

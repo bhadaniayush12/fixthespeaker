@@ -221,7 +221,7 @@ const i18nConfig = {
   const i18nEl = document.getElementById('i18n-data');
   const MODES = i18nEl ? JSON.parse(i18nEl.textContent || '{}') : {
     water: { hint: '165 Hz pulse · 60 s', duration: 60, gain: 1.0, cta: 'Start Ejection', steps: ['Remove case', 'Face speaker down', 'Volume up', 'Start ejection'], idle: 'Tap to start.', running: 'Ejecting...', done: 'Done.', next: { mode: 'test', label: 'Test' } },
-    dust: { hint: '8–15 kHz sweep · 60 s', duration: 60, gain: 1.0, cta: 'Start Cleaning', steps: ['Remove case', 'Face speaker up', 'Volume up', 'Start cleaning'], idle: 'Tap to start.', running: 'Cleaning...', done: 'Done.', next: { mode: 'test', label: 'Test' } },
+    dust: { hint: '2.4–14.5 kHz sweep · 60 s', duration: 60, gain: 1.0, cta: 'Start Cleaning', steps: ['Remove case', 'Face speaker up', 'Volume up', 'Start cleaning'], idle: 'Tap to start.', running: 'Cleaning...', done: 'Done.', next: { mode: 'test', label: 'Test' } },
     test: { hint: 'Left · Right · Stereo · 9 s', duration: 9, gain: 1.0, cta: 'Start Test', steps: ['Unplug headphones', 'Volume to 50%', 'Listen to each side', 'Start test'], idle: 'Tap to start.', running: 'Testing...', done: 'Done.', next: { mode: 'water', label: 'Water Eject' } },
   };
 
@@ -364,7 +364,7 @@ const i18nConfig = {
     return ctx;
   }
 
-  // 165 Hz Multi-Layer Water Eject Tone
+  // Water Eject tone: 165 Hz square + 82.5 Hz square + 330 Hz sawtooth, pulsed at 3.2 Hz
   function buildWater(ac, t0, out) {
     const osc1 = ac.createOscillator();
     osc1.type = 'square';
@@ -417,7 +417,7 @@ const i18nConfig = {
     return [osc1, oscSub, oscHarm, lfo];
   }
 
-  // Turbo Dust Cleaner (Dual-Band Sawtooth Sweeps: 2.5–6 kHz Mid + 8–14.5 kHz High)
+  // Dust Cleaner: two sawtooth sweeps, about 2.4–6 kHz and 7.5–14.5 kHz
   function buildDust(ac, t0, out) {
     const oscMid = ac.createOscillator();
     oscMid.type = 'sawtooth';

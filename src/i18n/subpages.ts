@@ -52,11 +52,11 @@ export const subpagesContent: Record<
     about: {
       title: 'About Fix The Speaker: Free Water Eject & Speaker Cleaner',
       description:
-        'Fix The Speaker is a free, browser-based acoustic utility that uses 165 Hz sound waves to eject water and loosen dust from phone and laptop speakers.',
+        'Fix The Speaker is a free, browser-based tool that plays a 165 Hz tone and high-frequency sweeps through phone and laptop speakers to help clear water and dust.',
       heading: 'About Fix The Speaker',
       eyebrow: 'About Us',
       intro:
-        'Fix The Speaker (fixthespeaker.com) is a free, privacy-first web tool that helps clear muffled smartphone and laptop speakers. Using tailored sound frequencies generated client-side via the HTML5 Web Audio API, the tool plays a 60-second tone that can help push trapped water out through the speaker grille, with no app installation or sign-up required.',
+        'Fix The Speaker (fixthespeaker.com) is a free, privacy-first web tool that helps clear muffled smartphone and laptop speakers. Using tones generated on your device with the HTML5 Web Audio API, the tool plays a 60-second tone that can help push trapped water out through the speaker grille, with no app installation or sign-up required.',
       sections: [
         {
           title: 'Who Runs Fix The Speaker',
@@ -79,14 +79,14 @@ export const subpagesContent: Record<
           ],
           list: [
             'Water Eject: Plays a low-frequency tone (165 Hz) through the speaker. Many people use it after water exposure, with the speaker facing down. Results vary, and it cannot repair hardware damage.',
-            '2.5 kHz – 14.5 kHz Dust Cleaner Sweep: Plays a high-frequency sweep that vibrates the speaker mesh. This may loosen light lint and dust; brush the grille gently with a dry soft brush or microfiber cloth to remove it.',
-            'Dual-Channel Stereo Diagnostic Test: Generates calibrated test tones isolated to the left channel, right channel, and stereo center, allowing users to verify channel balance and sound clarity after cleaning.',
+            'Dust Cleaner: Plays two high-frequency sweeps (about 2.4 kHz to 14.5 kHz). This may loosen light lint and dust; brush the grille gently with a dry soft brush or microfiber cloth to remove it.',
+            'Speaker Test: Plays a test tone on the left channel, the right channel and both, 3 seconds each, so you can hear whether one side is quieter than the other.',
           ],
         },
         {
           title: 'Safe Device Cleaning Guidelines',
           paragraphs: [
-            'To achieve optimal results while protecting your device hardware, we recommend the following procedure:',
+            'We suggest these steps:',
           ],
           list: [
             'Disconnect all wired headphones, earbuds, and charging cables from the device.',
@@ -100,7 +100,7 @@ export const subpagesContent: Record<
         {
           title: 'Hardware Scope & Limitations',
           paragraphs: [
-            'Fix The Speaker is designed solely for expelling free moisture and debris from the acoustic chamber and exterior grille. It cannot repair internal electronic short-circuits, corroded logic boards, or physically torn speaker cones caused by prolonged water immersion.',
+            'Fix The Speaker only plays sounds through the speaker. It may help shake loose water droplets or light dust at the grille, but it does not dry the inside of the device and cannot repair a damaged speaker or any other hardware.',
             'If your device was submerged in liquid, displays a persistent liquid-detection warning in the charging port, or continues to crackle after multiple cleaning cycles, turn off the device, allow it to dry in a ventilated area, and consult an authorized service center.',
           ],
         },
@@ -233,7 +233,7 @@ export const subpagesContent: Record<
         {
           title: '2. Hearing & Acoustic Safety Precautions',
           paragraphs: [
-            'Fix The Speaker plays tones and frequency sweeps between 165 Hz and 14.5 kHz, which can be loud. You acknowledge and agree to the following safety requirements:',
+            'Fix The Speaker plays tones and frequency sweeps, from a low 165 Hz tone up to about 14.5 kHz, which can be loud. You acknowledge and agree to the following safety requirements:',
           ],
           list: [
             'Remove all wired or wireless headphones, earbuds, and in-ear monitors before triggering any audio generator tone.',
@@ -245,7 +245,7 @@ export const subpagesContent: Record<
         {
           title: '3. Electronics & Hardware Safety Disclaimer',
           paragraphs: [
-            'Fix The Speaker utilizes acoustic vibration to clear water droplets from physical speaker meshes. The Service does not provide electronic or physical component repairs.',
+            'Fix The Speaker plays sounds that may help shake loose water droplets at a speaker grille. The Service does not provide electronic or physical component repairs.',
           ],
           list: [
             'No Water Damage Repair Guarantee: Sound waves cannot repair internal circuit corrosion, short-circuited motherboards, damaged lithium-ion batteries, or defective micro-driver coils.',
@@ -308,16 +308,16 @@ export const subpagesContent: Record<
     about: {
       title: 'Acerca de Fix The Speaker: Limpiador Gratuito de Altavoces',
       description:
-        'Fix The Speaker es una herramienta web gratuita que usa ondas de sonido para expulsar agua y desincrustar polvo del móvil.',
+        'Fix The Speaker es una herramienta web gratuita que reproduce un tono de 165 Hz y barridos agudos por el altavoz para ayudar a soltar agua y polvo.',
       heading: 'Acerca de Fix The Speaker',
       eyebrow: 'Acerca de',
       intro:
-        'Fix The Speaker es una microherramienta web gratuita que cumple un propósito clave: limpiar la rejilla del altavoz del móvil mediante frecuencias de sonido. Reproduce un tono, mantén el altavoz boca abajo y el agua atrapada será expulsada en 60 segundos.',
+        'Fix The Speaker es una herramienta web gratuita que reproduce un tono de 60 segundos por el altavoz del móvil. Con el altavoz hacia abajo, puede ayudar a soltar gotas de la rejilla. Los resultados varían y no repara un altavoz dañado.',
       sections: [
         {
           title: 'Por qué existe',
           paragraphs: [
-            'Casi todos los móviles suenan apagados o distorsionados tras mojarse en la lluvia, la piscina o la ducha. La solución es pura física acústica, pero a menudo se recomienda el mito del arroz. Creamos una herramienta honesta, rápida y sin publicidad invasiva.',
+            'Muchos móviles suenan apagados o distorsionados tras mojarse con la lluvia, en la piscina o en la ducha, hasta que el agua de la rejilla se seca. A menudo se recomienda meter el móvil en arroz, algo que Apple desaconseja para el iPhone. Reproducir un tono grave es un paso sencillo que puedes dar enseguida, gratis y en cualquier navegador.',
           ],
         },
         {
@@ -326,15 +326,15 @@ export const subpagesContent: Record<
             'Todos los tonos se generan en tu navegador con la Web Audio API. Sin descargas ni registros.',
           ],
           list: [
-            'Expulsar Agua: Emite una onda cuadrada de 165 Hz que hace vibrar la membrana con máxima amplitud para empujar el agua fuera.',
-            'Limpiar Polvo: Barrido de alta frecuencia (2,5 kHz a 14,5 kHz) para soltar pelusas y polvo adherido.',
+            'Expulsar Agua: reproduce un tono grave de 165 Hz que pulsa unas 3 veces por segundo durante 60 segundos. Con la rejilla hacia abajo, puede ayudar a soltar gotas.',
+            'Limpiar Polvo: dos barridos agudos (de unos 2,4 kHz a 14,5 kHz) que pueden soltar polvo ligero; después cepilla la rejilla con un cepillo suave y seco.',
             'Prueba de Altavoz: Verifica el canal izquierdo, derecho y estéreo para comprobar el balance sonoro.',
           ],
         },
         {
           title: 'Qué no puede hacer',
           paragraphs: [
-            'Expulsa el agua de la rejilla exterior. No repara fallos eléctricos internos en la placa base.',
+            'Solo reproduce sonidos por el altavoz. No seca el interior del dispositivo ni repara un altavoz dañado u otro hardware.',
           ],
         },
       ],
@@ -452,7 +452,7 @@ export const subpagesContent: Record<
         {
           title: 'Descripción del servicio',
           paragraphs: [
-            'Fix The Speaker es una utilidad web gratuita para expulsar agua y limpiar el polvo de altavoces de dispositivos móviles.',
+            'Fix The Speaker es una utilidad web gratuita que reproduce sonidos por el altavoz para ayudar a soltar agua y polvo. No repara un altavoz dañado.',
           ],
         },
         {
@@ -487,16 +487,16 @@ export const subpagesContent: Record<
     about: {
       title: 'Fix The Speakerについて: 無料のスピーカー水抜きツール',
       description:
-        'Fix The Speakerは音波振動でスマホスピーカーの水やホコリを排出する無料のWebツールです。',
+        'Fix The Speakerは、165Hzの低い音や高音スイープをスピーカーから再生し、水滴やホコリを落とす手助けをする無料のWebツールです。',
       heading: '当サイトについて',
       eyebrow: '概要',
       intro:
-        'Fix The Speakerは、スマホのスピーカーグリルに入った水やホコリを音波の力で排出する無料Webツールです。アプリ不要でブラウザから60秒で利用できます。',
+        'Fix The Speakerは、スマホのスピーカーから60秒間の音を再生する無料Webツールです。グリルを下に向けると水滴が落ちやすくなることがあります。効果には個人差があり、故障したスピーカーは修理できません。アプリ不要でブラウザから利用できます。',
       sections: [
         {
           title: '開発の背景',
           paragraphs: [
-            'お風呂や雨で濡れたスマホのスピーカーがこもるトラブルは日常茶飯事です。生米に入れるなどの不確実な方法ではなく、音波物理学に基づいた安全な解決策を提供します。',
+            'お風呂や雨で濡れたスマホのスピーカーは、グリルの水が乾くまで音がこもることがあります。生米に入れる方法はAppleがiPhoneには勧めていません。低い音を再生するのは、すぐに無料で試せる簡単な方法です。',
           ],
         },
         {
@@ -505,9 +505,9 @@ export const subpagesContent: Record<
             'Web Audio APIを用いて端末内で直接音波を合成します。録音やデータ送信は一切行いません。',
           ],
           list: [
-            '水抜き音：165Hzの強力なパルス矩形波で振動板を大きく動かし、水滴を押し出します。',
-            'ホコリ掃除：2.5kHz〜14.5kHzの高周波スイープで固着したゴミを浮かせます。',
-            'スピーカーテスト：左右のチャンネルを個別に鳴らして音質を確認します。',
+            '水抜き音：165Hzの低い音を、1秒に約3回のパルスで60秒間再生します。グリルを下に向けると水滴が落ちやすくなることがあります。',
+            'ホコリ掃除：約2.4kHz〜14.5kHzの2つの高音スイープを再生します。軽いホコリがほぐれることがあるので、そのあと柔らかく乾いたブラシで払ってください。',
+            'スピーカーテスト：左・右・両方のチャンネルで音を鳴らし、片側だけ小さくないか確認します。',
           ],
         },
       ],
@@ -652,16 +652,16 @@ export const subpagesContent: Record<
     about: {
       title: 'À propos de Fix The Speaker : Nettoyeur de Haut-Parleur Gratuit',
       description:
-        'Fix The Speaker utilise des ondes acoustiques pour éjecter l’eau et la poussière de votre smartphone.',
+        'Fix The Speaker joue un son de 165 Hz et des balayages aigus dans le haut-parleur pour aider à faire sortir l’eau et la poussière.',
       heading: 'À propos de Fix The Speaker',
       eyebrow: 'À propos',
       intro:
-        'Fix The Speaker est un micro-outil web gratuit conçu pour évacuer l’eau et les poussières de la grille acoustique de votre téléphone grâce aux fréquences sonores.',
+        'Fix The Speaker est un outil web gratuit qui joue un son de 60 secondes dans le haut-parleur du téléphone. Grille vers le bas, il peut aider à faire sortir les gouttes. Les résultats varient et il ne répare pas un haut-parleur endommagé.',
       sections: [
         {
           title: 'Pourquoi ce site existe',
           paragraphs: [
-            'Après une immersion ou sous la pluie, le son devient étouffé. Notre outil en ligne résout ce problème en 60 secondes sans installer d’application.',
+            'Après une immersion ou sous la pluie, le son peut rester étouffé jusqu’à ce que l’eau de la grille sèche. Jouer un son grave est une étape simple que vous pouvez faire tout de suite, gratuitement et sans installer d’application.',
           ],
         },
       ],
@@ -777,7 +777,7 @@ export const subpagesContent: Record<
       sections: [
         {
           title: 'Limitation de responsabilité',
-          paragraphs: ['L’outil évacue l’eau de la grille mais ne répare pas les dommages électroniques internes.'],
+          paragraphs: ['L’outil joue des sons qui peuvent aider à faire sortir l’eau de la grille, mais il ne répare pas un appareil endommagé.'],
         },
       ],
     },
@@ -798,16 +798,16 @@ export const subpagesContent: Record<
   de: {
     about: {
       title: 'Über Fix The Speaker: Kostenloser Lautsprecher-Reiniger',
-      description: 'Fix The Speaker nutzt 165-Hz-Schallwellen, um Wasser und Staub aus Handy-Lautsprechern zu entfernen.',
+      description: 'Fix The Speaker spielt einen 165-Hz-Ton und hohe Sweeps über den Lautsprecher, die helfen können, Wasser und Staub zu lösen.',
       heading: 'Über Fix The Speaker',
       eyebrow: 'Über uns',
       intro:
-        'Fix The Speaker ist ein kostenloses Web-Tool, das Wasser und Schmutz mithilfe gezielter Schallwellen in 60 Sekunden aus dem Lautsprechergitter drückt.',
+        'Fix The Speaker ist ein kostenloses Web-Tool, das 60 Sekunden lang einen Ton über den Handy-Lautsprecher spielt. Mit dem Gitter nach unten kann er helfen, Tropfen zu lösen. Die Ergebnisse sind unterschiedlich, und einen beschädigten Lautsprecher repariert es nicht.',
       sections: [
         {
           title: 'Funktionsweise',
           paragraphs: [
-            'Rechteckwellen bei 165 Hz bringen die Lautsprechermembran in maximale Schwingung und schleudern gefangenes Wasser heraus.',
+            'Der Wasser-Auswurf-Modus spielt einen tiefen 165-Hz-Ton, der etwa dreimal pro Sekunde pulsiert. Der Lautsprecher bewegt sich dabei wie bei jedem Ton; zeigt das Gitter nach unten, kann das helfen, Tropfen in der Öffnung zu lösen.',
           ],
         },
       ],
@@ -923,7 +923,7 @@ export const subpagesContent: Record<
       sections: [
         {
           title: 'Haftungsausschluss',
-          paragraphs: ['Das Tool entfernt Wasser aus dem Gitter, ersetzt aber keine Hardware-Reparatur.'],
+          paragraphs: ['Das Tool spielt Töne, die helfen können, Wasser aus dem Gitter zu lösen, ersetzt aber keine Hardware-Reparatur.'],
         },
       ],
     },
@@ -944,16 +944,16 @@ export const subpagesContent: Record<
   pt: {
     about: {
       title: 'Sobre o Fix The Speaker: Limpador de Alto-Falante Grátis',
-      description: 'Ferramenta online que usa frequências sonoras para ejetar água e poeira do celular.',
+      description: 'Ferramenta online que toca um som de 165 Hz e varreduras agudas pelo alto-falante para ajudar a soltar água e poeira.',
       heading: 'Sobre o Fix The Speaker',
       eyebrow: 'Sobre',
       intro:
-        'Fix The Speaker é uma ferramenta web gratuita para desentupir e secar alto-falantes de smartphones usando vibrações sonoras em 60 segundos.',
+        'Fix The Speaker é uma ferramenta web gratuita que toca um som de 60 segundos pelo alto-falante do celular. Com a grade virada para baixo, ele pode ajudar a soltar gotas. Os resultados variam, e ela não seca o interior nem conserta um alto-falante danificado.',
       sections: [
         {
           title: 'Como funciona',
           paragraphs: [
-            'O tom pulsante de 165 Hz move o diafragma do alto-falante gerando rajadas de ar que expelem a água da grade.',
+            'O modo Ejetar Água toca um tom grave de 165 Hz que pulsa cerca de 3 vezes por segundo. O alto-falante se move como em qualquer som e, com a grade virada para baixo, isso pode ajudar a soltar gotas da abertura.',
           ],
         },
       ],
@@ -1069,7 +1069,7 @@ export const subpagesContent: Record<
       sections: [
         {
           title: 'Responsabilidade',
-          paragraphs: ['A ferramenta ejeta água da grade acústica, mas não conserta danos físicos na placa.'],
+          paragraphs: ['A ferramenta toca sons que podem ajudar a soltar água da grade, mas não conserta um aparelho danificado.'],
         },
       ],
     },
@@ -1090,16 +1090,16 @@ export const subpagesContent: Record<
   ko: {
     about: {
       title: 'Fix The Speaker 소개: 무료 스마트폰 스피커 물빼기',
-      description: '165Hz 음파 진동으로 스마트폰 스피커의 물과 먼지를 제거하는 무료 웹 유틸리티입니다.',
+      description: '165Hz 낮은 소리와 고음 스윕을 스피커로 재생해 물방울과 먼지를 털어내는 데 도움을 주는 무료 웹 유틸리티입니다.',
       heading: '서비스 소개',
       eyebrow: '소개',
       intro:
-        'Fix The Speaker는 스마트폰 스피커 그릴에 들어간 물방울과 먼지를 음파 진동으로 배출하는 무료 웹 도구입니다. 어플 설치 없이 60초 만에 소리를 복구합니다.',
+        'Fix The Speaker는 스마트폰 스피커로 60초 동안 소리를 재생하는 무료 웹 도구입니다. 그릴을 아래로 향하게 하면 물방울이 떨어지는 데 도움이 될 수 있습니다. 결과는 사람마다 다르며, 고장 난 스피커는 고칠 수 없습니다.',
       sections: [
         {
           title: '원리',
           paragraphs: [
-            '165Hz 사각파 진동이 스피커 진동판을 최대로 움직여 강한 공기압으로 물방울을 외부로 밀어냅니다.',
+            '물빼기 모드는 1초에 약 3번 울리는 165Hz 낮은 소리를 재생합니다. 스피커는 어떤 소리를 낼 때든 움직이며, 그릴을 아래로 향하게 하면 그 움직임이 입구의 물방울을 떨어뜨리는 데 도움이 될 수 있습니다.',
           ],
         },
       ],
@@ -1237,16 +1237,16 @@ export const subpagesContent: Record<
     about: {
       title: 'Informazioni su Fix The Speaker: Pulizia Altoparlante Gratuita',
       description:
-        'Fix The Speaker utilizza onde sonore a 165 Hz per espellere acqua e polvere dagli altoparlanti del telefono.',
+        'Fix The Speaker riproduce un tono a 165 Hz e sweep acuti nell’altoparlante per aiutare a far uscire acqua e polvere.',
       heading: 'Informazioni su Fix The Speaker',
       eyebrow: 'Chi siamo',
       intro:
-        'Fix The Speaker è uno strumento online gratuito che sfrutta la potenza delle onde sonore per espellere acqua e polvere dalla griglia acustica dello smartphone in 60 secondi.',
+        'Fix The Speaker è uno strumento online gratuito che riproduce un tono di 60 secondi nell’altoparlante del telefono. Con la griglia rivolta verso il basso, può aiutare a far uscire le gocce. I risultati variano e non ripara un altoparlante danneggiato.',
       sections: [
         {
           title: 'Come funziona',
           paragraphs: [
-            'L’onda quadra a 165 Hz spinge la membrana dell’altoparlante alla massima escursione, generando getti d’aria che espellono le gocce d’acqua.',
+            'La modalità Espelli Acqua riproduce un tono basso a 165 Hz che pulsa circa 3 volte al secondo. L’altoparlante si muove come con qualsiasi suono e, con la griglia rivolta verso il basso, questo può aiutare a far uscire le gocce dall’apertura.',
           ],
         },
       ],
@@ -1362,7 +1362,7 @@ export const subpagesContent: Record<
       sections: [
         {
           title: 'Limitazione di responsabilità',
-          paragraphs: ['Lo strumento espelle l’acqua dalla griglia acustica ma non ripara danni fisici ai circuiti.'],
+          paragraphs: ['Lo strumento riproduce suoni che possono aiutare a far uscire l’acqua dalla griglia, ma non ripara un dispositivo danneggiato.'],
         },
       ],
     },

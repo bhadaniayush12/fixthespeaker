@@ -8,15 +8,15 @@ const url = `https://fixthespeaker.com/guides/${guide.slug}`;
 const faqs = [
   {
     q: 'Does turning on Water Lock physically seal the speaker?',
-    a: 'No. Water Lock is entirely a software feature. It does not move any physical shutters or valves. Its only functions are locking the touch screen against accidental inputs and playing the acoustic ejection tone when unlocked.',
+    a: 'No. Apple describes Water Lock as locking the screen so water does not register as taps, and playing tones to clear water from the speaker when you turn it off. Nothing in that description seals the speaker.',
   },
   {
     q: 'What should I do if I forgot to turn on Water Lock before swimming?',
-    a: "Don't worry. Your Apple Watch is already water-resistant by design. Turning on Water Lock simply stops water from tapping buttons. Once out of the pool, manually activate Water Lock in Control Center and unlock it to trigger the water-ejection sound.",
+    a: "Apple Watch Series 2 and later are rated by Apple for shallow-water activities such as swimming, so Water Lock is not what keeps water out. It only stops water from registering as taps. Once out of the pool, turn Water Lock on in Control Center and then turn it off to play the tones that clear water from the speaker.",
   },
   {
     q: 'How do I clean my Apple Watch after swimming in the ocean?',
-    a: 'Apple advises gently rinsing the watch under lightly running, warm, fresh tap water immediately after ocean swimming. This washes away salt crystals that could otherwise dry inside the speaker cavity and crown. Dry thoroughly with a microfiber cloth.',
+    a: 'Apple says that after swimming you should gently rinse Apple Watch Series 2 and later under lightly running, warm, fresh water. Then dry it with a lint-free cloth.',
   },
   {
     q: 'Why does my Apple Watch make a funny buzzing noise when unlocking?',
@@ -127,10 +127,10 @@ const jsonLd = {
       crystal, casing, band, and speaker slit.
     </li>
     <li>
-      <strong>Use a sound tool if audio remains muffled.</strong> If notification sounds still sound dull
-      after running the built-in purge, open our
-      <a href="/fix-apple-watch-speaker">Fix Apple Watch Speaker tool</a> on your paired phone to test audio or
-      play additional sound cycles.
+      <strong>Repeat if audio remains muffled.</strong> If notification sounds still sound dull after the built-in
+      tones, you can turn Water Lock on and off again to repeat them, then let the watch dry. Our website cannot play
+      sound through the watch speaker; our <a href="/fix-apple-watch-speaker">Apple Watch speaker page</a> covers
+      what else to check.
     </li>
   </ol>
 
@@ -144,7 +144,7 @@ const jsonLd = {
       loading="lazy"
     />
     <figcaption class="mt-2.5 text-center text-xs text-mute font-mono">
-      3-step operation: activation in Control Center, touch-locked display, and acoustic Digital Crown purge
+      3-step operation: activation in Control Center, touch-locked display, and turning it off with the Digital Crown
     </figcaption>
   </figure>
 
@@ -158,15 +158,15 @@ const jsonLd = {
       <strong>Speaker openings:</strong> Speakers require an opening to produce audio. Water can enter this opening and muffle sound output until it is cleared or dries.
     </li>
     <li>
-      <strong>Sound clearing:</strong> When unlocking Water Lock, the Apple Watch plays a series of tones through the speaker to help push water droplets out through the side opening.
+      <strong>Sound clearing:</strong> When you turn off Water Lock, the Apple Watch plays a series of tones through the speaker to clear water from it, as Apple describes it.
     </li>
   </ul>
   <p>
     According to Apple's
     <a href="https://support.apple.com/en-us/109522" rel="noopener" target="_blank">official watch water resistance specifications</a>,
     Apple Watch Series 2 and later carry a 50-meter water resistance rating under ISO standard 22810:2010 (Apple Watch
-    Ultra carries a 100-meter rating). However, water resistance is not permanent and decreases over time as seals
-    age.
+    Ultra carries a 100-meter rating). However, Apple notes that water resistance is not a permanent condition and
+    may diminish over time.
   </p>
   <p>
     If you dropped your phone in water at the same time, follow our advice for the
@@ -188,47 +188,44 @@ const jsonLd = {
   </figure>
 
   <h2>What Water Lock does not do</h2>
-  <p>Several widespread misconceptions about Water Lock can lead to accidental damage:</p>
+  <p>Common misconceptions about Water Lock:</p>
   <ul>
     <li>
-      <strong>Water Lock does not close mechanical doors or physical valves.</strong> There are no moving shutters
-      inside the speaker ports. The speaker slit remains open whether Water Lock is on or off.
+      <strong>Water Lock does not seal the speaker.</strong> Apple describes it as a screen lock plus a set of
+      tones that clear water when you turn it off.
     </li>
     <li>
-      <strong>Water Lock does not increase water resistance.</strong> Enabling Water Lock will not protect an older
-      Apple Watch (Series 1) that lacks factory water resistance.
+      <strong>Water Lock does not increase water resistance.</strong> It will not make an older Apple Watch (first
+      generation or Series 1) safe for swimming; Apple says submerging those models is not recommended.
     </li>
     <li>
       <strong>Water Lock does not protect against high-velocity water.</strong> Standard Apple Watch models should
       not be worn while scuba diving or waterskiing.
     </li>
     <li>
-      <strong>Water Lock cannot protect against soaps and solvents.</strong> Apple explicitly warns that exposing
-      your watch to soaps, shampoos, sunscreen, detergents, or saunas degrades waterproof gaskets.
+      <strong>Water Lock cannot protect against soaps and solvents.</strong> Apple says chemicals in items such as soap
+      and sunscreen can negatively affect the watch's water seals and acoustic membranes, and that most models
+      should not be worn in a sauna.
     </li>
   </ul>
 
   <h2>When it's real damage (and when to get repairs)</h2>
   <p>
-    In most instances, running the ejection tone clears trapped water within seconds. However, if water breaches
-    internal seals, seek authorized Apple service if:
+    If a problem continues after the watch has dried, contact Apple Support or an authorized service provider,
+    especially if:
   </p>
   <ul>
     <li>
-      <strong>Digital Crown becomes sticky or non-functional.</strong> Mineral or salt deposits drying inside the
-      crown can stop rotation. If it stays stuck after the watch is dry, contact Apple Support.
+      <strong>Digital Crown becomes sticky or non-functional</strong> and stays that way after the watch is dry.
     </li>
     <li>
-      <strong>The screen flickers or displays vertical green lines.</strong> Internal liquid ingress into the OLED
-      display panel requires panel replacement.
+      <strong>The screen flickers or shows lines.</strong>
     </li>
     <li>
-      <strong>Speaker remains distorted after multiple purge cycles.</strong> If sound remains raspy or muffled
-      after 24 hours of drying, the speaker driver membrane may be damaged.
+      <strong>Speaker sound stays raspy or muffled</strong> after the watch has dried.
     </li>
     <li>
-      <strong>The watch fails to charge or overheats on the puck.</strong> Liquid reaching the rear sensor array
-      can short-circuit inductive charging coils.
+      <strong>The watch fails to charge or gets unusually hot on the charger.</strong>
     </li>
   </ul>
   <p>
@@ -236,7 +233,7 @@ const jsonLd = {
     out-of-warranty service or AppleCare+ incident fees apply.
   </p>
   <p>
-    To learn more about how sound tones help clear water from speakers, read our
+    To learn what sound tones can and cannot do for a wet speaker, read our
     guide on <a href="/guides/does-water-eject-sound-really-work">does water eject sound really work</a>.
   </p>
 

@@ -33,7 +33,7 @@ export const ENGLISH_MODEL_FAQS: Readonly<Record<string, readonly DeviceFAQ[]>> 
     },
     {
       q: 'What should I do if coffee or pool water gets on the iPhone 16 Pro Max?',
-      a: 'Apple says to rinse the affected area gently with tap water and wipe it dry with a soft, lint-free cloth. Then tap the phone against your hand with the connector and speaker grilles facing down, and leave it in a dry place with airflow.',
+      a: 'Apple says to clean the iPhone right away if it touches something other than water, such as soap, lotion or sunscreen, and to wipe it with a soft, lint-free cloth. Then tap the phone against your hand with the connector and speaker grilles facing down, and leave it in a dry place with airflow.',
     },
   ],
 
@@ -48,7 +48,7 @@ export const ENGLISH_MODEL_FAQS: Readonly<Record<string, readonly DeviceFAQ[]>> 
     },
     {
       q: 'How does Samsung say to get water out of the Galaxy S25?',
-      a: 'Unplug any cable, hold the phone upright and shake it gently 5 to 10 times with the USB-C port facing down, then wipe it with a clean, dry, lint-free cloth and let it air dry in a well-ventilated room. After salt water or chlorinated water, rinse it gently in fresh water first.',
+      a: 'Unplug any cable, hold the phone upright and shake it gently 5 to 10 times with the USB-C port facing down, then wipe it with a clean, dry, lint-free cloth and let it air dry in a well-ventilated room. After salt water, Samsung says to wash it with fresh water first.',
     },
   ],
 
@@ -93,7 +93,7 @@ export const ENGLISH_MODEL_FAQS: Readonly<Record<string, readonly DeviceFAQ[]>> 
     },
     {
       q: 'What should I do if sea water or pool water gets on the Z Fold6?',
-      a: 'Samsung says to rinse it gently in calm fresh water and dry it straight away with a soft, clean cloth. Then hold it firmly and shake it gently 5 to 10 times with the USB port and speaker grilles facing down.',
+      a: 'For salt water, Samsung says to wash the phone with fresh water and then dry it thoroughly with a clean, soft cloth. For the USB port, it suggests wiping it with a dry cloth or gently shaking the phone about 5 to 10 times with the port facing down, without excessive force.',
     },
   ],
 
@@ -108,7 +108,7 @@ export const ENGLISH_MODEL_FAQS: Readonly<Record<string, readonly DeviceFAQ[]>> 
     },
     {
       q: 'What should I do right after my Pixel 8 Pro gets wet?',
-      a: 'Google says to take it out of the liquid, turn it off, wipe it with a clean, soft cloth and leave it flat to dry at room temperature. Do not put paper towels, toothpicks or cotton swabs into the port or grilles, do not use an oven, microwave or hair dryer, and do not bury it in rice.',
+      a: 'Google says to take it out of the liquid, turn it off, wipe it with a clean, soft cloth and leave it flat to dry at room temperature. Also, do not push paper towels, toothpicks or cotton swabs into the port or grilles, and do not dry it with heat or in rice.',
     },
   ],
 
@@ -119,11 +119,11 @@ export const ENGLISH_MODEL_FAQS: Readonly<Record<string, readonly DeviceFAQ[]>> 
     },
     {
       q: 'Can I charge a wet Pixel 7 on a wireless charger?',
-      a: 'No. Google says not to charge a wet Pixel 7 at all, by cable or wirelessly, until it has dried thoroughly.',
+      a: 'Wait until it is dry. Google’s advice for a wet Pixel is to turn it off, wipe it with a soft cloth and leave it flat to dry at room temperature, so leave charging, by cable or wirelessly, until it has dried thoroughly.',
     },
     {
       q: 'How should I dry a Pixel 7?',
-      a: 'Turn it off, wipe it with a soft, clean cloth and leave it flat at room temperature until it is completely dry. Google warns against compressed air, hair dryers and microwave ovens, and against pushing cotton swabs into the speaker openings or the USB-C port.',
+      a: 'Turn it off, wipe it with a soft, clean cloth and leave it flat at room temperature until it is completely dry. Do not use compressed air, a hair dryer or a microwave oven, and do not push cotton swabs into the speaker openings or the USB-C port.',
     },
   ],
 
@@ -138,7 +138,7 @@ export const ENGLISH_MODEL_FAQS: Readonly<Record<string, readonly DeviceFAQ[]>> 
     },
     {
       q: 'Can I use a hair dryer on a wet Pixel 7a?',
-      a: 'No. Google says never to dry a Pixel with a hair dryer, compressed air or a microwave, or by pushing cotton swabs into the ports or grilles. Turn it off, wipe it, leave it flat at room temperature, and do not charge it by cable or wirelessly until it is dry.',
+      a: 'No. Do not dry a Pixel with a hair dryer, compressed air or a microwave, or by pushing cotton swabs into the ports or grilles. Google’s advice is to turn it off, wipe it, leave it flat at room temperature, and do not charge it by cable or wirelessly until it is dry.',
     },
   ],
 
@@ -160,15 +160,15 @@ export const ENGLISH_MODEL_FAQS: Readonly<Record<string, readonly DeviceFAQ[]>> 
   'fix-redmi-13c-speaker': [
     {
       q: 'How many speakers does the Redmi 13C have?',
-      a: 'One. Xiaomi lists a single loudspeaker, on the bottom frame next to the USB-C port and the main microphone. The top edge has the 3.5 mm headphone jack. So, unlike on the dual-speaker Redmi Note phones, only the bottom edge needs to face down.',
+      a: 'Xiaomi does not say. Its spec page lists a 3.5 mm headphone jack but no speaker layout, and its FAQ only confirms that the phone has a speaker. Look at the edges of your phone for the speaker grille and point that side down while the tone plays.',
     },
     {
       q: 'Can I charge the Redmi 13C while it is damp?',
-      a: 'No. Xiaomi says not to charge it while it is wet or damp. Unplug the charger and any wired headphones, wipe the phone with a dry cloth, and let the ports and openings dry fully at room temperature first.',
+      a: 'No. Xiaomi says not to charge it while it is wet. Unplug the charger and any wired headphones, wipe the phone with a dry cloth, and let the ports and openings dry fully at room temperature first.',
     },
     {
       q: 'Does the warranty cover water damage on the Redmi 13C?',
-      a: 'No. Xiaomi’s product care instructions exclude damage caused by liquids from warranty coverage, and the phone has no IP rating for water resistance.',
+      a: 'No. Xiaomi says damage caused by liquids is not covered by the warranty. The Redmi 13C is rated only IP52, which covers light splashes.',
     },
   ],
 
