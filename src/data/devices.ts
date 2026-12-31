@@ -89,17 +89,17 @@ const ENGLISH_INTROS: Record<string, string> = {
   'fix-samsung-galaxy-z-fold-6-speaker':
     'The Galaxy Z Fold 6 has dual stereo speakers, with grilles on its top and bottom frame rails. Its IP48 rating covers fresh water to 1.5 metres for up to 30 minutes, but unlike the IP68 Galaxy S phones it is not dust-tight. Samsung advises against taking it to the beach or pool.',
   'fix-android-speaker':
-    'Most Android phones have a bottom speaker grille and a top earpiece, but water ratings vary widely: IP68 on the Pixel 8 Pro, splash-only IP54 on the Redmi Note 13, and no rating listed for the Redmi 13C. Pixel and Galaxy phones warn you and block cable charging when they sense liquid in the USB port. Google’s advice for a wet phone is to turn it off, wipe it dry and leave it flat to dry at room temperature.',
+    'Most Android phones have a bottom speaker grille and a top earpiece, but water ratings vary widely: IP68 on the Pixel 8 Pro, splash-only IP54 on the Redmi Note 13, and IP52 on the Redmi 13C. Pixel and Galaxy phones warn you and block cable charging when they sense liquid in the USB port. Google’s advice for a wet phone is to turn it off, wipe it dry and leave it flat to dry at room temperature.',
   'fix-pixel-8-pro-speaker':
     'Google’s hardware diagram for the Pixel 8 Pro shows two speakers: one in the seam above the front camera and one on the bottom edge, to the right of the USB-C port. It is designed to meet IP68 when new, but Google says it is not waterproof and that the protection fades with wear, repairs and drops. If it gets wet, Google says to turn it off, wipe it dry and leave it on a flat surface at room temperature.',
   'fix-pixel-7-speaker':
-    'The Pixel 7 has a top speaker in the earpiece slit and a bottom-firing speaker on the lower edge, separate from its three microphones. It is designed to IP68, though Google says it is not waterproof. Google’s advice for a wet Pixel 7 is not to charge it, by cable or wirelessly, until it has dried thoroughly.',
+    'The Pixel 7 has a top speaker in the earpiece slit and a bottom-firing speaker on the lower edge, separate from its three microphones. It is designed to IP68, though Google says it is not waterproof. Google’s advice for a wet Pixel is to turn it off, wipe it with a soft cloth and let it finish drying flat at room temperature.',
   'fix-pixel-7a-speaker':
-    'The Pixel 7a plays sound through a grille on the bottom edge beside the USB-C port and an earpiece speaker in the slot above the display. It is rated IP67 rather than the IP68 of the Pixel 7, and Google says it is not waterproof. Google warns against drying it with a hair dryer, compressed air or cotton swabs.',
+    'The Pixel 7a plays sound through a grille on the bottom edge beside the USB-C port and an earpiece speaker in the slot above the display. It is rated IP67 rather than the IP68 of the Pixel 7, and Google says it is not waterproof. If it gets wet, Google says to turn it off, wipe it dry and leave it flat to dry at room temperature.',
   'clean-pixel-buds-pro-2-speaker':
     'Each Pixel Buds Pro 2 earbud has an 11 mm driver, with mesh under the silicone tip, a rear vent and microphone grilles where sweat and wax can build up. The earbuds are rated IP54 and the case IPX4, so they handle sweat and light rain but should never be submerged or held under a tap. Google says to let the earbuds air dry before putting them back in the case.',
   'fix-redmi-13c-speaker':
-    'Unlike the Redmi Note series, the Redmi 13C has a single loudspeaker, on the bottom frame next to the USB-C port, with a 3.5 mm headphone jack on top. Xiaomi lists no IP rating for it, so it has no certified water resistance. Xiaomi’s instructions are to unplug cables and headphones, wipe it dry, and let it dry fully before charging.',
+    'Xiaomi’s FAQ rates the Redmi 13C IP52, which covers light splashes, not submersion, and its spec page lists a 3.5 mm headphone jack but no speaker layout. Xiaomi says not to charge it while it is wet and that liquid damage is not covered by the warranty.',
   'fix-redmi-note-13-speaker':
     'The Redmi Note 13 (4G) has two speakers: one on the bottom edge beside the USB-C port and one on the top frame next to the headphone jack and IR blaster. Xiaomi’s spec sheet for the Redmi Note 13 5G does not list dual speakers. Both models are rated IP54, which covers splashes and dust, not submersion.',
   'fix-realme-12-pro-plus-speaker':
@@ -121,22 +121,22 @@ function buildDeviceData(raw: RawDeviceDef): DeviceData {
   const isPhone = raw.category === 'smartphone' || raw.category === 'hub';
 
   const defaultGrille = isEarbuds
-    ? 'High-density stainless steel acoustic mesh and side air vents'
+    ? 'Speaker mesh and small vents on each earbud'
     : isWatch
-    ? 'Side-facing dual acoustic slot / water-lock speaker cavity'
+    ? 'Speaker opening on the side of the case'
     : isTablet || isLaptop
-    ? 'Multi-driver quad/six-speaker perimeter acoustic array'
+    ? 'Speaker grilles on the sides or bottom edge'
     : raw.brand === 'Apple'
-    ? 'Precision-milled bottom acoustic ports and top earpiece micro-mesh'
+    ? 'Bottom speaker grille and top earpiece'
     : raw.brand === 'Samsung'
-    ? 'Bottom acoustic port / speaker slot and upper earpiece slit'
-    : 'Bottom USB-C speaker grille and top stereo earpiece receiver';
+    ? 'Bottom speaker slot and top earpiece'
+    : 'Bottom speaker grille and top earpiece';
 
   const defaultFreq = isEarbuds
-    ? '165 Hz low tone + 2.5 kHz–14.5 kHz sound sweep'
+    ? '165 Hz tone (Water Eject) + 2.4–14.5 kHz sweep (Dust Cleaner)'
     : isWatch
     ? '165 Hz low tone'
-    : '165 Hz low tone + sound sweep';
+    : '165 Hz tone (Water Eject) + 2.4–14.5 kHz sweep (Dust Cleaner)';
 
   const defaultDuration = isEarbuds ? '60 seconds per mode' : '60–120 seconds';
 
@@ -161,30 +161,30 @@ function buildDeviceData(raw: RawDeviceDef): DeviceData {
         },
         {
           name: 'Brush Mesh & Test Audio Clarity',
-          text: 'Switch to Dust Cleaner mode to loosen dried debris, gently brush the mesh with a clean soft toothbrush, and test audio balance.',
+          text: 'Gently brush the mesh with a clean, soft, dry toothbrush (Dust Cleaner mode is an optional extra first), then test audio balance.',
         },
       ]
     : isWatch
     ? [
         {
           name: 'Take Watch Off Your Wrist',
-          text: `Unbuckle the strap and remove your ${raw.shortName} so acoustic air channels on the watch casing are completely unobstructed.`,
+          text: `Unbuckle the strap and remove your ${raw.shortName} so the speaker opening is not covered.`,
         },
         {
           name: 'Orient Side Speaker Slots Downward',
           text: 'Hold the watch with the speaker grille holes pointed downward over a clean paper towel or dry cloth.',
         },
         {
-          name: 'Maximize Volume on Connected Device',
-          text: 'Set the media volume to 100% to help clear water from the speaker openings.',
+          name: 'Use the Watch\'s Built-In Water Feature',
+          text: `If your ${raw.shortName} has a water lock or water eject feature, use it as the maker describes. A web page cannot play sound through a watch speaker.`,
         },
         {
-          name: 'Start 165 Hz Water Ejection Sound',
-          text: `Tap Start Ejection and let the 165 Hz low tone run for the full 60 seconds on your ${raw.shortName}.`,
+          name: 'Let the Watch Dry',
+          text: 'Leave the watch speaker-down on a dry cloth in a room with some airflow.',
         },
         {
           name: 'Wipe Casing & Verify Microphone/Speaker',
-          text: 'Gently wipe away expelled water droplets with a microfiber cloth and verify voice prompt clarity.',
+          text: 'Gently wipe away water droplets with a microfiber cloth and check that notification sounds are clear.',
         },
       ]
     : isTablet || isLaptop
@@ -207,7 +207,7 @@ function buildDeviceData(raw: RawDeviceDef): DeviceData {
         },
         {
           name: 'Dry Perimeter & Run Stereo Test',
-          text: 'Wipe the exterior grilles and run the Speaker Test to ensure clean channel separation across all internal drivers.',
+          text: 'Wipe the exterior grilles and run the Speaker Test to hear whether the left and right sides sound the same.',
         },
       ]
     : [
@@ -229,7 +229,7 @@ function buildDeviceData(raw: RawDeviceDef): DeviceData {
         },
         {
           name: 'Wipe Exterior & Run Speaker Test',
-          text: 'Dry the bottom and earpiece grilles with a lint-free cloth, then run the Speaker Test mode to confirm crisp audio.',
+          text: 'Dry the bottom and earpiece grilles with a lint-free cloth, then run the Speaker Test to hear each side.',
         },
       ];
 
@@ -239,11 +239,11 @@ function buildDeviceData(raw: RawDeviceDef): DeviceData {
       ? [
           `Never submerge ${raw.shortName} under running water or taps to clean them.`,
           'Ensure the charging case and earbud stems are 100% dry before placing them back into the charging case.',
-          'Never use needles, pins, or sharp metal picks to clean the speaker mesh as this punctures the delicate acoustic membrane.',
+          'Never use needles, pins, or sharp metal picks to clean the speaker mesh; a sharp point can tear it.',
         ]
       : isWatch
       ? [
-          `Rinse your ${raw.shortName} with fresh lukewarm water after swimming in saltwater or chlorinated pools before ejecting water.`,
+          `If your ${raw.shortName} was in salt water or a chlorinated pool, follow the maker's rinsing advice before you dry it.`,
           'Never insert paperclips or pins into the microphone or speaker slots.',
           'Do not place the watch on a magnetic charger while moisture remains in the speaker cavity.',
         ]
@@ -252,11 +252,11 @@ function buildDeviceData(raw: RawDeviceDef): DeviceData {
           raw.brand === 'Samsung' || raw.brand === 'Google'
             ? 'If your phone displays a "Moisture detected in USB port" warning, do not plug in a charging cable until the port is completely dry.'
             : 'If your device warns of liquid detected in the port, allow it to dry completely before connecting a charging cable.',
-          'Never insert toothpicks, needles, or compressed air cans directly into the speaker holes; this can tear the waterproof mesh gasket.',
-          'Do not use heat guns or hair dryers on high heat, which can melt internal adhesive water seals.',
+          'Never insert toothpicks or needles into the speaker holes or blast them with compressed air; a sharp point can tear the mesh.',
+          'Do not dry the phone with a heat gun, hair dryer or other heat source.',
         ]
       : [
-          'Avoid using hair dryers or intense heat sources that could damage internal thermal adhesives.',
+          'Do not dry the device with a hair dryer or other heat source.',
           'Never poke sharp objects into the speaker grilles.',
           'Allow ports to air dry fully in a well-ventilated area before charging.',
         ]
@@ -274,16 +274,16 @@ function buildDeviceData(raw: RawDeviceDef): DeviceData {
     },
     {
       q: `Why does my ${raw.shortName} speaker sound muffled after getting wet?`,
-      a: `When water enters the speaker openings, liquid can collect across the protective mesh, dampening sound until the moisture clears or dries.`,
+      a: `Water can collect in the speaker grille and muffle the sound until it clears or dries.`,
     },
     {
       q: `How many cycles should I run on ${raw.shortName}?`,
-      a: `For light splashes or sweat, one 60-second cycle is usually enough. For heavy water exposure, run 2 to 3 consecutive cycles while keeping the speaker oriented downward.`,
+      a: `Start with one 60-second cycle. If the sound is still muffled, wipe the grille and run another with the speaker facing down, then let the device dry. If it stays muffled once fully dry, the problem may not be water.`,
     },
   ];
 
   const metaTitle = `Fix ${raw.name} Speaker: Water Eject Sound & Audio Cleaner`;
-  const metaDescription = `Help eject water from ${raw.name} speakers. A 165 Hz water eject tone can help clear muffled sound from speaker ports and grilles in about 60 seconds.`;
+  const metaDescription = `Play a 165 Hz water eject tone through the ${raw.name} speaker. With the grille facing down, it can help shake loose droplets that muffle the sound.`;
   const eyebrow = `${raw.name} Water Eject & Diagnostics`;
   const heroHeading = `Fix ${raw.name} Speaker & Eject Water`;
   const heroSubtitle = ENGLISH_INTROS[raw.slug] ?? `Play a low 165 Hz tone through the ${raw.name} speaker to help shake loose water sitting in the openings. It runs in your browser, with no app to install.`;
@@ -355,9 +355,9 @@ const rawCatalog: RawDeviceDef[] = [
     ipRating: 'IP68 (IEC 60529 — 6m depth up to 30 min)',
     compat: ['iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone Air'],
     customTips: [
-      'Fresh water vs. Salt water: iPhone 17 Pro Max has IP68 resistance (up to 6m for 30 min in fresh water), but ocean salt water and chlorinated pool chemicals leave corrosive mineral deposits on the acoustic mesh. If exposed to salt or pool water, gently rinse the speaker ports under a slow trickle of cool tap water before drying.',
-      'Never insert SIM ejector tools, needles, or compressed air into the speaker grilles; high pressure or sharp points can puncture the water-resistant acoustic membrane.',
-      'If the iOS "Liquid Detected in USB-C Connector" notification appears, do not connect a charging cable. Allow the port to air-dry upright for several hours, or use a MagSafe wireless charger in emergencies.',
+      'Fresh water vs. salt water: Apple rates the iPhone 17 Pro Max IP68 (up to 6 m for 30 minutes in fresh water, in lab tests). Apple advises cleaning it right away if it touches substances other than water, such as soap, lotion or sunscreen.',
+      'Never insert SIM ejector tools or needles into the speaker grilles or blast them with compressed air; a sharp point can tear the mesh, and Apple advises against compressed air.',
+      'If the iOS liquid-detection alert appears, do not connect a charging cable. Apple says drying can take up to 24 hours and that a Qi-certified wireless charger can be used once the back of the iPhone is dry.',
       'Run built-in iOS speaker balance checks: isolate top and bottom speakers via Settings > Accessibility > Audio & Visual > Balance slider, or record a clip in Voice Memos to verify clarity across both transducers.',
     ],
     customFaqs: [
@@ -367,11 +367,11 @@ const rawCatalog: RawDeviceDef[] = [
       },
       {
         q: 'What should I do if my iPhone 17 Pro Max was dropped in salt water or a swimming pool?',
-        a: 'Immediately power off the phone. Rinse the speaker openings under a gentle, low-pressure trickle of cool, fresh tap water to dissolve salt crystals and chlorine before they dry onto the acoustic mesh. Pat dry with a microfiber cloth, run our 165 Hz water eject tone for 2 to 3 cycles with ports pointing downward, and allow the device to air-dry before plugging into USB-C.',
+        a: 'Wipe it with a soft, lint-free cloth and clean it right away if it touched soap, lotion, sunscreen or a similar substance, as Apple advises. Tap it gently against your hand with the connector facing down, run our 165 Hz water eject tone with the speakers facing down if the sound is muffled, and let it dry before plugging into USB-C.',
       },
       {
         q: 'Why does my iPhone 17 Pro Max show "Liquid Detected in USB-C Connector" after ejecting water?',
-        a: 'The USB-C port houses independent electrical moisture-sensing pins. While 165 Hz sound evacuates water droplets from the speaker chamber, residual moisture may still bridge the electrical pins inside the charging port. iOS automatically locks out wired charging to prevent electrical corrosion. Keep the phone upright in a ventilated area until the warning clears; MagSafe and Qi wireless charging remain safe to use.',
+        a: 'The alert is about the USB-C connector, not the speaker. The tone only plays through the speaker, so the connector still needs to dry. Apple says not to charge with a cable while the alert shows, that drying can take up to 24 hours, and that a Qi-certified wireless charger can be used once the back of the iPhone is dry.',
       },
     ],
   },
@@ -393,16 +393,16 @@ const rawCatalog: RawDeviceDef[] = [
     ipRating: 'IP68 (6m depth up to 30 min)',
     compat: ['iPhone 16', 'iPhone 16 Plus', 'iPhone 16 Pro', 'iPhone 16 Pro Max'],
     customTips: [
-      'Locate your speaker ports: the primary loudspeaker is behind the 5 precision-milled acoustic holes on the bottom right of the USB-C port, while the earpiece/stereo speaker is an ultra-narrow micro-slit above the Dynamic Island at the top bezel.',
-      'Fresh water vs. Salt water: iPhone 16 is IP68 (up to 6m for 30 min in fresh water), but ocean salt water and chlorinated pool chemicals corrode speaker mesh and internal seals. If exposed to salt water, gently rinse under a slow trickle of fresh tap water before drying.',
-      'Never insert SIM ejector tools, toothpicks, or compressed air into the speaker grilles; high pressure can puncture the acoustic waterproof mesh membrane.',
-      'If the iOS "Liquid Detected in USB-C Connector" alert appears, do not connect a charging cable. Allow the port to air-dry for at least 5 hours, or use a MagSafe wireless charger in emergencies.',
+      'Locate your speaker openings: the bottom speaker grille is on the bottom edge next to the USB-C port, and the earpiece above the display also plays sound.',
+      'Fresh water vs. salt water: Apple rates the iPhone 16 IP68 (up to 6 m for 30 minutes in fresh water, in lab tests). Apple advises cleaning it right away if it touches substances other than water, such as soap, lotion or sunscreen.',
+      'Never insert SIM ejector tools or toothpicks into the speaker grilles or blast them with compressed air; a sharp point can tear the mesh, and Apple advises against compressed air.',
+      'If the iOS liquid-detection alert appears, do not connect a charging cable. Apple suggests waiting at least 5 hours before charging with a cable after the iPhone gets wet, and says a Qi-certified wireless charger can be used once the back is dry.',
       'Run built-in iOS audio checks: test top vs. bottom speaker balance via Settings > Accessibility > Audio & Visual > Balance, or record a quick clip in Voice Memos and toggle speakerphone mode.',
     ],
     customFaqs: [
       {
         q: 'Where exactly are the speaker ports located on the iPhone 16?',
-        a: 'The iPhone 16 has dual stereo speakers. The primary high-output loudspeaker is located on the bottom edge to the right of the centered USB-C port (5 precision-milled holes; the 3 holes to the left house the primary microphone). The secondary upper speaker is integrated into the razor-thin micro-slit at the very top seam between the front Ceramic Shield display and the aluminum frame, directly above the Dynamic Island.',
+        a: 'The iPhone 16 has stereo speakers: one behind the grille on the bottom edge next to the USB-C port, and one in the earpiece at the top of the display.',
       },
       {
         q: 'How do I test if my iPhone 16 speakers are fully cleared after ejecting water?',
@@ -410,15 +410,15 @@ const rawCatalog: RawDeviceDef[] = [
       },
       {
         q: 'What should I do if my iPhone 16 was dropped in salt water or a swimming pool?',
-        a: 'Salt water and pool chlorine leave corrosive chemical residues that crystallize inside the acoustic mesh. Immediately turn off the phone and rinse the speaker ports gently under a slow trickle of cool, fresh tap water (never use high water pressure). Pat dry with a lint-free microfiber cloth, tap the phone gently against your palm with the ports facing down, run our 165 Hz water eject tone for 2 to 3 cycles, and allow it to dry thoroughly before plugging into USB-C.',
+        a: 'Wipe it with a soft, lint-free cloth, and clean it right away if it touched soap, lotion, sunscreen or a similar substance, as Apple advises. Tap the phone gently against your palm with the ports facing down, run our 165 Hz water eject tone if the sound is muffled, and let it dry thoroughly before plugging into USB-C.',
       },
       {
         q: 'Can 165 Hz water eject damage the iPhone 16 speaker?',
-        a: 'No. The 165 Hz tone operates within normal audio playback volume limits for iPhone 16 speakers. It vibrates the speaker to help clear trapped water droplets without damaging the hardware.',
+        a: 'It is an ordinary audio tone played at the volume you set, like loud music. Keep the phone away from your ears, stop if you hear rattling or distortion, and do not run it on a speaker that was already damaged.',
       },
       {
         q: 'Why does my iPhone 16 say "Liquid Detected in USB-C Connector" after water ejection?',
-        a: 'The USB-C port contains electrical moisture-sensing pins independent of the speaker chamber. While 165 Hz sound clears the acoustic cavity, moisture may still linger on the USB-C charging pins. iOS automatically disables wired charging to prevent short circuits. Leave the phone standing upright in a well-ventilated area until the prompt disappears; you can safely use Qi or MagSafe wireless charging in the meantime.',
+        a: 'The alert is about the USB-C connector, not the speaker. The tone only plays through the speaker, so the connector still needs to dry. Leave the phone in a dry area with some airflow until the alert stops; Apple says a Qi-certified wireless charger can be used once the back is dry.',
       },
     ],
   },
@@ -672,7 +672,7 @@ const rawCatalog: RawDeviceDef[] = [
     compat: ['AirPods Pro 2 (USB-C)', 'AirPods Pro 2 (Lightning)', 'AirPods Pro 1'],
     customTips: [
       'Know your acoustic ports: sound outputs through the black driver mesh behind the removable silicone ear tip, while bass equalization and ANC venting occur through the elongated black mesh on the outer shell and the microphone vents on the stem.',
-      'Remember the charging case speaker: the AirPods Pro 2 MagSafe case (USB-C and Lightning) has 4 speaker holes on the bottom edge next to the charging port for Find My and battery alerts; dry these holes before plugging in.',
+      'Remember the charging case: the AirPods Pro 2 case has a speaker for Find My and alerts, so wipe the case dry before you plug it in.',
       'IP54 rating limitations: AirPods Pro 2 and their case are rated IP54 for sweat and splash resistance, NOT waterproof. Never submerge them in water or run them under a tap.',
       'Salt water and sweat care: If exposed to heavy sweat or sea spray, wipe down with a microfiber cloth dampened with fresh water (never wet the acoustic meshes directly), remove the silicone tips, and dry with a lint-free swab.',
       'Run the Ear Tip Fit Test: in iOS Settings > AirPods Pro 2 > Ear Tip Fit Test, run the acoustic sweep. A failure ("Yellow" result) often indicates moisture or debris blocking the internal feedback microphone.',
@@ -696,7 +696,7 @@ const rawCatalog: RawDeviceDef[] = [
       },
       {
         q: 'Can placing wet AirPods Pro 2 in the charging case cause permanent damage?',
-        a: 'Yes. The base of each AirPod stem contains metal contact points that mate with the charging pins inside the case. If you insert wet AirPods, residual moisture can cause electrochemical corrosion, short-circuit the case charging circuitry, and permanently damage battery contacts. Always let your AirPods air-dry on a towel for at least 2 hours after running the water eject tone before charging.',
+        a: 'Apple says to let AirPods dry completely, for at least two hours, before you put them in the charging case or use them. Wait until both the earbuds and the case are dry.',
       },
     ],
   },
@@ -867,7 +867,7 @@ const rawCatalog: RawDeviceDef[] = [
     shortName: 'MacBook Pro',
     brand: 'Apple',
     category: 'laptop',
-    ipRating: 'Non-rated (High-fidelity six-speaker sound system with force-cancelling woofers)',
+    ipRating: 'Not water resistant (six-speaker sound system)',
     compat: ['MacBook Pro 16-inch (M3/M2/M1)', 'MacBook Pro 14-inch (M3/M2/M1)'],
   },
   {
@@ -921,12 +921,12 @@ const rawCatalog: RawDeviceDef[] = [
     grilleSpecs: 'Dual stereo speakers (bottom speaker between USB-C and S Pen, upper earpiece slit)',
     compat: ['Galaxy S24 Ultra'],
     customTips: [
-      'If the One UI water drop notification appears ("Moisture has been detected in your charger/USB port"), do not plug in the USB-C cable. Let the port air-dry upright for 2 to 4 hours; you can safely use Fast Wireless Charging if you need immediate power.',
+      'If the One UI water drop icon appears, do not plug in the USB-C cable. Samsung says the port normally dries in about one to two hours, and suggests wireless charging as an alternative if cable charging still fails.',
     ],
     customFaqs: [
       {
         q: 'What does the "Moisture detected in charger/USB port" water drop icon mean?',
-        a: 'The Galaxy S24 Ultra USB-C port has built-in sensor pins that detect electrical conductivity caused by moisture or conductive liquid. One UI disables cable charging to prevent short-circuiting. The warning usually clears within 1 to 4 hours as airflow evaporates the moisture. While waiting, Fast Wireless Charging remains fully operational.',
+        a: 'The phone checks the USB-C port for moisture and stops cable charging when it finds water, which Samsung describes as a safety measure against damage and corrosion. High humidity can also trigger it. Let the port dry; Samsung suggests wireless charging as an alternative in the meantime.',
       },
     ],
   },
@@ -948,12 +948,12 @@ const rawCatalog: RawDeviceDef[] = [
     ipRating: 'IP68',
     compat: ['Galaxy S24', 'Galaxy S24+', 'Galaxy S23'],
     customTips: [
-      'If Samsung’s "Moisture detected in your Charger/USB port" warning triggers, never force-charge with a cable. Let the port dry naturally for 2–4 hours or use wireless PowerShare/Qi charging.',
+      'If Samsung’s water drop warning appears, do not try to force a cable charge. Let the port dry (Samsung says this normally takes about one to two hours) or use a wireless charger.',
     ],
     customFaqs: [
       {
         q: 'My Galaxy S24 fell into salt water or a chlorinated pool. What is the correct procedure?',
-        a: 'Salt water and chlorine are corrosive and will leave dried salt crystals inside the speaker slot if not neutralized. Immediately turn off the device and immerse or rinse it gently in a bowl of clean, still tap water for 1–2 minutes to dilute salt. Do not use high water pressure. Pat dry with a clean towel, hold the phone upright with the speaker facing down, run our 165 Hz water eject tone for 2 to 3 cycles, and allow it to dry completely before connecting a charging cable.',
+        a: 'Samsung says a Galaxy phone exposed to salt water should be washed with fresh water and then dried thoroughly with a clean, soft cloth, because salt left behind can build up and block the microphone, earpiece or speaker. Then hold the phone with the speaker facing down, run our 165 Hz water eject tone if the sound is muffled, and let it dry completely before connecting a charging cable.',
       },
       {
         q: 'How does 165 Hz sound clear the Galaxy S24 speaker slot?',
@@ -961,7 +961,7 @@ const rawCatalog: RawDeviceDef[] = [
       },
       {
         q: 'What should I do if the Galaxy S24 shows a "Moisture detected in USB port" alert?',
-        a: 'Samsung phones feature a hardware moisture sensor in the USB-C port that automatically halts charging when wet to protect the motherboard. Do not blow hot air into the port with a hairdryer. Instead, gently tap the phone against your hand with the port facing down to dislodge droplets, let it dry in a well-ventilated room, or charge wirelessly on a Qi pad while waiting for the notification to clear.',
+        a: 'Samsung phones stop cable charging when they detect water in the USB-C port, which Samsung describes as protection against damage and corrosion. Do not blow hot air into the port. Wipe the port with a dry cloth or gently shake the phone with the port facing down, let it dry in a well-ventilated room, or charge wirelessly while you wait.',
       },
     ],
   },
@@ -1020,16 +1020,16 @@ const rawCatalog: RawDeviceDef[] = [
     grilleSpecs: 'Stereo speakers (bottom speaker slot next to USB-C port, upper earpiece slit)',
     compat: ['Galaxy S22 Ultra'],
     customTips: [
-      'If exposed to pool water or salt water, rinse briefly under a gentle trickle of fresh tap water to prevent mineral corrosion on the acoustic mesh, then dry with a microfiber towel.',
+      'If exposed to salt water, Samsung says to wash the phone with fresh water and dry it thoroughly with a clean, soft cloth, so salt does not build up in the speaker or microphone openings.',
     ],
     customFaqs: [
       {
         q: 'Does older age affect the S22 Ultra IP68 water resistance seals?',
-        a: 'Yes. Factory IP68 ratings are measured on new devices in lab conditions. Over time, exposure to ambient heat, humidity, drops, and pocket lint gradually degrades internal waterproof adhesive gaskets. If your S22 Ultra gets wet, treat it promptly: eject water with 165 Hz sound immediately rather than relying on degraded internal seals.',
+        a: 'It can. Samsung says water resistance is not permanent and may diminish over time because of normal wear and tear, and that chips and cracks can reduce it a lot. If your S22 Ultra gets wet, dry it promptly rather than relying on the rating.',
       },
       {
         q: 'What should I do if the Samsung "Moisture detected" notification won\'t turn off?',
-        a: 'Ensure the USB-C port is thoroughly dry. Hold the phone upright and tap it gently against your hand. Direct a cool room-temperature fan towards the bottom port for 1 to 2 hours. Never use hair dryers, cotton buds, or rubbing alcohol inside the port. You can charge the phone wirelessly on any Qi charging pad while waiting.',
+        a: 'Make sure the USB-C port is thoroughly dry. Wipe the port with a dry cloth or gently shake the phone with the port facing down, then let it dry in a well-ventilated area or near a fan. Do not use hair dryers, cotton buds, or rubbing alcohol inside the port. Samsung suggests wireless charging as an alternative while you wait.',
       },
     ],
   },
@@ -1199,7 +1199,7 @@ const rawCatalog: RawDeviceDef[] = [
       },
       {
         q: 'Is the Samsung Galaxy A25 5G waterproof?',
-        a: 'No. The Galaxy A25 5G does not have an official IP67 or IP68 water immersion rating. While its internal acoustic ports feature basic splash-dampening mesh, the phone cannot withstand submersion in water, sinks, or pools. If the phone is exposed to liquids, prompt action with 165 Hz water ejection is critical to prevent liquid from seeping into internal circuitry.',
+        a: 'No. The Galaxy A25 5G does not have an IP67 or IP68 water rating, so it is not made for submersion in water, sinks, or pools. If it gets wet, turn it off, wipe it dry, and let it dry fully before charging.',
       },
       {
         q: 'How do I test the speakers on Galaxy A25 using the Samsung diagnostic menu?',
@@ -1207,11 +1207,11 @@ const rawCatalog: RawDeviceDef[] = [
       },
       {
         q: 'Why is sound muted or playing through headphones on my Galaxy A25 after water exposure?',
-        a: 'The Galaxy A25 includes a physical 3.5mm headphone jack on the bottom edge. When water droplets enter this socket, they create electrical continuity between the audio detection contacts, causing One UI to route all sound to a non-existent wired headset. Tap the bottom of the phone gently against your palm and let the socket air-dry to restore speaker output.',
+        a: 'The Galaxy A25 has a 3.5 mm headphone jack on the bottom edge. If water gets into it, the phone may act as if headphones are connected and send sound away from the speaker. Tap the bottom of the phone gently against your palm and let the socket air-dry.',
       },
       {
         q: 'How does 165 Hz water eject protect non-submersible phones like the Galaxy A25?',
-        a: 'Because non-IP rated phones have less aggressive internal adhesive barriers, liquid sitting on the acoustic mesh can gradually seep deeper into the speaker voice coil. The 165 Hz sound wave creates rhythmic air pulses that push droplets outward through the exterior grille before capillary action draws liquid into sensitive electronics.',
+        a: 'It cannot protect the phone. The 165 Hz tone only plays through the speaker, and with the grille facing down it may help shake loose droplets sitting in the opening. On a phone without an IP rating, drying it promptly matters more than any sound.',
       },
     ],
   },
@@ -1359,13 +1359,13 @@ const rawCatalog: RawDeviceDef[] = [
     grilleSpecs: 'Stereo speakers (bottom speaker to right of USB-C port, top earpiece speaker)',
     compat: ['Pixel 8 Pro'],
     customTips: [
-      'If the Android notification "Liquid or debris in USB port - USB port disabled" appears, do not connect a USB-C charger. Allow the port to air-dry for at least 2 to 4 hours. You can safely use a Pixel Stand or Qi wireless charger if you need to recharge immediately.',
-      'Never insert SIM ejector keys, paperclips, or compressed air into the microphone pinhole located on the bottom frame near the speaker slot; high pressure can tear the internal waterproof acoustic membrane.',
+      'If the Android notification "Liquid or debris in USB port" appears, do not connect a USB-C charger until the port has dried completely.',
+      'Never insert SIM ejector keys or paperclips into the microphone or speaker openings on the bottom frame, or blast them with compressed air.',
     ],
     customFaqs: [
       {
         q: 'What should I do if my Pixel 8 Pro falls into ocean water or a chlorinated pool?',
-        a: 'Immediately power off the device. Salt brine and pool chlorine leave corrosive chemical residues that damage the acoustic mesh and matte glass finish. Gently rinse the speaker ports and USB-C socket under a slow, low-pressure trickle of fresh tap water for 10 seconds. Pat dry with a clean cloth, run the 165 Hz water eject tone for 2 to 3 cycles with speakers pointed downward, and let dry thoroughly before charging.',
+        a: 'Google’s advice for a wet Pixel is to lift it out of the water, turn it off, dry it with a soft cloth and let it finish drying on a flat surface at room temperature. If the sound is muffled, run the 165 Hz water eject tone with the speakers pointed downward, and let it dry thoroughly before charging.',
       },
       {
         q: 'What does the 165 Hz tone do for the Pixel 8 Pro speakers?',
@@ -1373,7 +1373,7 @@ const rawCatalog: RawDeviceDef[] = [
       },
       {
         q: 'What does the "Liquid or debris in USB port" notification mean on Pixel 8 Pro?',
-        a: 'Pixel 8 Pro uses analog moisture detection across the USB-C connector pins. When liquid is present, Android disables power delivery and data transfer to protect against corrosion and short circuits. The tone only reaches the speaker openings, so the USB-C port still needs to air-dry. Stand the phone upright; you can continue using Qi or Pixel Stand wireless charging safely.',
+        a: 'The notification is about the USB-C port, not the speaker. The tone only plays through the speaker openings, so the port still needs to air-dry before you charge with a cable.',
       },
     ],
   },
@@ -1575,7 +1575,7 @@ const rawCatalog: RawDeviceDef[] = [
     compat: ['Redmi Note 13'],
     customTips: [
       'Important IP54 water resistance notice: Redmi Note 13 is IP54 splash-resistant only — it is NOT waterproof and cannot survive immersion. Never submerge the device in water or hold it under a running faucet. Blot liquid off immediately with a dry cloth.',
-      'Check for false headphone mode: if water enters the top 3.5mm headphone jack, it can short the internal detection contacts. The phone will display a headphone icon in the status bar and mute the external speakers. Tap the phone against your palm with the top edge facing down to dislodge trapped droplets.',
+      'Check for headphone mode: if water gets into the top 3.5 mm headphone jack, the phone may act as if headphones are connected and mute the speakers. Tap the phone gently against your palm with the top edge facing down and let the jack dry.',
     ],
     customFaqs: [
       {
@@ -1584,7 +1584,7 @@ const rawCatalog: RawDeviceDef[] = [
       },
       {
         q: 'Is the Redmi Note 13 waterproof enough to survive submersion?',
-        a: 'No. The Redmi Note 13 carries an IP54 rating, which protects against light splashes, rain, and dust, but offers no seal against liquid pressure or submersion. If submerged, water can rapidly penetrate the speaker membranes, USB port, and SIM tray. Ejecting water with 165 Hz sound immediately after splash exposure is essential to prevent moisture from reaching internal board components.',
+        a: 'No. The Redmi Note 13 is rated IP54, which covers light splashes, rain, and dust, not submersion. If it gets wet, wipe it dry and let the openings dry fully at room temperature before charging. The tone only plays through the speakers; it does not dry anything inside.',
       },
     ],
   },
@@ -1612,8 +1612,8 @@ const rawCatalog: RawDeviceDef[] = [
     shortName: 'Redmi 13C',
     brand: 'Xiaomi',
     category: 'smartphone',
-    ipRating: 'Not listed by manufacturer',
-    grilleSpecs: 'Single bottom-firing loudspeaker adjacent to USB Type-C port',
+    ipRating: 'IP52 (Xiaomi FAQ)',
+    grilleSpecs: 'Speaker grille (layout not published by Xiaomi)',
     compat: ['Redmi 13C'],
   },
   {
@@ -1909,12 +1909,12 @@ const rawCatalog: RawDeviceDef[] = [
     grilleSpecs: 'Dual stereo speakers with Dolby Atmos (bottom speaker port and upper earpiece)',
     compat: ['Motorola Edge 50 Ultra'],
     customTips: [
-      'Fresh water vs. Pool & Ocean water: if exposed to ocean salt water or swimming pool chlorine, rinse the speaker grilles under a gentle trickle of fresh tap water to prevent corrosive mineral crystallization before running the 165 Hz water eject tone.',
+      'Fresh water vs. pool and ocean water: if the phone was in salt water or a pool, follow Motorola’s cleaning advice and let it dry fully before you play the 165 Hz water eject tone.',
     ],
     customFaqs: [
       {
         q: 'Is 165 Hz water ejection safe for Motorola Dolby Atmos speakers?',
-        a: 'Yes. The 165 Hz tone plays within standard audio volume limits for Motorola stereo speakers and helps clear trapped moisture without damaging speaker components.',
+        a: 'It is an ordinary audio tone played at the volume you set, like loud music. Keep it away from your ears, stop if you hear rattling or distortion, and do not run it on a speaker that was already damaged.',
       },
     ],
   },
@@ -1955,7 +1955,7 @@ const rawCatalog: RawDeviceDef[] = [
     grilleSpecs: 'Stereo speakers with Dolby Atmos (bottom speaker port and upper earpiece)',
     compat: ['Moto G84 5G'],
     customTips: [
-      'Check the 3.5mm audio jack: the top edge features an analog 3.5mm headphone jack. Moisture inside this socket can short headphone detection pins, causing the phone to switch to "headphone mode" and mute the stereo speakers. Gently tap the phone against your palm with the top edge down to expel droplets.',
+      'Check the 3.5 mm audio jack on the top edge: if water got into it and the phone behaves as if headphones are connected, tap the phone gently against your palm with the top edge down and let the jack dry.',
     ],
     customFaqs: [
       {
@@ -1982,14 +1982,14 @@ const coreHubs: Record<string, DeviceData> = {
     category: 'hub',
     metaTitle: 'Fix iPhone Speaker: Water Eject Sound & Muffled Audio Fix',
     metaDescription:
-      'Help eject water from iPhone 17, 16, 15, 14, 13 & 12 speakers. A 165 Hz water eject tone clears muffled audio, bottom speaker ports, and earpiece grilles in 60s.',
+      'Play a 165 Hz water eject tone through iPhone 17, 16, 15, 14, 13 & 12 speakers. With the speaker facing down, it can help shake loose droplets that muffle the sound.',
     eyebrow: 'Apple iPhone Water Eject & Diagnostics',
     heroHeading: 'Fix iPhone Speaker & Eject Trapped Water',
     heroSubtitle: ENGLISH_INTROS['fix-iphone-speaker'],
     badge: '165 Hz iPhone Water Eject',
-    ipRating: 'IP68 / IP67 (Varies by model; 6m on iPhone 12–16 per IEC 60529)',
+    ipRating: 'IP68 / IP67 (Varies by model; 6m on iPhone 12 and later per IEC 60529)',
     grilleSpecs: 'Bottom-firing speaker grille and top earpiece receiver micro-mesh',
-    acousticFreq: '165 Hz low tone + sound sweep',
+    acousticFreq: '165 Hz tone (Water Eject) + 2.4–14.5 kHz sweep (Dust Cleaner)',
     recommendedDuration: '60–120 seconds (1–2 cycles)',
     compatibilityList: [
       'iPhone 16 Pro Max',
@@ -2022,12 +2022,12 @@ const coreHubs: Record<string, DeviceData> = {
       },
       {
         name: 'Wipe Exterior & Test Stereo Balance',
-        text: 'Wipe away expelled water with a lint-free cloth, then switch to the Speaker Test mode to verify crisp left and right channel audio.',
+        text: 'Wipe away any water with a lint-free cloth, then switch to the Speaker Test mode to hear the left and right channels.',
       },
     ],
     technicalTips: [
-      'Never insert cotton swabs, toothpicks, or metal pins into the iPhone speaker holes, as this will puncture the acoustic water-resistant gasket membrane.',
-      'Do not use high-pressure compressed air cans or blow dryers on hot settings; heat degrades the waterproof adhesive seal.',
+      'Never insert cotton swabs, toothpicks, or metal pins into the iPhone speaker holes; Apple advises against pushing foreign objects into the connector, and a sharp point can tear the speaker mesh.',
+      'Do not dry the iPhone with compressed air or a hair dryer; Apple advises against compressed air and external heat sources.',
       'If your iPhone displays a "Liquid Detected in Lightning/USB-C Connector" alert, allow the port to air dry completely before connecting any charging cable.',
     ],
     faqs: [
@@ -2045,7 +2045,7 @@ const coreHubs: Record<string, DeviceData> = {
       },
       {
         q: 'How many cycles should I run on an iPhone?',
-        a: 'For light water splashes or rain, one 60-second cycle is usually sufficient. For deeper exposure or muffled sound, run 2 to 3 consecutive cycles while wiping away expelled droplets.',
+        a: 'Start with one 60-second cycle. If the sound is still muffled, wipe the grille and run another, then let the iPhone dry. If it stays muffled once fully dry, the problem may not be water.',
       },
     ],
     relatedSlugs: ['fix-iphone-17-pro-max-speaker'],
@@ -2059,14 +2059,14 @@ const coreHubs: Record<string, DeviceData> = {
     category: 'hub',
     metaTitle: 'Water Eject Samsung: Free Instant Tool, All Galaxy Phones',
     metaDescription:
-      'Free water eject sound for every Samsung Galaxy phone: S, Z Fold, Z Flip, A series. Starts instantly in your browser, no app. Helps clear muffled audio.',
+      'Free water eject sound for Samsung Galaxy phones: S, Z Fold, Z Flip, A series. Starts in your browser, no app. Can help clear water that muffles the speaker.',
     eyebrow: 'Samsung Galaxy Acoustic Water Eject',
     heroHeading: 'Eject Water from Samsung Galaxy Speakers',
     heroSubtitle: ENGLISH_INTROS['eject-water-samsung-galaxy'],
     badge: 'Samsung Galaxy Water Eject',
     ipRating: 'IP68 / IP67 (Varies by model; see model guide)',
     grilleSpecs: 'Bottom speaker port and upper earpiece receiver slit',
-    acousticFreq: '165 Hz low tone + sound sweep',
+    acousticFreq: '165 Hz tone (Water Eject) + 2.4–14.5 kHz sweep (Dust Cleaner)',
     recommendedDuration: '60–120 seconds',
     compatibilityList: [
       'Galaxy S25',
@@ -2103,7 +2103,7 @@ const coreHubs: Record<string, DeviceData> = {
     technicalTips: [
       'If One UI displays a "Moisture detected in your charger/USB port" notification, do not charge the phone via cable until the icon disappears; use wireless charging if urgent.',
       'Galaxy Z Fold and Z Flip foldables have unique hinge clearances; avoid running high pressure water along the hinge line.',
-      'Never use rubbing alcohol inside the speaker grille as it can dissolve internal acoustic adhesives and water seals.',
+      'Do not put rubbing alcohol or any other liquid into the speaker grille.',
     ],
     faqs: [
       {
@@ -2116,7 +2116,7 @@ const coreHubs: Record<string, DeviceData> = {
       },
       {
         q: 'What should I do if Samsung displays a moisture alert?',
-        a: 'The moisture warning protects the USB-C port from short-circuiting. Run the water eject tone with the phone facing downward to clear the speaker, dry the port with a tissue corner, and let it rest in a well-ventilated room.',
+        a: 'The warning means Samsung has detected water in the USB-C port and stopped cable charging, which Samsung describes as protection against damage and corrosion. Run the water eject tone with the phone facing downward if the speaker is muffled, wipe the port with a dry cloth, and let it rest in a well-ventilated room.',
       },
       {
         q: 'Can I use this on Galaxy Z Fold or Z Flip?',
@@ -2134,14 +2134,14 @@ const coreHubs: Record<string, DeviceData> = {
     category: 'hub',
     metaTitle: 'Clean AirPods Speaker Mesh: Water Eject & Earwax Sound Cleaner',
     metaDescription:
-      'Eject water and clear earwax from AirPods Pro and AirPods 2, 3 & 4 speaker mesh. 165 Hz tone and high-frequency sweep restore muffled earbud sound in 60s.',
+      'Water, sweat and earwax on AirPods Pro and AirPods 2, 3 & 4: play a 165 Hz tone or a high-frequency sweep with the AirPods out of your ears, then dry and brush the mesh.',
     eyebrow: 'AirPods Speaker Cleaning & Water Eject',
     heroHeading: 'Clean AirPods Speaker Mesh & Eject Water',
     heroSubtitle: ENGLISH_INTROS['clean-airpods-speaker'],
     badge: 'AirPods Mesh Cleaner & Water Eject',
     ipRating: 'IP54 / IPX4 (Varies by model; AirPods 1/2 and Max not water resistant)',
     grilleSpecs: 'Acoustic speaker mesh and side air vents on each earbud',
-    acousticFreq: '165 Hz low tone + 2.5 kHz–14.5 kHz sound sweep',
+    acousticFreq: '165 Hz tone (Water Eject) + 2.4–14.5 kHz sweep (Dust Cleaner)',
     recommendedDuration: '60 seconds per mode',
     compatibilityList: [
       'AirPods Pro 2',
@@ -2151,7 +2151,7 @@ const coreHubs: Record<string, DeviceData> = {
     ],
     overview: [
       'AirPods and AirPods Pro frequently suffer from muffled volume, quiet output on one side, or weak bass response due to sweat, water droplets, or earwax build-up blocking the fine acoustic mesh grilles.',
-      'By placing your AirPods outside of your ears and routing audio through them, Fix The Speaker plays a 165 Hz low tone to help clear moisture and frequency sweeps to dislodge compacted wax particles.',
+      'With your AirPods out of your ears and audio routed through them, Fix The Speaker can play a 165 Hz low tone that may help shake loose water in the mesh, and a high-frequency sweep that may loosen a little light debris. Sticky earwax needs a soft, dry brush.',
     ],
     steps: [
       {
@@ -2172,7 +2172,7 @@ const coreHubs: Record<string, DeviceData> = {
       },
       {
         name: 'Run Dust Cleaner & Gently Brush Mesh',
-        text: 'Switch to Dust Cleaner mode to vibrate loose dried earwax, then gently brush the mesh with a clean, dry, soft-bristled toothbrush.',
+        text: 'Gently brush the mesh with a clean, dry, soft-bristled toothbrush. Dust Cleaner mode is an optional extra first, but sound will not remove sticky earwax.',
       },
     ],
     technicalTips: [
@@ -2183,7 +2183,7 @@ const coreHubs: Record<string, DeviceData> = {
     faqs: [
       {
         q: 'Why is one of my AirPods significantly quieter than the other?',
-        a: 'Uneven volume is almost always caused by microscopic earwax or sweat clogging the acoustic mesh on the quiet side. Gently brushing the mesh with a dry soft brush, together with the Dust Cleaner mode, often helps. If one side stays quiet, Apple Support can check it.',
+        a: 'Earwax or dirt on the mesh of the quieter AirPod is a common cause. Gently brushing the mesh with a dry, soft brush often helps. If one side stays quiet, Apple Support can check it.',
       },
       {
         q: 'Is it safe to play high volume tones through AirPods?',
@@ -2191,11 +2191,11 @@ const coreHubs: Record<string, DeviceData> = {
       },
       {
         q: 'What should I do if my AirPods fell in water or the washing machine?',
-        a: 'Dry the outside immediately, remove silicone tips, orient the main speaker ports downward on a towel, and run 2–3 cycles of the 165 Hz Water Eject tone. Let them dry in a ventilated area for 12 hours before charging.',
+        a: 'Dry the outside with a soft, lint-free cloth, remove the silicone tips, and lay them with the speaker mesh facing down on a towel. You can run the 165 Hz Water Eject tone with them out of your ears. Apple says to let AirPods dry for at least two hours before you put them in the case or use them.',
       },
       {
         q: 'Can this remove earwax from AirPods mesh?',
-        a: 'It can help a little. The Dust Cleaner tone vibrates the mesh, which may loosen light debris, but dried wax mainly comes off with a dry soft brush. Never use liquids or sharp objects on the mesh.',
+        a: 'Only a little, if at all. The Dust Cleaner tone may loosen a little light debris, but dried wax mainly comes off with a dry, soft brush. Never use liquids or sharp objects on the mesh.',
       },
     ],
     relatedSlugs: ['fix-iphone-speaker', 'fix-iphone-16-pro-max-speaker', 'fix-apple-watch-speaker'],
@@ -2226,7 +2226,7 @@ const coreHubs: Record<string, DeviceData> = {
     ],
     overview: [
       'Apple Watch is built for swimming, but after you leave the water, droplets can sit in the side speaker slots and make alarms, calls and Siri sound faint or muffled.',
-      'A web page cannot play sound through the Apple Watch speaker, so the tone on this page will not clear the watch itself. The watch has its own tool for that: Water Lock, which plays a sound from the watch speaker to push water out. Use Water Lock for the watch, and use the tool above if the iPhone you were carrying also got wet.',
+      'A web page cannot play sound through the Apple Watch speaker, so the tone on this page will not clear the watch itself. The watch has its own tool for that: Water Lock, which plays a sound from the watch speaker to clear water from it. Use Water Lock for the watch, and use the tool above if the iPhone you were carrying also got wet.',
     ],
     steps: [
       {
@@ -2235,7 +2235,7 @@ const coreHubs: Record<string, DeviceData> = {
       },
       {
         name: 'Turn Off Water Lock to Eject Water',
-        text: 'When you are out of the water, turn off Water Lock as your watch model prompts you (turning or pressing the Digital Crown). The watch plays a sound through its speaker to push water out.',
+        text: 'When you are out of the water, turn off Water Lock as your watch model prompts you (turning or pressing the Digital Crown). The watch plays a sound through its speaker to clear water from it.',
       },
       {
         name: 'Hold the Speaker Side Down',
@@ -2252,7 +2252,7 @@ const coreHubs: Record<string, DeviceData> = {
     ],
     technicalTips: [
       'After salt water or chlorinated pool water, rinse the watch under fresh running tap water and dry it with a lint-free cloth, as Apple recommends.',
-      'Never insert paperclips or pins into the microphone hole or speaker slot; you can damage the internal mesh.',
+      'Never insert paperclips or pins into the microphone hole or speaker slot; a sharp point can tear the mesh.',
       'Do not use heat, such as a hair dryer, to dry the watch.',
     ],
     faqs: [
@@ -2284,14 +2284,14 @@ const coreHubs: Record<string, DeviceData> = {
     category: 'hub',
     metaTitle: 'Fix Android Speaker: Free Instant Water Eject Sound, No App',
     metaDescription:
-      'Free water eject sound for any Android phone: Pixel, Samsung, Xiaomi, OnePlus, Motorola. Instant, in your browser, no app. Helps clear muffled audio.',
+      'Free water eject sound for Android phones: Pixel, Samsung, Xiaomi, OnePlus, Motorola. Runs in your browser, no app. Can help clear water that muffles the speaker.',
     eyebrow: 'Universal Android Speaker Cleaner & Water Eject',
     heroHeading: 'Fix Android Phone Speaker & Eject Water',
     heroSubtitle: ENGLISH_INTROS['fix-android-speaker'],
     badge: 'Universal Android Water Eject',
     ipRating: 'Varies by model (see manufacturer specifications)',
     grilleSpecs: 'Bottom-firing speaker port and top earpiece receiver (stereo on most models)',
-    acousticFreq: '165 Hz low tone + 2.5 kHz–14.5 kHz sound sweep',
+    acousticFreq: '165 Hz tone (Water Eject) + 2.4–14.5 kHz sweep (Dust Cleaner)',
     recommendedDuration: '60–120 seconds',
     compatibilityList: [
       'Galaxy S25',
@@ -2330,8 +2330,8 @@ const coreHubs: Record<string, DeviceData> = {
     ],
     technicalTips: [
       'If your Android device displays a "Liquid or debris in USB port" system notification, do not charge via cable until the port is completely dry.',
-      'Avoid using hair dryers or heat guns; high temperatures melt the internal adhesive gaskets that provide water resistance.',
-      'Never poke needles, SIM ejector tools, or toothpicks into the speaker holes as this can tear the waterproof acoustic mesh membrane.',
+      'Do not dry the phone with a hair dryer or heat gun; let it dry at room temperature.',
+      'Never poke needles, SIM ejector tools, or toothpicks into the speaker holes; a sharp point can tear the mesh.',
     ],
     faqs: [
       {
@@ -2340,7 +2340,7 @@ const coreHubs: Record<string, DeviceData> = {
       },
       {
         q: 'Why does my Android speaker sound crackly after getting wet?',
-        a: 'Crackling occurs when water droplets sit directly on the moving speaker diaphragm. As the diaphragm vibrates, it hits the trapped liquid. Playing the 165 Hz tone with the speaker facing down can shake those droplets loose; if crackling continues after the phone has dried, the speaker may be damaged.',
+        a: 'Water sitting in the speaker grille is a common cause and usually fades as the phone dries. Playing the 165 Hz tone with the speaker facing down may help shake loose droplets; if crackling continues after the phone has dried, the speaker may be damaged.',
       },
       {
         q: 'How long should I play the sound to eject water from an Android phone?',
@@ -2348,7 +2348,7 @@ const coreHubs: Record<string, DeviceData> = {
       },
       {
         q: 'Can this fix a blown or torn speaker on Android?',
-        a: 'No. The tool expels water and cleans dust. If the speaker cone itself is physically torn from dropping the device or extreme electrical overload, it must be replaced by a repair technician.',
+        a: 'No. The tool only plays sounds through the speaker. If the speaker itself is damaged, for example after a drop, it needs a repair technician.',
       },
     ],
     relatedSlugs: ['fix-pixel-8-pro-speaker', 'eject-water-samsung-galaxy', 'fix-motorola-edge-50-ultra-speaker', 'fix-redmi-13c-speaker'],

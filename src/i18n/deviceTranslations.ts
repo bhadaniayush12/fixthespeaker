@@ -24,9 +24,9 @@ interface LocalizedDeviceContent {
 const spanishCustomContent: Record<string, { tips: string[]; faqs: DeviceFAQ[] }> = {
   'fix-iphone-17-pro-max-speaker': {
     tips: [
-      'Agua dulce vs. Agua salada y piscina: el iPhone 17 Pro Max cuenta con resistencia IP68 (hasta 6 m durante 30 min en agua dulce), pero el agua de mar salada y el cloro de piscinas corroen la malla acústica y cristalizan al secarse. Si se mojó con agua salada o con químicos, enjuaga suavemente los puertos bajo un hilo fino de agua dulce del grifo antes de secarlo.',
-      'Nunca introduzcas herramientas de extracción de SIM, clips ni aire comprimido en las rejillas del altavoz; la presión excesiva o puntas afiladas pueden perforar la membrana impermeable acústica interna.',
-      'Si aparece la notificación de iOS "Líquido detectado en el conector USB-C", no conectes ningún cable de carga. Deja secar el puerto en posición vertical durante varias horas; puedes usar carga inalámbrica MagSafe o Qi en caso de emergencia.',
+      'Agua dulce vs. agua salada: Apple clasifica el iPhone 17 Pro Max como IP68 (hasta 6 m durante 30 minutos en agua dulce, en pruebas de laboratorio). Apple recomienda limpiarlo enseguida si entra en contacto con sustancias distintas del agua, como jabón, loción o protector solar.',
+      'Nunca introduzcas herramientas de extracción de SIM ni clips en las rejillas del altavoz, ni uses aire comprimido; una punta afilada puede rasgar la malla, y Apple desaconseja el aire comprimido.',
+      'Si aparece el aviso de iOS de líquido detectado en el conector, no conectes ningún cable de carga. Según Apple, el secado completo puede tardar hasta 24 horas, y puedes usar un cargador inalámbrico con certificación Qi cuando la parte trasera esté seca.',
       'Realiza pruebas de balance de audio en iOS: verifica ambos altavoces de forma independiente en Ajustes > Accesibilidad > Audio y visuales > Balance (desliza a izquierda y derecha), o graba una nota en Notas de Voz y activa el altavoz para confirmar nitidez.',
     ],
     faqs: [
@@ -36,23 +36,23 @@ const spanishCustomContent: Record<string, { tips: string[]; faqs: DeviceFAQ[] }
       },
       {
         q: '¿Qué hacer si el iPhone 17 Pro Max se cae al agua de mar o a una piscina con cloro?',
-        a: 'Apaga el dispositivo de inmediato. Enjuaga con suavidad los orificios del altavoz bajo un chorro tenue de agua dulce del grifo para disolver los cristales de sal o residuos de cloro antes de que se sequen en la malla. Seca con un paño de microfibra, reproduce el sonido de 165 Hz durante 2 o 3 ciclos con los altavoces boca abajo y déjalo secar al aire antes de conectar el cable USB-C.',
+        a: 'Sécalo con un paño suave y sin pelusa y, si tocó jabón, loción, protector solar o algo parecido, límpialo enseguida como recomienda Apple. Dale unos golpecitos suaves contra la mano con el conector hacia abajo, reproduce el tono de 165 Hz con los altavoces boca abajo si el sonido sigue apagado y déjalo secar antes de conectar el cable USB-C.',
       },
       {
         q: '¿Por qué aparece el aviso "Líquido detectado en el conector USB-C" tras expulsar el agua?',
-        a: 'El conector USB-C dispone de pines de detección de humedad independientes de la cavidad acústica. Aunque el tono de 165 Hz evacua el agua de los altavoces, pueden quedar restos microscópicos de humedad entre los contactos del puerto de carga. iOS deshabilita la carga por cable para prevenir cortocircuitos. Mantén el teléfono en posición vertical en un lugar ventilado hasta que el aviso desaparezca; la carga inalámbrica MagSafe sigue estando operativa.',
+        a: 'El aviso se refiere al conector USB-C, no al altavoz. El tono solo suena por el altavoz, así que el conector sigue necesitando secarse. Apple indica que no cargues con cable mientras aparece el aviso, que el secado puede tardar hasta 24 horas y que puedes usar un cargador inalámbrico Qi cuando la parte trasera esté seca.',
       },
     ],
   },
   'fix-pixel-8-pro-speaker': {
     tips: [
-      'Si aparece la notificación de Android "Líquido o suciedad en el puerto USB - Puerto USB desactivado", no conectes el cargador por cable. Deja secar el puerto al aire de 2 a 4 horas; puedes usar un cargador inalámbrico Pixel Stand o Qi.',
-      'Nunca introduzcas agujas de extracción de SIM ni aire a presión en el orificio del micrófono situado junto al altavoz inferior; la alta presión puede rasgar la membrana impermeable acústica interna.',
+      'Si aparece la notificación de Android "Líquido o suciedad en el puerto USB", no conectes el cargador por cable hasta que el puerto esté completamente seco.',
+      'Nunca introduzcas agujas de extracción de SIM ni clips en los orificios del micrófono o del altavoz inferior, ni uses aire a presión.',
     ],
     faqs: [
       {
         q: '¿Qué hacer si el Pixel 8 Pro se cae al agua salada o a la piscina?',
-        a: 'Apaga el dispositivo. Los residuos químicos y salinos deterioran la malla acústica. Enjuaga los puertos de altavoz y el puerto USB-C bajo un chorro fino de agua dulce del grifo durante 10 segundos. Seca con un paño de microfibra, reproduce el tono de 165 Hz durante 2 o 3 ciclos con los altavoces apuntando hacia abajo y déjalo secar antes de cargarlo.',
+        a: 'Google aconseja sacar el teléfono del agua, apagarlo, secarlo con un paño suave y dejarlo terminar de secarse sobre una superficie plana a temperatura ambiente. Si el sonido sigue apagado, reproduce el tono de 165 Hz con los altavoces hacia abajo y déjalo secar bien antes de cargarlo.',
       },
       {
         q: '¿Cómo expulsa el agua el sonido de 165 Hz en el Pixel 8 Pro?',
@@ -60,39 +60,39 @@ const spanishCustomContent: Record<string, { tips: string[]; faqs: DeviceFAQ[] }
       },
       {
         q: '¿Qué significa la notificación "Líquido o suciedad en el puerto USB" en el Pixel 8 Pro?',
-        a: 'Indica que los sensores eléctricos del puerto USB-C detectaron humedad. Android bloquea la transmisión de energía para evitar cortocircuitos. Aunque los 165 Hz limpian la cavidad acústica, el conector USB requiere secado al aire. Puedes utilizar la carga inalámbrica Qi mientras tanto.',
+        a: 'Indica que el teléfono ha detectado líquido o suciedad en el puerto USB-C. El tono solo suena por el altavoz, así que el puerto sigue necesitando secarse al aire antes de cargar con cable.',
       },
     ],
   },
   'eject-water-samsung-galaxy-s24-ultra': {
     tips: [
-      'Si aparece el aviso de la gota de agua de One UI ("Se ha detectado humedad en el puerto de carga/USB"), no conectes el cargador por cable. Deja secar en vertical de 2 a 4 horas; la carga inalámbrica rápida sigue estando disponible.',
+      'Si aparece el icono de la gota de agua de One UI, no conectes el cargador por cable. Samsung indica que el puerto suele secarse en una o dos horas y sugiere la carga inalámbrica como alternativa.',
     ],
     faqs: [
       {
         q: '¿Qué significa el icono de la gota de agua "Humedad detectada"?',
-        a: 'Los pines del conector USB-C detectan conductividad eléctrica causada por líquidos. One UI bloquea la carga por cable para evitar corrosión o cortocircuitos. La alerta suele desaparecer en 1 a 4 horas al evaporarse la humedad. Mientras tanto, puedes usar la carga inalámbrica rápida.',
+        a: 'El teléfono ha detectado agua en el puerto USB-C y detiene la carga por cable, algo que Samsung describe como una medida para proteger el teléfono de daños y corrosión. La humedad alta también puede activarlo. Deja secar el puerto; Samsung sugiere la carga inalámbrica como alternativa.',
       },
     ],
   },
   'eject-water-samsung-galaxy-s22-ultra': {
     tips: [
-      'Si estuvo expuesto a agua de mar o piscina, enjuaga brevemente con un hilo tenue de agua dulce del grifo para prevenir la corrosión salina en la rejilla, y seca con una toalla de microfibra.',
+      'Si estuvo expuesto a agua salada, Samsung indica lavarlo con agua dulce y secarlo bien con un paño limpio y suave, para que la sal no se acumule en el altavoz o el micrófono.',
     ],
     faqs: [
       {
         q: '¿Afecta la antigüedad a la resistencia al agua IP68 del Galaxy S22 Ultra?',
-        a: 'Sí. Las juntas adhesivas impermeables se resecan y desgastan gradualmente con el uso diario, el calor ambiental y pequeños golpes. Por ello, si tu S22 Ultra se moja, expulsa el agua con el sonido de 165 Hz cuanto antes en vez de confiar en la estanqueidad interna.',
+        a: 'Puede ocurrir. Samsung indica que la resistencia al agua no es permanente y puede disminuir con el desgaste normal, y que golpes y grietas pueden reducirla mucho. Si tu S22 Ultra se moja, sécalo cuanto antes en lugar de confiar en la clasificación.',
       },
       {
         q: '¿Qué hacer si la alerta de "Humedad detectada" no desaparece?',
-        a: 'Verifica que el conector USB-C esté limpio y seco. Coloca el teléfono en vertical y dale suaves golpecitos contra la palma. Dirige un ventilador con aire a temperatura ambiente hacia el puerto durante 1 hora. Puedes cargarlo con una base inalámbrica Qi mientras tanto.',
+        a: 'Comprueba que el conector USB-C esté seco. Límpialo con un paño seco o agita el teléfono con suavidad con el puerto hacia abajo, y déjalo secar en un lugar ventilado o cerca de un ventilador. Samsung sugiere la carga inalámbrica como alternativa mientras tanto.',
       },
     ],
   },
   'fix-motorola-edge-50-ultra-speaker': {
     tips: [
-      'Agua dulce vs. Piscina y Mar: si se sumergió en agua salada o con cloro, enjuaga las rejillas con un hilo suave de agua dulce antes de reproducir el tono de 165 Hz para evitar la cristalización de minerales corrosivos.',
+      'Agua dulce vs. piscina y mar: si el teléfono estuvo en agua salada o en una piscina, sigue las indicaciones de limpieza de Motorola y déjalo secar por completo antes de reproducir el tono de 165 Hz.',
     ],
     faqs: [
       {
@@ -104,27 +104,27 @@ const spanishCustomContent: Record<string, { tips: string[]; faqs: DeviceFAQ[] }
   'fix-redmi-note-13-speaker': {
     tips: [
       'Aviso de resistencia IP54: el Redmi Note 13 solo cuenta con protección IP54 frente a salpicaduras; NO es sumergible. Nunca lo metas en agua ni lo laves bajo el grifo. Seca cualquier líquido de inmediato con un paño seco.',
-      'Atención al falso modo auriculares: si entra agua en el jack de 3.5 mm superior, puede puentear los contactos eléctricos. El teléfono mostrará el icono de auriculares y silenciará el altavoz. Sacude el teléfono hacia abajo para expulsar las gotas.',
+      'Atención al modo auriculares: si entra agua en el jack de 3.5 mm superior y el teléfono actúa como si hubiera auriculares conectados, dale unos golpecitos suaves con la parte superior hacia abajo y deja secar el conector.',
     ],
     faqs: [
       {
         q: '¿Por qué aparece el icono de auriculares y no suena el altavoz tras mojarse?',
-        a: 'El conector de audio de 3.5 mm en la parte superior tiene contactos metálicos de detección. Al penetrar humedad, el líquido cierra el circuito y el sistema asume erróneamente que hay auriculares conectados. Sacude el móvil con la parte superior orientada hacia abajo y deja secar el orificio para restablecer el sonido.',
+        a: 'Si entra agua en el conector de 3.5 mm, el teléfono puede comportarse como si hubiera auriculares conectados. Coloca la parte superior hacia abajo, dale unos golpecitos suaves y deja secar el orificio.',
       },
       {
         q: '¿Es sumergible el Redmi Note 13?',
-        a: 'No. Su certificación IP54 garantiza resistencia únicamente ante salpicaduras accidentales, lluvia ligera y polvo. Carece de sellos herméticos para soportar la presión del agua bajo inmersión. Por ello, usar el tono de expulsión a 165 Hz tras una salpicadura es clave para que el líquido no penetre en la circuitería interna.',
+        a: 'No. Su clasificación IP54 cubre salpicaduras, lluvia ligera y polvo, no la inmersión. Si se moja, sécalo y deja que las aberturas se sequen por completo antes de cargarlo. El tono solo suena por los altavoces; no seca nada por dentro.',
       },
     ],
   },
   'fix-moto-g84-speaker': {
     tips: [
-      'Revisa el conector de audio jack 3.5 mm: el borde superior incluye una toma de auriculares de 3.5 mm. La humedad en su interior puede activar el "modo auriculares" y enmudecer los altavoces estéreo. Golpea suavemente el teléfono contra la mano con la parte superior hacia abajo para desalojar las gotas.',
+      'Revisa el conector jack de 3.5 mm del borde superior: si entra agua y el teléfono actúa como si hubiera auriculares conectados, golpéalo suavemente contra la mano con la parte superior hacia abajo y deja secar el conector.',
     ],
     faqs: [
       {
         q: '¿Qué hacer si entra agua en el conector jack de 3.5 mm del Moto G84?',
-        a: 'La humedad en la toma de audio suele puentear los contactos y silenciar los altavoces principales. Coloca el teléfono boca abajo, dale unos toques suaves contra la palma de la mano para extraer las gotas y déjalo secar al aire sin introducir hisopos de algodón ni objetos metálicos.',
+        a: 'Si entra humedad en la toma de audio, el teléfono puede silenciar los altavoces como si hubiera auriculares conectados. Coloca el teléfono con esa parte hacia abajo, dale unos toques suaves contra la palma y déjalo secar al aire sin introducir bastoncillos ni objetos metálicos.',
       },
       {
         q: '¿Cómo ayuda el sonido de 165 Hz a solucionar el audio apagado en el Moto G84?',
@@ -134,20 +134,20 @@ const spanishCustomContent: Record<string, { tips: string[]; faqs: DeviceFAQ[] }
   },
   'fix-samsung-galaxy-a25-speaker': {
     tips: [
-      'Ubica los altavoces: altavoces estéreo (auricular + altavoz inferior). El altavoz principal se ubica tras la rejilla de 5 orificios en el borde inferior junto al puerto USB-C y la toma de auriculares 3.5 mm. El auricular superior está sobre el notch de la cámara.',
+      'Ubica los altavoces: busca la rejilla del altavoz en el borde inferior y el auricular en la parte superior de la pantalla.',
       'Aviso importante de protección contra agua: a diferencia de los modelos A35 o A55, el Galaxy A25 5G NO tiene certificación oficial IP67 ni IP68. Solo cuenta con resistencia básica a salpicaduras: nunca lo sumerjas ni lo laves bajo el grifo.',
-      'Comprueba el conector jack 3.5 mm: el agua dentro del conector de auriculares puede puentear los contactos eléctricos y hacer creer al sistema que hay auriculares conectados, dejando el altavoz en silencio. Sacude el teléfono hacia abajo para retirar el agua.',
+      'Comprueba el conector jack de 3.5 mm: si entra agua y el teléfono actúa como si hubiera auriculares conectados, sacúdelo con suavidad hacia abajo y deja secar el conector.',
       'Si el móvil se moja con lluvia o salpicaduras, apágalo de inmediato, seca la superficie con una toalla y ejecuta el sonido de 165 Hz orientando las aberturas hacia abajo sobre un paño absorbente.',
       'Diagnóstico de hardware Samsung: abre la aplicación Teléfono y marca *#0*#, luego pulsa "SPEAKER" para verificar que tanto el altavoz inferior como el auricular superior suenen nítidos y sin distorsión.',
     ],
     faqs: [
       {
         q: '¿Dónde se ubican los altavoces en el Samsung Galaxy A25 5G?',
-        a: 'El Galaxy A25 5G cuenta con sonido estéreo. El altavoz principal inferior está en el borde inferior entre el puerto USB-C y el conector jack de 3.5 mm, detrás de una rejilla de 5 orificios. El altavoz secundario/auricular está en la ranura superior sobre el notch de la pantalla Infinity-U.',
+        a: 'Busca la rejilla del altavoz en el borde inferior, junto al puerto USB-C, y el auricular en la parte superior de la pantalla.',
       },
       {
         q: '¿Es resistente al agua el Samsung Galaxy A25 5G?',
-        a: 'No es sumergible. El Galaxy A25 5G no dispone de clasificación oficial IP67 o IP68. Aunque incorpora juntas hidrófobas básicas en las rejillas acústicas, no resiste la inmersión en agua. Si el teléfono se moja por accidente, expulsar el agua de inmediato con ondas a 165 Hz evita filtraciones a componentes críticos.',
+        a: 'No es sumergible. El Galaxy A25 5G no tiene clasificación IP67 ni IP68, así que no está pensado para meterlo en agua. Si se moja, apágalo, sécalo y deja que se seque por completo antes de cargarlo.',
       },
       {
         q: '¿Cómo probar los altavoces en el Galaxy A25 con el menú de diagnóstico de Samsung?',
@@ -155,11 +155,11 @@ const spanishCustomContent: Record<string, { tips: string[]; faqs: DeviceFAQ[] }
       },
       {
         q: '¿Por qué el altavoz del Galaxy A25 no suena o parece estar en modo auriculares tras mojarse?',
-        a: 'El Galaxy A25 dispone de una toma de audio de 3.5 mm en el borde inferior. Cuando entran gotas de agua, se produce un puente eléctrico que indica a One UI que se han conectado auriculares con cable, silenciando el altavoz externo. Dale suaves toques contra tu mano para expulsar las gotas y deja que se seque.',
+        a: 'Si entra agua en la toma de audio de 3.5 mm, el teléfono puede comportarse como si hubiera auriculares conectados y silenciar el altavoz. Dale unos toques suaves contra la mano con esa parte hacia abajo y deja que se seque.',
       },
       {
         q: '¿Cómo protege la expulsión de agua a 165 Hz a un teléfono sin protección sumergible como el A25?',
-        a: 'En terminales sin sellado hermético IP68, el agua estancada en la malla puede filtrarse por capilaridad hacia la bobina del transductor. La onda acústica de 165 Hz crea impulsos de aire que empujan las microgotas hacia fuera antes de que penetren en la placa electrónica.',
+        a: 'No lo protege. El tono de 165 Hz solo suena por el altavoz y, con la rejilla hacia abajo, puede ayudar a soltar gotas de la abertura. En un teléfono sin clasificación IP, secarlo pronto importa más que cualquier sonido.',
       },
     ],
   },
@@ -191,30 +191,30 @@ function buildSpanish(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Limpia la malla y comprueba el estéreo',
-          text: 'Usa el modo Limpiar Polvo para aflojar restos de cera seca, cepilla suavemente con un cepillo de cerdas suaves y prueba el sonido.',
+          text: 'Cepilla la malla con suavidad con un cepillo suave y seco y prueba el sonido. El modo Limpiar Polvo es un extra opcional; el sonido no quita la cera pegada.',
         },
       ]
     : isWatch
     ? [
         {
           name: 'Quítate el reloj de la muñeca',
-          text: `Desabrocha la correa de tu ${device.shortName} para que las cavidades acústicas laterales no queden obstruidas.`,
+          text: `Desabrocha la correa de tu ${device.shortName} para que la abertura del altavoz no quede tapada.`,
         },
         {
           name: 'Orienta la rejilla del altavoz hacia abajo',
           text: 'Sostén el reloj con las ranuras de los altavoces apuntando hacia abajo sobre una toalla limpia y seca.',
         },
         {
-          name: 'Sube el volumen al 100%',
-          text: 'Sube el volumen multimedia y mantén el teléfono lejos de los oídos mientras suena el tono.',
+          name: 'Usa la función de agua del reloj',
+          text: `Si tu ${device.shortName} tiene una función de bloqueo o expulsión de agua, úsala como indica el fabricante. Una página web no puede reproducir sonido por el altavoz de un reloj.`,
         },
         {
-          name: 'Inicia el tono de expulsión de 165 Hz',
-          text: `Toca Iniciar Expulsión y deja que el sonido a 165 Hz vibre durante los 60 segundos completos en tu ${device.shortName}.`,
+          name: 'Deja secar el reloj',
+          text: 'Deja el reloj con el altavoz hacia abajo sobre un paño seco, en un lugar con algo de ventilación.',
         },
         {
           name: 'Seca el exterior y prueba el micrófono/altavoz',
-          text: 'Limpia las gotas expulsadas con un paño de microfibra y verifica la claridad de las respuestas de voz.',
+          text: 'Limpia las gotas con un paño de microfibra y comprueba que los sonidos de notificación se oyen claros.',
         },
       ]
     : isTablet || isLaptop
@@ -225,7 +225,7 @@ function buildSpanish(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Sube el volumen multimedia al 100%',
-          text: 'Ajusta el volumen del sistema al máximo para generar suficiente presión acústica.',
+          text: 'Sube el volumen del sistema.',
         },
         {
           name: 'Inclina el dispositivo hacia las rejillas',
@@ -233,7 +233,7 @@ function buildSpanish(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Ejecuta el ciclo de expulsión de agua a 165 Hz',
-          text: 'Inicia la herramienta y permite que las vibraciones de baja frecuencia empujen la humedad fuera de las cámaras sonoras.',
+          text: 'Inicia la herramienta con las rejillas hacia abajo; el tono puede ayudar a soltar gotas de las aberturas.',
         },
         {
           name: 'Seca el contorno y prueba el estéreo',
@@ -247,7 +247,7 @@ function buildSpanish(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Sube el volumen multimedia al 100%',
-          text: 'Usa los botones laterales para ajustar el volumen multimedia al máximo y lograr la máxima presión de aire.',
+          text: 'Usa los botones laterales para subir el volumen multimedia al máximo.',
         },
         {
           name: 'Sostén el teléfono boca abajo',
@@ -271,17 +271,17 @@ function buildSpanish(device: DeviceData): LocalizedDeviceContent {
     ? [
         `Nunca sumerjas tus ${device.shortName} en agua ni los laves bajo el grifo.`,
         'Asegúrate de que el estuche de carga y los auriculares estén 100% secos antes de guardarlos.',
-        'Nunca utilices agujas ni objetos punzantes para limpiar la malla acústica, ya que romperías la membrana interna.',
+        'Nunca utilices agujas ni objetos punzantes para limpiar la malla acústica; una punta puede rasgarla.',
       ]
     : isWatch
     ? [
-        `Enjuaga tu ${device.shortName} con agua dulce tibia tras nadar en el mar o piscinas con cloro antes de expulsar el agua.`,
+        `Si tu ${device.shortName} estuvo en el mar o en una piscina, sigue las indicaciones de aclarado del fabricante antes de secarlo.`,
         'Nunca insertes alfileres en los orificios del micrófono ni en la ranura del altavoz.',
         'No coloques el reloj en el cargador magnético si aún quedan gotas visibles.',
       ]
     : [
         'Si tu teléfono muestra una alerta de "Líquido detectado en el puerto USB", no conectes el cable de carga hasta que esté totalmente seco.',
-        'No uses secadores de pelo con aire caliente; el calor excesivo degrada los sellos adhesivos impermeables.',
+        'No lo seques con un secador de pelo ni otra fuente de calor.',
         'Nunca introduzcas palillos ni clips en los orificios de los altavoces.',
       ];
 
@@ -298,26 +298,26 @@ function buildSpanish(device: DeviceData): LocalizedDeviceContent {
     },
     {
       q: `¿Cuántos ciclos de limpieza debo ejecutar?`,
-      a: `Para salpicaduras leves, un ciclo de 60 segundos suele ser suficiente. Para una mayor exposición, ejecuta de 2 a 3 ciclos consecutivos manteniendo el altavoz boca abajo.`,
+      a: `Empieza con un ciclo de 60 segundos. Si el sonido sigue apagado, seca la rejilla y repite con el altavoz boca abajo; luego deja secar el dispositivo.`,
     },
   ];
 
   return {
     metaTitle: `Arreglar altavoz de ${device.name}: Sonido para expulsar agua y limpiar audio`,
-    metaDescription: `Expulsa agua del altavoz de ${device.name} al instante. El tono de 165 Hz elimina el audio apagado, limpia los puertos y rejillas en 60s.`,
+    metaDescription: `Reproduce un tono de 165 Hz para expulsar agua por el altavoz de ${device.name}. Con la rejilla hacia abajo, puede ayudar a soltar gotas que apagan el sonido.`,
     eyebrow: `Expulsión de Agua y Diagnóstico para ${device.shortName}`,
     heroHeading: `Arreglar altavoz de ${device.shortName} y expulsar agua`,
-    heroSubtitle: `Reproduce el pulso acústico de 165 Hz para eliminar el sonido distorsionado y expulsar el agua de los altavoces de ${device.name} sin instalar apps.`,
+    heroSubtitle: `Reproduce un tono grave de 165 Hz por el altavoz de ${device.name}, sin instalar apps. Con la rejilla hacia abajo, puede ayudar a soltar gotas de la abertura.`,
     badge: `Expulsor de Agua 165 Hz · ${device.shortName}`,
     grilleSpecs: isEarbuds
-      ? 'Malla acústica de microfiltro y puertos de alivio de presión'
+      ? 'Malla del altavoz y pequeños orificios de ventilación'
       : isWatch
-      ? 'Ranuras acústicas laterales con membrana resistente al agua'
+      ? 'Abertura del altavoz en el lateral de la caja'
       : isTablet || isLaptop
-      ? 'Rejillas de altavoces estéreo multicanal con microperforaciones'
-      : 'Ranuras inferiores de precisión y microrejilla de auricular superior',
+      ? 'Rejillas de altavoz en los laterales o el borde inferior'
+      : 'Rejilla del altavoz inferior y auricular superior',
     acousticFreq: 'Tono de 165 Hz + barrido de alta frecuencia',
-    recommendedDuration: '60 a 120 segundos (1 a 2 ciclos)',
+    recommendedDuration: 'Tono de 165 Hz + barrido de 2,4–14,5 kHz',
     overview: [
       `El ${device.name} tiene protección ${device.ipRating}, pero tras la lluvia, el sudor o una salpicadura puede quedar agua en la rejilla del altavoz y hacer que el sonido salga apagado hasta que se seca.`,
       `Fix The Speaker reproduce un tono grave de 165 Hz en tu navegador, que mucha gente usa después de que entre agua en el altavoz. Los resultados varían y no repara un altavoz dañado.`,
@@ -354,7 +354,7 @@ function buildJapanese(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'メッシュを払いステレオ診断を行う',
-          text: 'ホコリ掃除モードで固着した耳垢を浮かせ、柔らかい乾いたブラシで優しく払い落として動作確認します。',
+          text: '柔らかく乾いたブラシでメッシュを優しく払い、音を確認します。ホコリ掃除モードは先に試せる補助ですが、ベタつく耳垢は音では取れません。',
         },
       ]
     : isWatch
@@ -368,16 +368,16 @@ function buildJapanese(device: DeviceData): LocalizedDeviceContent {
           text: 'ウォッチ側面のスピーカー穴を下に向けて乾いた布の上に構えます。',
         },
         {
-          name: '接続端末の音量を100%にする',
-          text: 'スピーカー振動板を最大限に動かすため、音量を最大に設定します。',
+          name: 'ウォッチの水抜き機能を使う',
+          text: `${device.shortName}に水濡れロックなどの水抜き機能がある場合は、メーカーの説明どおりに使ってください。Webページからウォッチのスピーカーで音を鳴らすことはできません。`,
         },
         {
-          name: '165Hz水抜き音を再生する',
-          text: `「水抜きを開始」をタップし、${device.shortName}から60秒間連続してパルス音を鳴らします。`,
+          name: 'ウォッチを乾かす',
+          text: `スピーカー穴を下にして乾いた布の上に置き、風通しのよい場所で乾かします。`,
         },
         {
           name: '水分を拭き取りマイク・スピーカーを確認',
-          text: '飛び出た水滴を拭き取り、Siriや音声通話のクリアさを確認します。',
+          text: '水滴を拭き取り、通知音や音声がはっきり聞こえるか確認します。',
         },
       ]
     : isTablet || isLaptop
@@ -388,7 +388,7 @@ function buildJapanese(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'システム音量を100%にする',
-          text: '十分な音圧を発生させるため、音量を最大にします。',
+          text: 'システムの音量を上げます。',
         },
         {
           name: 'スピーカー部を下に向ける',
@@ -396,7 +396,7 @@ function buildJapanese(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: '165Hz水抜き音を実行する',
-          text: '水抜き音を再生し、低周波振動で内部の湿気を押し出します。',
+          text: '水抜き音を再生します。グリルを下に向けると、開口部の水滴が落ちやすくなることがあります。',
         },
         {
           name: '周囲を拭き取りステレオテストを行う',
@@ -430,17 +430,17 @@ function buildJapanese(device: DeviceData): LocalizedDeviceContent {
     ? [
         `${device.shortName}を水道の流水で丸洗いしないでください。`,
         'イヤホンと充電ケースが完全に乾くまで、ケースに収納して充電しないでください。',
-        '針や爪楊枝などの鋭利なものでメッシュを突かないでください。内部の振動膜が破れます。',
+        '針や爪楊枝などの鋭利なものでメッシュを突かないでください。メッシュが破れるおそれがあります。',
       ]
     : isWatch
     ? [
-        `海水やプールで使用した後は、真水で軽くすすいで塩分を落としてから水抜きを実行してください。`,
+        `海水やプールで使用した場合は、メーカーのお手入れ方法に従ってから乾かしてください。`,
         'マイク穴やスピーカー穴にクリップ等を差し込まないでください。',
         '水分が残っている状態で充電器に乗せないでください。',
       ]
     : [
         '「充電ポートで液体が検出されました」等の警告が出ている場合は、完全に乾くまで充電ケーブルを挿さないでください。',
-        'ドライヤーの熱風は内部の防水粘着シールを劣化させるため使用しないでください。',
+        'ドライヤーなどの熱で乾かさないでください。',
         'スピーカー穴に綿棒や金属ピンを差し込まないでください。',
       ];
 
@@ -451,32 +451,32 @@ function buildJapanese(device: DeviceData): LocalizedDeviceContent {
     },
     {
       q: `水に濡れた後、音がこもる原因は何ですか？`,
-      a: `スピーカーの保護メッシュに水滴が膜を張り、振動板の動きを抑えてしまうためです。音波で水滴を排出することで元のクリアな音質に戻ります。`,
+      a: `スピーカーのグリルに水滴が残ると、乾くまで音がこもることがあります。完全に乾いてもこもる場合は、メーカーや修理店に相談してください。`,
     },
     {
       q: `何回実行すればいいですか？`,
-      a: `軽い濡れであれば60秒（1回）で完了します。水没等で水分が多い場合は、スピーカーを下に向けて2〜3回繰り返してください。`,
+      a: `まずは1回（60秒）再生してください。まだこもる場合はグリルを拭いてもう一度再生し、その後は本体を乾かしてください。`,
     },
   ];
 
   return {
     metaTitle: `${device.name}のスピーカー水抜き音 & ホコリ掃除ツール`,
-    metaDescription: `${device.name}のスピーカーに入った水分を165Hzの特殊音波で強力に排出。こもった音や下部スピーカーグリル・上部受話口の水分を60秒で除去します。`,
+    metaDescription: `${device.name}のスピーカーから165Hzの水抜き音を再生します。グリルを下に向けると、音をこもらせる水滴が落ちやすくなることがあります。`,
     eyebrow: `${device.shortName} スピーカー水抜き & 診断`,
     heroHeading: `${device.shortName} スピーカーの水抜き & こもり解消`,
-    heroSubtitle: `アプリ不要で165Hzの特殊音波パルスを再生し、${device.name}のスピーカー内部に詰まった水滴を押し出しクリアな音質を復元します。`,
+    heroSubtitle: `アプリ不要で、${device.name}のスピーカーから165Hzの低い音を再生します。グリルを下に向けると、開口部の水滴が落ちやすくなることがあります。`,
     badge: `165 Hz ${device.shortName} 水抜き音`,
     grilleSpecs: isEarbuds
-      ? '微細音響メッシュ＆気圧調整ベント'
+      ? 'スピーカーメッシュと小さな通気口'
       : isWatch
-      ? '耐水メンブレン付き側面音響スロット'
+      ? 'ケース側面のスピーカー穴'
       : isTablet || isLaptop
-      ? '精密加工マルチスピーカーグリル'
-      : '高精度切削ボトム音響ポート＆上部レシーバーマイクロメッシュ',
-    acousticFreq: '165 Hz の低音 ＋ 高周波スイープ',
+      ? '側面または下部のスピーカーグリル'
+      : '下部スピーカーグリルと上部受話口',
+    acousticFreq: '165 Hz の低音 ＋ 2.4–14.5 kHz スイープ',
     recommendedDuration: '60〜120秒（1〜2サイクル）',
     overview: [
-      `${device.name}は${device.ipRating}の防水仕様を備えていますが、雨や汗、水没後にスピーカーの微細メッシュ内に水滴が表面張力で閉じ込められ、音がこもったり小さくなったりします。`,
+      `${device.name}は${device.ipRating}の防水仕様ですが、雨や汗、水しぶきのあとにスピーカーグリルに水滴が残り、乾くまで音がこもったり小さくなったりすることがあります。`,
       `Fix The Speakerはブラウザ上で165Hzの低い音を再生します。水に濡れたあとに使う人が多いですが、効果には個人差があり、故障したスピーカーは修理できません。`,
     ],
     steps,
@@ -511,7 +511,7 @@ function buildFrench(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Brossez délicatement et testez le son',
-          text: 'Activez le mode Nettoyer Poussière pour décoller le cérumen sec, brossez délicatement avec une brosse à dents souple et testez l’audio.',
+          text: 'Brossez délicatement la grille avec une brosse à dents souple et sèche, puis testez l’audio. Le mode Nettoyer Poussière est un extra facultatif ; le son ne retire pas le cérumen collant.',
         },
       ]
     : isWatch
@@ -525,16 +525,16 @@ function buildFrench(device: DeviceData): LocalizedDeviceContent {
           text: 'Tenez la montre avec les fentes du haut-parleur dirigées vers le bas au-dessus d’un linge sec.',
         },
         {
-          name: 'Réglez le volume à 100%',
-          text: 'Montez le volume et gardez le téléphone loin de vos oreilles pendant le son.',
+          name: 'Utilisez la fonction eau de la montre',
+          text: `Si votre ${device.shortName} a une fonction de verrouillage ou d’éjection d’eau, utilisez-la comme l’explique le fabricant. Une page web ne peut pas jouer de son sur le haut-parleur d’une montre.`,
         },
         {
-          name: 'Lancez l’éjection d’eau à 165 Hz',
-          text: `Appuyez sur Démarrer et laissez le son vibrer pendant 60 secondes sur votre ${device.shortName}.`,
+          name: 'Laissez sécher la montre',
+          text: `Posez la montre haut-parleur vers le bas sur un chiffon sec, dans une pièce un peu aérée.`,
         },
         {
           name: 'Séchez le boîtier et vérifiez le micro/haut-parleur',
-          text: 'Essuyez les gouttes expulsées avec un chiffon en microfibre et vérifiez la clarté audio.',
+          text: 'Essuyez les gouttes avec un chiffon en microfibre et vérifiez que les sons de notification sont clairs.',
         },
       ]
     : isTablet || isLaptop
@@ -545,7 +545,7 @@ function buildFrench(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Réglez le volume système à 100%',
-          text: 'Augmentez le volume au maximum dans vos réglages audio.',
+          text: 'Montez le volume dans vos réglages audio.',
         },
         {
           name: 'Inclinez l’appareil vers les grilles',
@@ -553,7 +553,7 @@ function buildFrench(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Lancez le cycle d’éjection 165 Hz',
-          text: 'Démarrez l’outil et laissez les vibrations acoustiques expulser l’humidité piégée.',
+          text: 'Lancez le son avec les grilles vers le bas ; il peut aider à faire sortir les gouttes restées dans les ouvertures.',
         },
         {
           name: 'Séchez et effectuez le test stéréo',
@@ -587,17 +587,17 @@ function buildFrench(device: DeviceData): LocalizedDeviceContent {
     ? [
         `Ne plongez jamais vos ${device.shortName} sous l’eau courante.`,
         'Assurez-vous que les écouteurs et le boîtier sont 100% secs avant de les ranger.',
-        'N’insérez pas d’objets pointus dans la grille pour ne pas percer la membrane.',
+        'N’insérez pas d’objets pointus dans la grille : une pointe peut déchirer le maillage.',
       ]
     : isWatch
     ? [
-        `Rincez votre ${device.shortName} à l’eau douce après une baignade en mer ou en piscine avant d'éjecter l'eau.`,
+        `Si votre ${device.shortName} a été dans l’eau de mer ou de piscine, suivez les conseils de rinçage du fabricant avant de la sécher.`,
         'N’insérez jamais d’épingles dans les micros ou les haut-parleurs.',
         'Ne posez pas la montre sur son chargeur si des gouttes sont visibles.',
       ]
     : [
         'Si votre smartphone affiche une notification de liquide dans le port USB-C/Lightning, ne branchez aucun câble avant séchage complet.',
-        'N’utilisez pas de sèche-cheveux à air chaud ; la chaleur fragilise les joints d’étanchéité.',
+        'Ne séchez pas l’appareil avec un sèche-cheveux ou une autre source de chaleur.',
         'N’insérez jamais d’épingles ou d’objets métalliques dans les trous du haut-parleur.',
       ];
 
@@ -612,29 +612,29 @@ function buildFrench(device: DeviceData): LocalizedDeviceContent {
     },
     {
       q: `Combien de cycles faut-il lancer ?`,
-      a: `1 cycle de 60 secondes suffit pour les éclaboussures. Lancez 2 à 3 cycles en cas d’immersion prolongée.`,
+      a: `Commencez par un cycle de 60 secondes. Si le son reste étouffé, essuyez la grille et relancez un cycle, puis laissez sécher l’appareil.`,
     },
   ];
 
   return {
     metaTitle: `Réparer le haut-parleur ${device.name} : Son pour éjecter l’eau`,
-    metaDescription: `Éjectez l’eau du haut-parleur ${device.name} instantanément. La fréquence de 165 Hz débouche les grilles et élimine le son étouffé en 60s.`,
+    metaDescription: `Jouez un son d’éjection d’eau de 165 Hz dans le haut-parleur de ${device.name}. Grille vers le bas, il peut aider à faire sortir les gouttes qui étouffent le son.`,
     eyebrow: `Éjection d’Eau & Diagnostic ${device.shortName}`,
     heroHeading: `Réparer le haut-parleur ${device.shortName} et éjecter l’eau`,
-    heroSubtitle: `Jouez le son acoustique pulsé de 165 Hz pour déboucher le haut-parleur de ${device.name} et chasser l’eau sans aucune application.`,
+    heroSubtitle: `Jouez un son grave de 165 Hz dans le haut-parleur de ${device.name}, sans application. Grille vers le bas, il peut aider à faire sortir les gouttes restées dans les ouvertures.`,
     badge: `Éjection d’Eau 165 Hz · ${device.shortName}`,
     grilleSpecs: isEarbuds
-      ? 'Grille acoustique micro-perforée et évents de décompression'
+      ? 'Grille du haut-parleur et petits évents'
       : isWatch
-      ? 'Fentes acoustiques latérales avec membrane étanche'
+      ? 'Ouverture du haut-parleur sur le côté du boîtier'
       : isTablet || isLaptop
-      ? 'Grilles de haut-parleurs stéréo multi-canaux'
-      : 'Ports acoustiques inférieurs usinés de précision et micro-grille supérieure',
-    acousticFreq: 'Son de 165 Hz + balayage haute fréquence',
+      ? 'Grilles de haut-parleurs sur les côtés ou le bord inférieur'
+      : 'Grille du haut-parleur inférieur et écouteur supérieur',
+    acousticFreq: 'Son de 165 Hz + balayage de 2,4–14,5 kHz',
     recommendedDuration: '60 à 120 secondes (1 à 2 cycles)',
     overview: [
-      `Le ${device.name} bénéficie d’un indice ${device.ipRating}, mais des gouttes d’eau restent souvent piégées dans la grille acoustique après une exposition à la pluie ou à l’eau.`,
-      `Fix The Speaker génère des ondes sonores calibrées à 165 Hz dans votre navigateur pour chasser l’eau et nettoyer la grille en toute sécurité.`,
+      `Le ${device.name} bénéficie d’un indice ${device.ipRating}, mais des gouttes d’eau peuvent rester dans la grille du haut-parleur après la pluie, la sueur ou une éclaboussure et étouffer le son jusqu’à ce qu’elles sèchent.`,
+      `Fix The Speaker joue un son grave de 165 Hz dans votre navigateur. Beaucoup de gens l’utilisent après un contact avec l’eau ; les résultats varient et il ne répare pas un haut-parleur endommagé.`,
     ],
     steps,
     technicalTips,
@@ -668,7 +668,7 @@ function buildGerman(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Gitter sanft bürsten & Audio testen',
-          text: 'Mit dem Staubreiniger-Modus getrocknetes Ohrenschmalz lockern, mit einer weichen Bürste abwischen und testen.',
+          text: 'Das Gitter vorsichtig mit einer weichen, trockenen Zahnbürste abbürsten und testen. Der Staubreiniger-Modus ist ein optionaler Schritt; klebriges Ohrenschmalz löst ein Ton nicht.',
         },
       ]
     : isWatch
@@ -682,16 +682,16 @@ function buildGerman(device: DeviceData): LocalizedDeviceContent {
           text: 'Halten Sie die Uhr mit den Lautsprecherschlitzen nach unten über ein Tuch.',
         },
         {
-          name: 'Lautstärke auf 100% stellen',
-          text: 'Maximale Lautstärke für die höchste Membranauslenkung einstellen.',
+          name: 'Wasserfunktion der Uhr nutzen',
+          text: `Hat Ihre ${device.shortName} eine Wassersperre oder Wasser-Auswurf-Funktion, nutzen Sie sie wie vom Hersteller beschrieben. Eine Webseite kann keinen Ton über den Lautsprecher einer Uhr abspielen.`,
         },
         {
-          name: '165-Hz-Schallimpuls abspielen',
-          text: `Tippen Sie auf Auswurf Starten und lassen Sie den 165-Hz-Ton 60 Sekunden lang laufen.`,
+          name: 'Uhr trocknen lassen',
+          text: `Legen Sie die Uhr mit dem Lautsprecher nach unten auf ein trockenes Tuch in einen gut belüfteten Raum.`,
         },
         {
           name: 'Gehäuse abtrocknen & testen',
-          text: 'Austretendes Wasser abwischen und die Klangwiedergabe überprüfen.',
+          text: 'Wassertropfen abwischen und prüfen, ob Benachrichtigungstöne klar klingen.',
         },
       ]
     : isTablet || isLaptop
@@ -702,7 +702,7 @@ function buildGerman(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Systemlautstärke auf 100% erhöhen',
-          text: 'Stellen Sie die Ausgabelautstärke auf das Maximum, um genügend Schalldruck zu erzeugen.',
+          text: 'Stellen Sie die Ausgabelautstärke hoch.',
         },
         {
           name: 'Gerät mit Lautsprechern nach unten neigen',
@@ -710,7 +710,7 @@ function buildGerman(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: '165-Hz-Wasser-Auswurf starten',
-          text: 'Starten Sie den Ton und halten Sie das Gerät mit dem Lautsprecher nach unten.',
+          text: 'Starten Sie den Ton und halten Sie das Gerät mit dem Lautsprecher nach unten; das kann helfen, Tropfen aus den Öffnungen zu lösen.',
         },
         {
           name: 'Gitter abtrocknen & Stereo testen',
@@ -748,50 +748,50 @@ function buildGerman(device: DeviceData): LocalizedDeviceContent {
       ]
     : isWatch
     ? [
-        `Nach dem Schwimmen im Meer oder Pool mit Süßwasser abspülen, bevor Sie Wasser auswerfen.`,
+        `War Ihre ${device.shortName} im Meer oder Pool, folgen Sie den Spülhinweisen des Herstellers, bevor Sie sie trocknen.`,
         'Keine Nadeln in Mikrofon- oder Lautsprecheröffnungen stecken.',
         'Nicht auf das magnetische Ladegerät legen, wenn noch Tropfen sichtbar sind.',
       ]
     : [
         'Falls eine Meldung über Flüssigkeit im Ladeanschluss erscheint, warten Sie mit dem Laden, bis alles trocken ist.',
-        'Verwenden Sie keine heiße Föhnluft, da Hitze die Klebedichtungen beschädigt.',
+        'Trocknen Sie das Gerät nicht mit einem Föhn oder einer anderen Wärmequelle.',
         'Führen Sie niemals Nadeln oder spitze Gegenstände in die Lautsprecheröffnungen ein.',
       ];
 
   const faqs: DeviceFAQ[] = [
     {
-      q: `Wie schleudert der 165-Hz-Ton Wasser aus der ${device.shortName}?`,
-      a: `Die 165-Hz-Schwingung bringt die Membran in maximale Bewegung. Die resultierenden Druckstöße brechen die Oberflächenspannung und drücken das Wasser heraus.`,
+      q: `Was bewirkt der 165-Hz-Ton bei ${device.shortName}?`,
+      a: `Der 165-Hz-Ton ist ein tiefer Ton, der über den Lautsprecher von ${device.shortName} gespielt wird. Mit dem Gitter nach unten kann die Bewegung des Lautsprechers helfen, Tropfen aus der Öffnung zu lösen. Die Ergebnisse sind unterschiedlich, und einen beschädigten Lautsprecher repariert er nicht.`,
     },
     {
       q: `Warum klingt mein Lautsprecher nach Wasserkontakt dumpf?`,
-      a: `Wasser bildet einen Film über dem Schutzgitter, der Schallwellen dämpft. Sobald das Wasser entfernt ist, ist der Ton wieder klar.`,
+      a: `Wasser im Lautsprechergitter kann den Klang dämpfen, bis es getrocknet ist. Klingt er nach dem vollständigen Trocknen noch dumpf, wenden Sie sich an den Hersteller oder eine Werkstatt.`,
     },
     {
       q: `Wie viele Durchläufe sind nötig?`,
-      a: `Bei leichten Spritzern reicht 1 Durchlauf (60 s). Bei starker Nässe 2 bis 3 Zyklen durchführen.`,
+      a: `Beginnen Sie mit einem Durchlauf (60 s). Klingt es noch dumpf, wischen Sie das Gitter ab, spielen Sie den Ton erneut ab und lassen Sie das Gerät dann trocknen.`,
     },
   ];
 
   return {
     metaTitle: `${device.name} Lautsprecher reparieren: Wasser auswerfen & reinigen`,
-    metaDescription: `Wasser aus dem Lautsprecher von ${device.name} auswerfen. Der 165-Hz-Ton beseitigt dumpfen Klang und drückt Wasser in 60s heraus.`,
+    metaDescription: `Spielen Sie einen 165-Hz-Wasser-Auswurf-Ton über den Lautsprecher von ${device.name}. Mit dem Gitter nach unten kann er helfen, Tropfen zu lösen, die den Klang dämpfen.`,
     eyebrow: `${device.shortName} Wasser-Auswurf & Diagnose`,
     heroHeading: `${device.shortName} Lautsprecher reparieren & Wasser auswerfen`,
-    heroSubtitle: `Spielen Sie den 165-Hz-Schallimpuls ab, um gefangene Feuchtigkeit und Staub aus den Lautsprechern von ${device.name} ohne App zu entfernen.`,
+    heroSubtitle: `Spielen Sie ohne App einen tiefen 165-Hz-Ton über den Lautsprecher von ${device.name}. Mit dem Gitter nach unten kann er helfen, Tropfen in den Öffnungen zu lösen.`,
     badge: `165 Hz ${device.shortName} Wasser-Auswurf`,
     grilleSpecs: isEarbuds
-      ? 'Präzisions-Schutzgitter und Druckausgleichsöffnungen'
+      ? 'Lautsprechergitter und kleine Öffnungen'
       : isWatch
-      ? 'Seitliche Akustikschlitze mit wasserfester Membran'
+      ? 'Lautsprecheröffnung an der Seite des Gehäuses'
       : isTablet || isLaptop
-      ? 'Mehrkanal-Stereo-Lautsprecheröffnungen'
-      : 'Präzisionsgefräste Lautsprecheröffnungen unten und oberes Hörmuschel-Mikrogitter',
-    acousticFreq: '165 Hz Tiefton-Rechteckwelle + Oberton-Sweep',
+      ? 'Lautsprechergitter an den Seiten oder an der Unterkante'
+      : 'Unteres Lautsprechergitter und obere Hörmuschel',
+    acousticFreq: '165-Hz-Tiefton + 2,4–14,5-kHz-Sweep',
     recommendedDuration: '60–120 Sekunden (1–2 Zyklen)',
     overview: [
-      `Das ${device.name} ist nach ${device.ipRating} geschützt, doch Oberflächenspannung hält oft Wassertropfen im Schutzgitter gefangen.`,
-      `Fix The Speaker generiert 165-Hz-Schallwellen direkt im Browser, um Wassertropfen zuverlässig herauszudrücken.`,
+      `Das ${device.name} ist nach ${device.ipRating} geschützt, doch nach Regen, Schweiß oder Spritzwasser können Wassertropfen im Lautsprechergitter bleiben und den Klang dämpfen, bis sie trocknen.`,
+      `Fix The Speaker spielt im Browser einen tiefen 165-Hz-Ton. Viele nutzen ihn nach Wasserkontakt; die Ergebnisse sind unterschiedlich, und einen beschädigten Lautsprecher repariert er nicht.`,
     ],
     steps,
     technicalTips,
@@ -825,7 +825,7 @@ function buildPortuguese(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Escove a grade e faça o teste estéreo',
-          text: 'Use o modo Limpar Poeira para soltar resíduos, passe uma escova macia e teste o som.',
+          text: 'Passe uma escova macia e seca na grade e teste o som. O modo Limpar Poeira é um extra opcional; o som não remove cera grudada.',
         },
       ]
     : isWatch
@@ -839,16 +839,16 @@ function buildPortuguese(device: DeviceData): LocalizedDeviceContent {
           text: 'Segure o relógio com as aberturas do alto-falante viradas para baixo sobre um pano seco.',
         },
         {
-          name: 'Aumente o volume para 100%',
-          text: 'Ajuste o volume no máximo para obter a máxima vibração da membrana.',
+          name: 'Use a função de água do relógio',
+          text: `Se o seu ${device.shortName} tiver uma função de bloqueio ou ejeção de água, use-a como o fabricante explica. Uma página da web não consegue tocar som no alto-falante de um relógio.`,
         },
         {
-          name: 'Inicie a ejeção em 165 Hz',
-          text: `Toque em Iniciar Ejeção e deixe o som tocar por 60 segundos no seu ${device.shortName}.`,
+          name: 'Deixe o relógio secar',
+          text: `Deixe o relógio com o alto-falante para baixo sobre um pano seco, em um lugar ventilado.`,
         },
         {
           name: 'Seque e teste o áudio',
-          text: 'Limpe as gotas expelidas com pano de microfibra e teste a nitidez de voz.',
+          text: 'Limpe as gotas com um pano de microfibra e veja se os sons de notificação estão nítidos.',
         },
       ]
     : isTablet || isLaptop
@@ -859,7 +859,7 @@ function buildPortuguese(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Aumente o volume para 100%',
-          text: 'Ajuste o volume do sistema no máximo para gerar pressão sonora suficiente.',
+          text: 'Aumente o volume do sistema.',
         },
         {
           name: 'Incline o aparelho para as grades',
@@ -867,7 +867,7 @@ function buildPortuguese(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Execute o ciclo de 165 Hz',
-          text: 'Inicie o som para expulsar a umidade retida nas câmaras acústicas.',
+          text: 'Inicie o som com as grades para baixo; ele pode ajudar a soltar gotas das aberturas.',
         },
         {
           name: 'Seque e faça o teste estéreo',
@@ -905,50 +905,50 @@ function buildPortuguese(device: DeviceData): LocalizedDeviceContent {
       ]
     : isWatch
     ? [
-        `Após nadar no mar ou piscina, enxágue com água doce antes de ejetar a água.`,
+        `Se o seu ${device.shortName} esteve no mar ou na piscina, siga as orientações de enxágue do fabricante antes de secá-lo.`,
         'Não insira clipes nos orifícios de microfone ou alto-falante.',
         'Não coloque no carregador se houver gotas visíveis.',
       ]
     : [
         'Se o aparelho exibir aviso de umidade na porta USB, não conecte o carregador até secar por completo.',
-        'Não use secador de cabelo em temperatura quente para não danificar as vedações adesivas de água.',
+        'Não seque o aparelho com secador de cabelo ou outra fonte de calor.',
         'Nunca insira agulhas ou objetos pontiagudos nos orifícios do alto-falante.',
       ];
 
   const faqs: DeviceFAQ[] = [
     {
-      q: `Como o som de 165 Hz ejeta água do ${device.shortName}?`,
-      a: `A frequência de 165 Hz movimenta a membrana do alto-falante com força, gerando rajadas de ar que rompem a tensão superficial e expelem a água da grade de som.`,
+      q: `O que o som de 165 Hz faz no ${device.shortName}?`,
+      a: `O som de 165 Hz é um tom grave tocado pelo alto-falante do ${device.shortName}. Com a grade virada para baixo, o movimento do alto-falante pode ajudar a soltar gotas da abertura. Os resultados variam, e ele não conserta um alto-falante danificado.`,
     },
     {
       q: `Por que o som fica abafado após molhar?`,
-      a: `A água forma uma película líquida na grade, impedindo que o som saia com nitidez. A ejeção restaura a qualidade original.`,
+      a: `A água que fica na grade pode deixar o som abafado até secar. Se continuar abafado com o aparelho totalmente seco, procure o fabricante ou uma assistência técnica.`,
     },
     {
       q: `Quantos ciclos devo executar?`,
-      a: `Um ciclo de 60s basta para respingos leves. Para mais água, repita 2 a 3 vezes.`,
+      a: `Comece com um ciclo de 60s. Se ainda estiver abafado, seque a grade, repita e depois deixe o aparelho secar.`,
     },
   ];
 
   return {
     metaTitle: `Consertar alto-falante ${device.name}: Som para ejetar água`,
-    metaDescription: `Ejete água do alto-falante de ${device.name} instantaneamente. O tom de 165 Hz desentope grades e restaura som abafado em 60s.`,
+    metaDescription: `Toque um som de 165 Hz para ejetar água pelo alto-falante do ${device.name}. Com a grade para baixo, ele pode ajudar a soltar gotas que abafam o som.`,
     eyebrow: `Ejeção de Água e Diagnóstico para ${device.shortName}`,
     heroHeading: `Consertar alto-falante de ${device.shortName} e ejetar água`,
-    heroSubtitle: `Emita o pulso sonoro de 165 Hz para expulsar água presa na grade de som do ${device.name} diretamente no navegador.`,
+    heroSubtitle: `Toque um tom grave de 165 Hz pelo alto-falante do ${device.name}, direto no navegador. Com a grade para baixo, ele pode ajudar a soltar gotas presas na abertura.`,
     badge: `Ejetor de Água 165 Hz · ${device.shortName}`,
     grilleSpecs: isEarbuds
-      ? 'Grade acústica de microfiltro e saídas de alívio de pressão'
+      ? 'Grade do alto-falante e pequenas saídas de ar'
       : isWatch
-      ? 'Fendas acústicas laterais com membrana resistente à água'
+      ? 'Abertura do alto-falante na lateral da caixa'
       : isTablet || isLaptop
-      ? 'Grades de alto-falantes estéreo multicanal'
-      : 'Portas acústicas inferiores de precisão e micrograde de fone superior',
-    acousticFreq: 'Onda quadrada de baixa frequência a 165 Hz + varredura harmônica',
+      ? 'Grades de alto-falante nas laterais ou na borda inferior'
+      : 'Grade do alto-falante inferior e fone superior',
+    acousticFreq: 'Tom de 165 Hz + varredura de 2,4–14,5 kHz',
     recommendedDuration: '60 a 120 segundos (1 a 2 ciclos)',
     overview: [
-      `O ${device.name} tem proteção ${device.ipRating}, mas a tensão superficial da água frequentemente retém gotículas dentro da grade de som após chuva ou suor.`,
-      `O Fix The Speaker emite ondas sonoras em 165 Hz para desobstruir os canais de áudio de forma rápida e segura.`,
+      `O ${device.name} tem proteção ${device.ipRating}, mas depois de chuva, suor ou respingos podem ficar gotas na grade do alto-falante, deixando o som abafado até secarem.`,
+      `O Fix The Speaker toca um tom grave de 165 Hz no navegador. Muita gente usa depois de contato com água; os resultados variam, e ele não conserta um alto-falante danificado.`,
     ],
     steps,
     technicalTips,
@@ -982,7 +982,7 @@ function buildKorean(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: '먼지 청소 및 좌우 밸런스 점검',
-          text: '먼지 청소 모드를 켠 뒤 부드러운 마른 칫솔로 표면을 털어내고 소리를 확인합니다.',
+          text: '부드럽고 마른 칫솔로 그릴을 가볍게 털어낸 뒤 소리를 확인합니다. 먼지 청소 모드는 선택 사항이며, 끈적한 귀지는 소리로 제거되지 않습니다.',
         },
       ]
     : isWatch
@@ -996,16 +996,16 @@ function buildKorean(device: DeviceData): LocalizedDeviceContent {
           text: '마른 천 위에서 스피커 슬롯이 아래로 가도록 쥡니다.',
         },
         {
-          name: '연결 기기 볼륨 100% 설정',
-          text: '진동판이 최대로 움직일 수 있도록 볼륨을 최대로 올립니다.',
+          name: '시계의 물 관련 기능 사용',
+          text: `${device.shortName}에 방수 잠금이나 물빼기 기능이 있다면 제조사 안내대로 사용하세요. 웹페이지는 시계 스피커로 소리를 재생할 수 없습니다.`,
         },
         {
-          name: '165Hz 물빼기 사운드 실행',
-          text: `${device.shortName}에서 60초간 물빼기 음파를 재생합니다.`,
+          name: '시계 말리기',
+          text: `스피커 구멍이 아래를 향하도록 마른 천 위에 두고 통풍이 되는 곳에서 말립니다.`,
         },
         {
           name: '물기 닦고 마이크/스피커 확인',
-          text: '배출된 물기를 닦아내고 Siri 또는 통화 음질을 확인합니다.',
+          text: '물기를 닦아내고 알림음이나 음성이 또렷하게 들리는지 확인합니다.',
         },
       ]
     : isTablet || isLaptop
@@ -1016,7 +1016,7 @@ function buildKorean(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: '시스템 볼륨 100% 설정',
-          text: '충분한 음압을 발생시키기 위해 시스템 볼륨을 최대로 올립니다.',
+          text: '시스템 볼륨을 올립니다.',
         },
         {
           name: '스피커 그릴을 아래로 기울이기',
@@ -1024,7 +1024,7 @@ function buildKorean(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: '165Hz 물빼기 음파 실행',
-          text: '저주파 진동으로 스피커 챔버 내부의 습기와 물방울을 밀어냅니다.',
+          text: '물빼기 소리를 재생합니다. 그릴을 아래로 향하게 하면 입구의 물방울이 떨어지는 데 도움이 될 수 있습니다.',
         },
         {
           name: '외관 건조 및 스테레오 진단',
@@ -1058,17 +1058,17 @@ function buildKorean(device: DeviceData): LocalizedDeviceContent {
     ? [
         `${device.shortName}을 물에 담그거나 흐르는 물로 세척하지 마세요.`,
         '이어폰과 충전 케이스가 완전히 마를 때까지 케이스에 넣지 마세요.',
-        '스피커 망을 뾰족한 바늘이나 핀으로 찌르지 마세요.',
+        '스피커 망을 뾰족한 바늘이나 핀으로 찌르지 마세요. 망이 찢어질 수 있습니다.',
       ]
     : isWatch
     ? [
-        `바닷물이나 수영장 이용 후에는 맑은 물로 가볍게 헹군 뒤 물빼기를 실행하세요.`,
+        `바닷물이나 수영장 물에 닿았다면 제조사의 세척 안내를 따른 뒤 말리세요.`,
         '마이크나 스피커 구멍에 바늘을 찌르지 마세요.',
         '물기가 남아있는 상태에서 무선 충전기에 올리지 마세요.',
       ]
     : [
         '충전 단자 액체 감지 알림이 떠 있다면 물기가 완전히 마를 때까지 충전기를 꽂지 마세요.',
-        '헤어드라이어의 뜨거운 바람은 방수 실링을 손상시키므로 사용하지 마세요.',
+        '헤어드라이어 같은 열로 말리지 마세요.',
         '스피커 구멍에 바늘이나 이쑤시개를 찌르지 마세요.',
       ];
 
@@ -1079,33 +1079,33 @@ function buildKorean(device: DeviceData): LocalizedDeviceContent {
     },
     {
       q: `물에 젖은 후 소리가 먹먹한 이유는?`,
-      a: `스피커 망에 맺힌 물방울 표면장력 때문입니다. 물기를 빼내면 원래의 맑은 소리로 복구됩니다.`,
+      a: `스피커 망에 남은 물방울은 마를 때까지 소리를 먹먹하게 만들 수 있습니다. 완전히 마른 뒤에도 먹먹하면 제조사나 수리점에 문의하세요.`,
     },
     {
       q: `몇 번 실행해야 하나요?`,
-      a: `가벼운 물튐은 60초 1회로 충분하며, 침수된 경우 스피커를 아래로 두고 2~3회 반복하세요.`,
+      a: `먼저 60초 1회 재생하세요. 여전히 먹먹하면 그릴을 닦고 한 번 더 재생한 뒤 기기를 말리세요.`,
     },
   ];
 
   return {
     metaTitle: `${device.name} 스피커 물빼기: 음파 소리로 물 배출 및 먼지 청소`,
-    metaDescription: `${device.name} 스피커에 들어간 물방울을 165Hz 음파 진동으로 배출하세요. 60초 만에 먹먹해진 소리와 하단 스피커 망을 청소합니다.`,
+    metaDescription: `${device.name} 스피커로 165Hz 물빼기 소리를 재생하세요. 그릴을 아래로 향하게 하면 소리를 먹먹하게 하는 물방울이 떨어지는 데 도움이 될 수 있습니다.`,
     eyebrow: `${device.shortName} 스피커 물빼기 및 자가진단`,
     heroHeading: `${device.shortName} 스피커 물빼기 & 먹먹한 소리 해결`,
     heroSubtitle: `앱 설치 없이 브라우저에서 165Hz 낮은 소리를 재생합니다. ${device.name} 스피커가 물에 젖은 뒤 사용하는 분들이 많지만, 결과는 사람마다 다릅니다.`,
     badge: `165 Hz ${device.shortName} 물빼기 사운드`,
     grilleSpecs: isEarbuds
-      ? '초미세 음향 메쉬 및 압력 완화 통기구'
+      ? '스피커 망과 작은 통기구'
       : isWatch
-      ? '방수 멤브레인이 적용된 측면 음향 슬롯'
+      ? '케이스 측면의 스피커 구멍'
       : isTablet || isLaptop
-      ? '다채널 스테레오 정밀 스피커 그릴'
-      : '정밀 가공 하단 스피커 포트 및 상단 수화부 마이크로 메쉬',
-    acousticFreq: '165 Hz 낮은 소리 + 고주파 스윕',
+      ? '측면 또는 하단의 스피커 그릴'
+      : '하단 스피커 그릴과 상단 수화부',
+    acousticFreq: '165 Hz 낮은 소리 + 2.4–14.5 kHz 스윕',
     recommendedDuration: '60~120초 (1~2회 반복)',
     overview: [
-      `${device.name}은(는) ${device.ipRating} 방수를 지원하지만, 비나 땀, 침수 후 스피커 망에 미세한 물방울이 갇혀 소리가 먹먹해지기 쉽습니다.`,
-      `Fix The Speaker는 웹 브라우저에서 165Hz 고출력 음파를 직접 합성하여 스피커 그릴의 물기를 빠르고 안전하게 배출합니다.`,
+      `${device.name}은(는) ${device.ipRating} 방수를 지원하지만, 비나 땀, 물튀김 뒤 스피커 망에 물방울이 남아 마를 때까지 소리가 먹먹해질 수 있습니다.`,
+      `Fix The Speaker는 웹 브라우저에서 165Hz 낮은 소리를 재생합니다. 물에 젖은 뒤 사용하는 분들이 많지만, 결과는 사람마다 다르며 고장 난 스피커는 고칠 수 없습니다.`,
     ],
     steps,
     technicalTips,
@@ -1139,7 +1139,7 @@ function buildItalian(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Spazzola la retina e verifica l’audio',
-          text: 'Usa la modalità Pulisci Polvere per ammorbidire il cerume secco, spazzola delicatamente e fai il test stereo.',
+          text: 'Spazzola delicatamente la griglia con uno spazzolino morbido e asciutto, poi fai il test stereo. La modalità Pulisci Polvere è un passaggio facoltativo; il suono non toglie il cerume appiccicoso.',
         },
       ]
     : isWatch
@@ -1153,16 +1153,16 @@ function buildItalian(device: DeviceData): LocalizedDeviceContent {
           text: 'Tieni l’orologio con le feritoie del diffusore rivolte verso il basso su un panno asciutto.',
         },
         {
-          name: 'Imposta il volume al 100%',
-          text: 'Alza il volume al massimo sul dispositivo connesso per la massima escursione del diaframma.',
+          name: 'Usa la funzione acqua dell’orologio',
+          text: `Se il tuo ${device.shortName} ha una funzione di blocco o espulsione dell’acqua, usala come indica il produttore. Una pagina web non può riprodurre suoni dall’altoparlante di un orologio.`,
         },
         {
-          name: 'Esegui il tono di espulsione a 165 Hz',
-          text: `Tocca Avvia Espulsione e lascia suonare il tono a 165 Hz per 60 secondi sul tuo ${device.shortName}.`,
+          name: 'Lascia asciugare l’orologio',
+          text: `Appoggia l’orologio con l’altoparlante verso il basso su un panno asciutto, in un ambiente un po’ ventilato.`,
         },
         {
           name: 'Asciuga la cassa e prova microfono/audio',
-          text: 'Asciuga le goccioline uscite con un panno in microfibra e verifica la chiarezza dell’audio.',
+          text: 'Asciuga le goccioline con un panno in microfibra e verifica che i suoni di notifica siano chiari.',
         },
       ]
     : isTablet || isLaptop
@@ -1173,7 +1173,7 @@ function buildItalian(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Imposta il volume al 100%',
-          text: 'Alza il volume di sistema al massimo per generare la pressione acustica necessaria.',
+          text: 'Alza il volume di sistema.',
         },
         {
           name: 'Inclina il dispositivo verso le griglie',
@@ -1181,7 +1181,7 @@ function buildItalian(device: DeviceData): LocalizedDeviceContent {
         },
         {
           name: 'Avvia il ciclo a 165 Hz',
-          text: 'Avvia il suono per espellere l’umidità accumulata nelle camere acustiche.',
+          text: 'Avvia il suono con le griglie rivolte verso il basso; può aiutare a far uscire le gocce dalle aperture.',
         },
         {
           name: 'Asciuga e verifica lo stereo',
@@ -1215,17 +1215,17 @@ function buildItalian(device: DeviceData): LocalizedDeviceContent {
     ? [
         `Non immergere mai i tuoi ${device.shortName} in acqua corrente.`,
         'Assicurati che auricolari e custodia siano completamente asciutti prima di ricaricare.',
-        'Non usare oggetti appuntiti sulla retina per non forare la membrana.',
+        'Non usare oggetti appuntiti sulla retina: una punta può strapparla.',
       ]
     : isWatch
     ? [
-        `Dopo il nuoto in mare o piscina, risciacqua con acqua dolce prima di espellere l’acqua.`,
+        `Se il tuo ${device.shortName} è stato in mare o in piscina, segui le indicazioni di risciacquo del produttore prima di asciugarlo.`,
         'Non inserire spilli nei fori del microfono o dell’altoparlante.',
         'Non appoggiare sul caricabatterie se sono presenti gocce d’acqua.',
       ]
     : [
         'Se il telefono mostra l’avviso di liquido nella porta USB, non collegare il cavo finché non è asciutto.',
-        'Non utilizzare asciugacapelli ad aria calda; il calore danneggia le guarnizioni impermeabili.',
+        'Non asciugare il dispositivo con l’asciugacapelli o altre fonti di calore.',
         'Non inserire aghi o oggetti appuntiti nei fori dell’altoparlante.',
       ];
 
@@ -1236,33 +1236,33 @@ function buildItalian(device: DeviceData): LocalizedDeviceContent {
     },
     {
       q: `Perché il suono è ovattato dopo il contatto con l’acqua?`,
-      a: `L’acqua forma una pellicola sulla griglia che blocca le onde sonore. Espellendo l’acqua, il suono torna nitido.`,
+      a: `L’acqua rimasta nella griglia può rendere il suono ovattato finché non si asciuga. Se resta ovattato quando il dispositivo è completamente asciutto, contatta il produttore o un centro assistenza.`,
     },
     {
       q: `Quanti cicli bisogna fare?`,
-      a: `1 ciclo di 60s è sufficiente per schizzi d’acqua. In caso di immersione, ripeti 2 o 3 volte.`,
+      a: `Inizia con un ciclo di 60s. Se il suono resta ovattato, asciuga la griglia, ripeti e poi lascia asciugare il dispositivo.`,
     },
   ];
 
   return {
     metaTitle: `Riparare altoparlante ${device.name}: Suono per espellere acqua`,
-    metaDescription: `Espelli l’acqua dall’altoparlante di ${device.name} all’istante. Il tono a 165 Hz risolve il suono ovattato e pulisce le griglie in 60s.`,
+    metaDescription: `Riproduci un tono a 165 Hz per espellere l’acqua dall’altoparlante di ${device.name}. Con la griglia verso il basso, può aiutare a far uscire le gocce che rendono il suono ovattato.`,
     eyebrow: `Espulsione Acqua e Diagnostica ${device.shortName}`,
     heroHeading: `Riparare altoparlante ${device.shortName} ed espellere l’acqua`,
-    heroSubtitle: `Riproduci l’impulso acustico a 165 Hz per liberare la cassa di ${device.name} dall’acqua intrappolata senza scaricare app.`,
+    heroSubtitle: `Riproduci un tono basso a 165 Hz dall’altoparlante di ${device.name}, senza scaricare app. Con la griglia verso il basso, può aiutare a far uscire le gocce rimaste nelle aperture.`,
     badge: `Espulsione Acqua 165 Hz · ${device.shortName}`,
     grilleSpecs: isEarbuds
-      ? 'Retina acustica microforata e condotti di sfiato'
+      ? 'Retina dell’altoparlante e piccole prese d’aria'
       : isWatch
-      ? 'Feritoie acustiche laterali con membrana resistente all’acqua'
+      ? 'Apertura dell’altoparlante sul lato della cassa'
       : isTablet || isLaptop
-      ? 'Griglie per altoparlanti stereo multicanale'
-      : 'Porte acustiche inferiori lavorate di precisione e microretina superiore',
-    acousticFreq: 'Tono a 165 Hz + sweep ad alta frequenza',
+      ? 'Griglie degli altoparlanti sui lati o sul bordo inferiore'
+      : 'Griglia dell’altoparlante inferiore e capsula superiore',
+    acousticFreq: 'Tono a 165 Hz + sweep da 2,4–14,5 kHz',
     recommendedDuration: '60–120 secondi (1–2 cicli)',
     overview: [
-      `Il ${device.name} è dotato di protezione ${device.ipRating}, ma l’acqua può rimanere intrappolata nella griglia acustica dopo l’esposizione a pioggia o liquidi.`,
-      `Fix The Speaker genera onde a 165 Hz direttamente nel browser per espellere le gocce d’acqua e liberare i diffusori in modo rapido e sicuro.`,
+      `Il ${device.name} è dotato di protezione ${device.ipRating}, ma dopo pioggia, sudore o schizzi l’acqua può rimanere nella griglia dell’altoparlante e rendere il suono ovattato finché non si asciuga.`,
+      `Fix The Speaker riproduce nel browser un tono basso a 165 Hz. Molte persone lo usano dopo un contatto con l’acqua; i risultati variano e non ripara un altoparlante danneggiato.`,
     ],
     steps,
     technicalTips,

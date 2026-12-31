@@ -94,6 +94,24 @@ assert(!indexHtml.includes('id="cookie-consent"'), 'Homepage has no custom cooki
 assert(!indexHtml.includes('subscribe-form'), 'Homepage has no newsletter form');
 assert(/region:\s*\[[^\]]*'DE'/.test(indexHtml) && indexHtml.includes("ad_storage: 'denied'"), 'EEA consent defaults stay denied');
 
+// 10. Unsourced acoustic and marketing claims must not come back (checked in every built page, all languages)
+const BANNED_CLAIMS = [
+  /resonan/i, /excursion/i, /escursione/i, /surface tension/i, /tensi[oó]n superficial/i, /tension superficielle/i,
+  /Oberfl[äa]chenspannung/i, /tens[ãa]o superficial/i, /tensione superficiale/i, /表面張力/, /표면\s?장력/,
+  /voice coil/i, /Schwingspule/i, /bobina del transductor/i, /multi-?layer/i, /turbo (dust|sweep)/i, /turbo-sweep/i,
+  /barrido turbo/i, /balayage turbo/i, /varredura turbo/i, /sweep turbo/i, /ターボ/, /터보/,
+  /crystalli[sz]/i, /cristaliz/i, /cristallis/i, /calibrated/i, /calibr[ée]es? à/i, /engineered to/i,
+  /clinically/i, /guaranteed/i, /removes 100%/i, /8–15 kHz/, /2–14 kHz/, /2\.5 ?kHz ?[-–] ?14\.5/, /2[.,]5–14[.,]5/,
+  /150\+/, /más de 150/, /plus de 150/, /über 150/, /mais de 150/, /oltre 150/, /150機種/, /150개/,
+];
+const htmlFilesForClaims = fs.readdirSync(distDir, { recursive: true }).filter((f) => f.endsWith('.html'));
+const claimHits = [];
+for (const file of htmlFilesForClaims) {
+  const html = read(file);
+  for (const re of BANNED_CLAIMS) if (re.test(html)) claimHits.push(`${file}: ${re}`);
+}
+assert(claimHits.length === 0, `No banned claim phrases in built pages (found: ${claimHits.length}${claimHits.length ? `; e.g. ${claimHits.slice(0, 5).join(', ')}` : ''})`);
+
 if (errors > 0) {
   console.error(`\nTest run failed with ${errors} error(s).`);
   process.exit(1);

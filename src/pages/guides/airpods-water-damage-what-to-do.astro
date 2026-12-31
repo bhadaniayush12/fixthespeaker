@@ -8,19 +8,19 @@ const url = `https://fixthespeaker.com/guides/${guide.slug}`;
 const faqs = [
   {
     q: 'Can AirPods survive being submerged in water?',
-    a: 'Yes, many AirPods survive brief accidental drops into sinks or puddles if retrieved within seconds and dried properly before being used or charged. However, survival depends on water depth, whether the water was salty or chlorinated, and avoiding the charging case while wet.',
+    a: 'Sometimes, but there is no guarantee. Apple says AirPods are not waterproof and are not meant for swimming or water sports. If they get wet, take them out, wipe them with a soft, dry, lint-free cloth, and let them dry before you put them in the case or use them.',
   },
   {
     q: 'Can I wear wet AirPods while working out?',
-    a: 'No. While AirPods 3, 4, and Pro models are sweat-resistant, they are not designed for direct water exposure. Wearing damp earbuds creates a seal against your ear canal that prevents moisture from evaporating, risking internal corrosion.',
+    a: 'Dry them first. AirPods (3rd generation and later) and AirPods Pro are sweat and water resistant for non-water sports and exercise, but Apple says to let them dry after they get wet before you use them again.',
   },
   {
     q: 'How do I dry an AirPods charging case?',
-    a: 'Keep the case open and inverted so gravity pulls moisture away from the internal charging pins. Place the case in a well-ventilated room with cool air circulation for at least 24 to 48 hours before connecting it to a power adapter.',
+    a: 'Wipe the outside with a soft, dry, lint-free cloth, leave the lid open in a room with some airflow, and do not put anything into the charging port. Wait until the case is completely dry before you charge it.',
   },
   {
     q: 'Can water cause the buzzing or static sound in AirPods Pro?',
-    a: 'Yes. Trapped water in the exterior microphone mesh disrupts the Active Noise Cancellation and Transparency algorithms, leading to static, crackling, or high-pitched squealing. Disabling Noise Control in Control Center while the earbuds dry can confirm if the issue is microphone-related.',
+    a: 'It can. Water in the speaker or microphone mesh can make AirPods sound muffled or crackly until it dries. If the noise continues once they are completely dry, contact Apple.',
   },
 ];
 
@@ -88,24 +88,21 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <p>
-    If your AirPods or AirPods Pro fell into water, immediately dry them with a lint-free cloth and do not put
-    them back inside the charging case. Placing wet earbuds into the case can short-circuit the internal battery pins
-    and permanently ruin both the earbuds and the case. Most accidental drops can be survived if you let the earbuds
-    dry completely under cool airflow and use sound vibrations to clear residual water from the speaker mesh before
-    attempting to play music.
+    If your AirPods or AirPods Pro got wet, dry them with a soft, dry, lint-free cloth and let them dry before you
+    put them back in the charging case or use them. Apple suggests letting AirPods dry for at least two hours. A low tone played through them with the speaker facing down may help shake loose droplets in the
+    mesh, but it does not dry them inside.
   </p>
   <p>
-    Because wireless earbuds are compact and rely on tiny acoustic chambers, even a single droplet of moisture
-    trapped across the speaker mesh will block sound output or cause a muffled, distorted tone.
+    Water sitting in the small speaker mesh can make the sound muffled or distorted until it dries.
   </p>
 
   <h2>Quick fix steps</h2>
-  <p>Follow these official steps to protect your wet AirPods and dry them safely:</p>
+  <p>Follow these steps:</p>
   <ol>
     <li>
       <strong>Retrieve the earbuds immediately and keep them out of the charging case.</strong> If the AirPods were
-      in the case when dropped, remove them and leave the lid open. Inserting damp earbuds into the case can
-      short-circuit the charging contacts at the bottom of the stem.
+      in the case when dropped, remove them and leave the lid open. Apple says to let AirPods dry before you put
+      them in the charging case.
     </li>
     <li>
       <strong>Wipe down all exterior surfaces.</strong> Use a clean, dry, lint-free microfiber cloth to dry the
@@ -121,21 +118,20 @@ const jsonLd = {
       downwards. Gently tap the AirPod against the palm of your hand or a soft cloth to dislodge trapped droplets.
     </li>
     <li>
-      <strong>Use sound vibration to clear the speaker mesh.</strong> Once external liquid is wiped away, hold the
-      earbuds facing downward and play a low-frequency tone at moderate volume. Our
-      <a href="/clean-airpods-speaker">Clean AirPods Speaker tool</a> plays sound that helps
-      dislodge water droplets from the acoustic mesh.
+      <strong>Optional: play a low tone.</strong> Once external liquid is wiped away, hold the earbuds facing
+      downward, out of your ears, and play a low tone at moderate volume. Our
+      <a href="/clean-airpods-speaker">Clean AirPods Speaker tool</a> plays a 165 Hz tone that may help shake loose
+      droplets sitting in the mesh.
     </li>
     <li>
       <strong>Let them dry completely in open, moving air.</strong> Place the AirPods on a dry microfiber cloth with
       the speaker mesh facing downward.
       <a href="https://support.apple.com/en-us/102620" rel="noopener" target="_blank">Apple's official water resistance guidance</a>
-      specifies allowing AirPods to dry naturally before using them or placing them in the case. Setting them near a
-      fan blowing cool air accelerates drying safely.
+      says to let AirPods dry before using them or placing them in the case. Keep them away from heat.
     </li>
     <li>
-      <strong>Leave the charging case upside down.</strong> If liquid entered the case, invert it with the lid open
-      so moisture drains away from the charging pins, and allow 24 hours to dry.
+      <strong>Let the charging case dry too.</strong> If liquid got into the case, leave the lid open and let it dry
+      completely before you charge it.
     </li>
   </ol>
 
@@ -149,7 +145,7 @@ const jsonLd = {
       loading="lazy"
     />
     <figcaption class="mt-2.5 text-center text-xs text-mute font-mono">
-      Correct drying posture: earbuds mesh-down on microfiber cloth alongside inverted case
+      Drying setup: earbuds mesh-down on a microfiber cloth beside the open case
     </figcaption>
   </figure>
 
@@ -157,8 +153,7 @@ const jsonLd = {
   <p>Understanding the water resistance limits of your AirPods model is critical to assessing risk:</p>
   <ul>
     <li>
-      <strong>Standard AirPods (1st and 2nd gen):</strong> Have zero water resistance or IP rating. Any moisture
-      poses an immediate risk to microphones and logic circuitry.
+      <strong>Standard AirPods (1st and 2nd gen):</strong> Are not water or sweat resistant and have no IP rating.
     </li>
     <li>
       <strong>AirPods (3rd and 4th gen) and AirPods Pro:</strong> Feature an
@@ -171,7 +166,7 @@ const jsonLd = {
     </li>
   </ul>
   <p>
-    When submerged, water covers the mesh over the speaker driver, blocking sound from leaving the earbud. If liquid reaches internal battery pins or circuitry while power is connected, short circuits can cause permanent damage.
+    Water sitting over the speaker mesh muffles the sound until it dries. That is why the steps above focus on letting the earbuds and case dry before you charge or use them.
   </p>
   <p>
     If your phone was also exposed to liquid during the incident, refer to our protocol for the
@@ -193,48 +188,44 @@ const jsonLd = {
     </figcaption>
   </figure>
 
-  <h2>Drying mistakes that ruin AirPods</h2>
-  <p>Many users accidentally destroy salvageable AirPods by trying unapproved drying tricks:</p>
+  <h2>Drying mistakes to avoid</h2>
+  <p>Avoid these common drying tricks:</p>
   <ul>
     <li>
-      <strong>Do not put AirPods in rice.</strong> Starch grains and powdery dust cling to the wet speaker mesh,
-      hardening into crusts that ruin acoustic transparency.
+      <strong>Do not put AirPods in rice.</strong> Apple advises against rice for a wet iPhone because small
+      particles of rice can damage it (see <a href="/guides/does-rice-fix-a-wet-phone">does rice fix a wet phone</a>).
+      For AirPods, Apple's advice is to let them air dry.
     </li>
     <li>
-      <strong>Do not use a hairdryer, radiator, or microwave.</strong> Heat melts internal adhesives, warps silicone
-      seals, and destroys lithium-ion cells.
+      <strong>Do not use a hairdryer, radiator, or microwave.</strong> Let them air dry at room temperature.
     </li>
     <li>
-      <strong>Do not insert cotton swabs or toothpicks into the mesh.</strong> Apple warns against poking grilles
-      with pointed objects, which easily punctures the delicate speaker membrane.
+      <strong>Do not insert cotton swabs or toothpicks into the mesh.</strong> Apple says not to use sharp objects
+      or abrasive materials to clean AirPods, and a pointed tip can tear the mesh.
     </li>
     <li>
-      <strong>Do not plug in the charging case while wet.</strong> Connecting power to a damp case creates an
-      instant short circuit that destroys charging circuitry.
+      <strong>Do not plug in the charging case while wet.</strong> Wait until the case and the earbuds are
+      completely dry.
     </li>
   </ul>
 
   <h2>When it's real damage (and when to get repairs)</h2>
   <p>
-    If you follow proper drying procedures, AirPods often recover completely. However, hardware damage has likely
-    occurged if you notice these symptoms after 24 to 48 hours of drying:
+    If the problem continues once the AirPods and the case are completely dry, contact Apple. These signs are worth
+    getting checked:
   </p>
   <ul>
     <li>
-      <strong>One earbud is noticeably quieter or dead.</strong> If volume balance remains skewed despite cleaning
-      the mesh, the voice coil or amplifier circuit may be damaged.
+      <strong>One earbud is noticeably quieter or dead,</strong> even after you clean the mesh.
     </li>
     <li>
-      <strong>High-pitched screeching or clicking noise.</strong> In AirPods Pro, moisture on internal microphones
-      causes the Active Noise Cancellation (ANC) feedback loop to howl or chirp.
+      <strong>High-pitched screeching, clicking or crackling</strong> that does not go away.
     </li>
     <li>
-      <strong>Failure to charge or connect.</strong> If the status light flashes amber rapidly or the earbuds fail to
-      connect, corrosion has disrupted the battery pins.
+      <strong>Failure to charge or connect</strong> once everything has dried.
     </li>
     <li>
-      <strong>Rapid battery drain within minutes.</strong> Water damage to the micro-battery causes internal
-      self-discharge, depleting charges in minutes.
+      <strong>Battery that drains much faster than before.</strong>
     </li>
   </ul>
   <p>
@@ -242,7 +233,7 @@ const jsonLd = {
     individual earbuds or charging cases.
   </p>
   <p>
-    To understand why sound tones help dislodge trapped liquid from tiny grilles, see our deep dive on
+    To see what sound tones can and cannot do for a wet speaker, read our guide
     <a href="/guides/does-water-eject-sound-really-work">does water eject sound really work</a>.
   </p>
 

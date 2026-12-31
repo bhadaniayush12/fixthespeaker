@@ -8,7 +8,7 @@ const url = `https://fixthespeaker.com/guides/${guide.slug}`;
 const faqs = [
   {
     q: 'Can playing water eject sound damage my phone speaker?',
-    a: "A short tone at normal maximum volume is the same as playing loud music, which phone speakers are built for. Run it in short cycles, and stop if you hear rattling or distortion; if the speaker still sounds damaged after it has dried, contact your manufacturer's service center.",
+    a: "A 60-second tone at your phone's normal maximum volume is much like playing loud music. Run it in short cycles, and stop if you hear rattling or distortion; if the speaker still sounds wrong after it has dried, contact your manufacturer's service center.",
   },
   {
     q: 'Why is 165Hz commonly used for water ejection?',
@@ -16,11 +16,11 @@ const faqs = [
   },
   {
     q: 'Does water eject sound work on the top earpiece speaker?',
-    a: 'Yes, but with less power. The top earpiece speaker is smaller than the bottom loudspeaker, displacing less air. However, pointing the top of the phone down during playback still helps dislodge surface droplets.',
+    a: 'You can try it. On most phones the top earpiece is a smaller speaker and plays more quietly than the bottom one. Point the top of the phone down while the tone plays; results vary.',
   },
   {
     q: 'Can water eject sound push water deeper into my phone?',
-    a: "No. Smartphone speaker assemblies are sealed acoustic boxes. The only exit path from the cavity is outward through the exterior grille. As the cone moves, air can only escape through the grille holes, pushing water away from the phone's interior.",
+    a: "We have not seen evidence that it does: the tone moves the speaker the way any loud sound does. Apple's advice for a wet iPhone is to tap it gently against your hand with the connector facing down, so keep the speaker facing down while the tone plays and do not shake the phone hard.",
   },
 ];
 
@@ -88,8 +88,10 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <p>
-    Yes, playing water eject sounds can help clear water droplets trapped in phone and smartwatch speaker
-    openings. Playing a sustained 165 Hz low tone at high volume vibrates the speaker, helping dislodge trapped liquid droplets from the speaker opening. However, sound clearing only affects liquid sitting directly on the speaker opening; it cannot remove water from inside the phone chassis, dry a wet charging port, or reverse physical hardware damage.
+    It can help a little. A phone speaker moves as it plays any sound, and with the grille facing down, a loud low
+    tone such as 165 Hz may help shake loose droplets sitting in the speaker opening. It only affects liquid at the
+    opening: it cannot remove water from inside the phone, dry a wet charging port, or repair a damaged speaker. We
+    have not found an independent test that measures how well it works, so treat it as a quick extra step, not a fix.
   </p>
   <p>
     Apple uses this principle in Apple Watch: when you turn off Water Lock, the watch plays a sequence of tones to clear water from
@@ -101,32 +103,33 @@ const jsonLd = {
   <ol>
     <li>
       <strong>Wipe exterior surfaces dry first.</strong> Use a dry, lint-free microfiber cloth to absorb standing
-      water from the glass, frame, and port openings. Ejection works best when droplets have an
-      unobstructed exit path.
+      water from the glass, frame, and port openings.
     </li>
     <li>
       <strong>Remove protective cases and bumpers.</strong> Cases trap water outside speaker holes. Removing the
       case ensures ejected droplets do not pool back against the openings.
     </li>
     <li>
-      <strong>Turn media volume up to 100%.</strong> Set volume to maximum so the speaker produces sufficient vibration to dislodge water droplets.
+      <strong>Turn media volume up.</strong> A louder tone makes the speaker move more. Keep the phone away from your ears while it plays.
     </li>
     <li>
       <strong>Position the speaker facing downward.</strong> Hold your device upright with the bottom speaker grille pointed downward toward an absorbent cloth so gravity helps dislodged water drain out.
     </li>
     <li>
       <strong>Trigger the 165 Hz water ejection tone.</strong> Launch our free
-      <a href="/fix-iphone-speaker">Fix iPhone Speaker tool</a> or
-      <a href="/fix-apple-watch-speaker">Fix Apple Watch Speaker tool</a>. Run the continuous tone for a 30- to
-      60-second cycle. You may see tiny droplets shake loose onto the towel below.
+      <a href="/fix-iphone-speaker">Fix iPhone Speaker tool</a> and let the tone run for the full 60-second cycle.
+      You may see tiny droplets fall onto the towel below. On Apple Watch, use the built-in Water Lock instead (see
+      our <a href="/fix-apple-watch-speaker">Apple Watch speaker page</a>).
     </li>
     <li>
-      <strong>Gently tap the phone against your hand during playback.</strong> As
-      <a href="https://support.apple.com/en-us/102643" rel="noopener" target="_blank">Apple Support advises</a>,
-      tapping the phone against your palm with the connector facing down helps shake loose trapped droplets while sound plays.
+      <strong>Gently tap the phone against your hand.</strong> For a wet iPhone,
+      <a href="https://support.apple.com/en-us/102643" rel="noopener" target="_blank">Apple Support advises</a>
+      tapping it gently against your hand with the connector facing down to remove excess liquid.
     </li>
     <li>
-      <strong>Allow ambient airflow to complete drying.</strong> Playing sound helps clear water droplets, but remaining moisture still needs time to dry. Set your phone in front of a cool fan blowing air across the ports for several hours before plugging in a charging cable.
+      <strong>Let the phone dry.</strong> A tone does not dry anything. Apple suggests leaving an iPhone in a dry area
+      with some airflow, says a fan blowing cool air into the connector might help, and notes that drying can take up
+      to 24 hours. Do not charge with a cable while a liquid-detection alert is showing.
     </li>
   </ol>
 
@@ -135,10 +138,10 @@ const jsonLd = {
     Loudspeakers produce sound by vibrating to move air. When water contacts a speaker grille, droplets settle over the openings. This trapped liquid layer muffles audio waves, causing the speaker to sound quiet or distorted.
   </p>
   <p>
-    Playing a continuous low tone at maximum volume causes rapid vibration of the speaker, helping dislodge droplets so they can drip or shake out of the grille.
+    A loud low tone makes the speaker move more than quiet sound does. With the grille facing down, that movement may help droplets drip or shake out of the opening.
   </p>
   <p>
-    Apple uses this exact approach in the Apple Watch: when Water Lock is turned off, the watch plays a sequence of tones to clear water from the speaker opening (<a href="https://support.apple.com/en-us/108352" rel="noopener" target="_blank">Apple Support</a>).
+    Apple uses a similar approach in the Apple Watch: when Water Lock is turned off, the watch plays a sequence of tones to clear water from the speaker opening (<a href="https://support.apple.com/en-us/108352" rel="noopener" target="_blank">Apple Support</a>).
   </p>
   <p>
     To see how Apple applies this in watchOS, read our breakdown of
@@ -148,54 +151,50 @@ const jsonLd = {
   </p>
 
   <h2>What water eject sound CANNOT do</h2>
-  <p>While sound ejection effectively clears speaker mesh, understanding its limitations is critical:</p>
+  <p>Even when it helps, a tone has clear limits:</p>
   <ul>
     <li>
-      <strong>It cannot dry the charging port.</strong> The speaker is isolated from the charging port. Playing
-      sound moves zero air through the charging connector. Never plug in a charger assuming sound dried your port.
+      <strong>It cannot dry the charging port.</strong> The tone plays through the speaker, not the charging
+      connector. Never plug in a charger assuming sound dried your port.
     </li>
     <li>
-      <strong>It cannot dry internal components.</strong> Acoustic waves only travel through the front acoustic
-      chamber. If water reached the motherboard or battery, sound will not help.
+      <strong>It cannot dry the inside of the phone.</strong> If water got inside, sound will not help.
     </li>
     <li>
-      <strong>It cannot repair burnt coils or cracked magnets.</strong> Sound ejection is purely mechanical. If
-      electrical shorts damaged the voice coil, sound cannot revive damaged hardware.
+      <strong>It cannot repair a damaged speaker.</strong> If the speaker itself is damaged, playing sound through
+      it will not fix it.
     </li>
     <li>
-      <strong>It cannot remove dried sticky residue without rinsing.</strong> If soda or salt water entered the
-      speaker, sound helps clear liquid, but residue dries into crusts. As
+      <strong>It cannot remove sticky residue.</strong> If a drink or salt water got into the speaker, something can
+      be left behind as it dries. As
       <a href="https://www.samsung.com/us/support/answer/ANS00077611/" rel="noopener" target="_blank">Samsung Support notes</a>,
-      non-fresh liquids must be rinsed gently in tap water before drying.
+      a phone exposed to salt water should be washed with fresh water and then dried.
     </li>
   </ul>
 
   <h2>When it's real damage (and when to get repairs)</h2>
   <p>
-    If you have run multiple ejection cycles and allowed the phone to dry under cool fan airflow for 24 hours, yet
-    audio issues persist, hardware damage is likely:
+    If the sound is still muffled, quiet or crackly once the phone is completely dry, the problem may not be
+    water. Contact the manufacturer or an authorized repair shop if you notice any of these:
   </p>
   <ul>
     <li>
-      <strong>The speaker emits constant static or crackling.</strong> A persistent crackle indicates liquid breached
-      the seal and corroded the voice coil, or the coil warped from heat.
+      <strong>Crackling or buzzing that does not go away</strong> after the phone has dried.
     </li>
     <li>
-      <strong>Complete loss of audio output.</strong> If alarms, music, and speakerphone produce zero sound, the
-      audio codec chip on the logic board may have shorted.
+      <strong>No sound at all</strong> from alarms, music and speakerphone.
     </li>
     <li>
-      <strong>Liquid detection alerts refuse to dismiss.</strong> If the charging alert remains active after 48 hours
-      of drying, charging port pins are corroded.
+      <strong>A liquid-detection alert that keeps coming back</strong> after the phone has had time to dry.
     </li>
     <li>
-      <strong>Condensation behind camera glass or display.</strong> Fogging inside lenses proves water bypassed
-      internal gaskets, requiring professional disassembly.
+      <strong>Fog or condensation behind the camera glass or display.</strong>
     </li>
   </ul>
   <p>
-    Manufacturer warranties do not cover liquid damage. Authorized service providers can replace modular
-    loudspeaker units while testing internal components for corrosion.
+    Check your warranty terms before you pay for a repair: Apple's standard one-year warranty does not cover liquid
+    damage (<a href="https://support.apple.com/en-us/108039" rel="noopener" target="_blank">Apple Support</a>). An
+    authorized service provider can check the speaker and other parts.
   </p>
   <p>
     For a diagnostic breakdown of whether your muffled sound is dirt, water, or hardware failure, see our guide on
@@ -232,6 +231,11 @@ const jsonLd = {
     <li>
       <a href="https://www.samsung.com/us/support/answer/ANS00077611/" rel="noopener" target="_blank">
         Samsung Support: Water and dust resistance on your Galaxy phone
+      </a>
+    </li>
+    <li>
+      <a href="https://support.apple.com/en-us/108039" rel="noopener" target="_blank">
+        Apple Support: About splash, water, and dust resistance of iPhone
       </a>
     </li>
   </ul>
