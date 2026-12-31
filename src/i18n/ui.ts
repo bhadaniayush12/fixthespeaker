@@ -46,7 +46,7 @@ export const ui = {
     stepsWater: ['Remove case', 'Face speaker down', 'Volume to 100%', 'Start ejection'],
     stepsDust: ['Remove case', 'Face speaker up', 'Volume to 100%', 'Start cleaning'],
     stepsTest: ['Unplug headphones', 'Volume to 50%', 'Listen to each side', 'Start test'],
-    disclaimer: 'This tool plays a tone that can help clear droplets from the speaker grille. It does not dry the inside of the device or repair a damaged speaker.',
+    disclaimer: 'This tool plays a tone that can help clear droplets from the speaker grille. It does not dry the inside of the device or repair a damaged speaker. Keep the speaker away from your ear while it plays, and stop if you hear rattling or distortion.',
     builtWith: 'Built with the Web Audio API · Open in any browser · No account',
     modesHeading: 'Cleaning modes',
     cardWaterSpec: '165 Hz · pulsed · 60 s',
